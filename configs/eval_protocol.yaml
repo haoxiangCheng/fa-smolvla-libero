@@ -1,0 +1,32 @@
+# 评测协议草案（S1 起草；S2 末冻结并打 tag protocol-v1，之后改动须经用户同意）
+version: draft-s1
+policy:
+  main: {repo: lerobot/smolvla_libero, revision: 1611e7bf8e0769ca05e39c7604fdee32a96dd82d, n_action_steps: 10, chunk_size: 50, num_steps: 10,
+         rename_map: {observation.images.image: observation.images.camera1, observation.images.image2: observation.images.camera2}}
+  reference: {repo: HuggingFaceVLA/smolvla_libero, rename_map: {}}   # 只作 E0 参照，沿用其自带默认值
+env:
+  lerobot: "0.7.1"
+  control_freq_hz: 20            # S1 实测：示范数据 1 帧 = 20 Hz 的 1 个控制步；数据集元数据 fps=10 仅为标签
+  obs_size: 360                  # lerobot-eval 与底座 train_config 的默认值
+  num_steps_wait: 10
+  control_mode: relative
+  max_steps: {libero_spatial: 280, libero_object: 280, libero_goal: 300, libero_10: 520}
+  gripper: "-1=张开, +1=闭合"
+  n_envs: 10                     # 批量推理；配对比较的各方法必须用同一值
+suites: {spatial: libero_spatial, long: libero_10}
+seeds: [1000, 2000, 3000]        # lerobot 默认 1000；种子只影响策略噪声，初态固定
+init_states:
+  per_task_available: 50
+  e0: "0-9（lerobot-eval 默认序列）"
+  test: "0-29"                   # 草案，S2 冻结前确认
+  dev: "40-49"                   # 草案
+  note: "0.7.1 向量环境不自动 reset，终止后不会跳过初态；episodes.csv 逐局记录实际初态号"
+async:                           # S2 实现 M-A 时逐条定下
+  k: 10
+  H: 50
+  delta_steps: [0, 2, 4, 8]      # Δ=4 对应仿真时间 200 ms；不标为 Orin 实测
+  first_chunk_warmup: TBD
+  queue_empty: TBD
+  request_timeout: TBD
+  episode_tail: TBD
+stats: {noninferiority_margin_pt: -3, pairing: [task, init_state, instruction, perturbation], seed_level_report: true}

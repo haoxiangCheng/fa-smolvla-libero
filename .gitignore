@@ -1,0 +1,8 @@
+.env/
+checkpoints/
+videos/
+logs/
+queue/
+results/**/videos/
+work_smoke/
+__pycache__/
