@@ -1,0 +1,201 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy,method,delta,requests,queue_empty,d2a
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,30,1000,1,92,49.9,10,main,sync,0,10,0,0.173672
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,31,1000,1,83,49.9,10,main,sync,0,9,0,0.132226
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,32,1000,1,77,49.9,10,main,sync,0,8,0,0.134801
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,33,1000,1,76,49.9,10,main,sync,0,8,0,0.142076
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,34,1000,1,167,49.9,10,main,sync,0,17,0,0.298804
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,35,1000,1,80,49.9,10,main,sync,0,8,0,0.140451
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,36,1000,1,78,49.9,10,main,sync,0,8,0,0.151406
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,37,1000,1,79,49.9,10,main,sync,0,8,0,0.130271
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,38,1000,0,280,49.9,10,main,sync,0,28,0,0.344125
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,39,1000,1,75,49.9,10,main,sync,0,8,0,0.136788
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,40,1000,1,77,53.4,10,main,sync,0,8,0,0.143252
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,41,1000,1,75,53.4,10,main,sync,0,8,0,0.141882
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,42,1000,1,78,53.4,10,main,sync,0,8,0,0.142969
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,43,1000,1,73,53.4,10,main,sync,0,8,0,0.137747
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,44,1000,0,280,53.4,10,main,sync,0,28,0,0.270754
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,45,1000,1,78,53.4,10,main,sync,0,8,0,0.139201
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,46,1000,1,78,53.4,10,main,sync,0,8,0,0.14891
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,47,1000,0,280,53.4,10,main,sync,0,28,0,0.472323
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,48,1000,1,75,53.4,10,main,sync,0,8,0,0.141987
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,49,1000,1,84,53.4,10,main,sync,0,9,0,0.290381
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,30,1000,1,111,53.6,10,main,sync,0,12,0,0.097798
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,31,1000,1,106,53.6,10,main,sync,0,11,0,0.100085
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,32,1000,0,280,53.6,10,main,sync,0,28,0,0.099889
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,33,1000,1,111,53.6,10,main,sync,0,12,0,0.103529
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,34,1000,1,104,53.6,10,main,sync,0,11,0,0.099402
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,35,1000,1,124,53.6,10,main,sync,0,13,0,0.161878
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,36,1000,1,139,53.6,10,main,sync,0,14,0,0.203536
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,37,1000,1,109,53.6,10,main,sync,0,11,0,0.101682
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,38,1000,1,105,53.6,10,main,sync,0,11,0,0.100921
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,39,1000,1,104,53.6,10,main,sync,0,11,0,0.097445
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,40,1000,1,107,54.6,10,main,sync,0,11,0,0.110979
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,41,1000,1,101,54.6,10,main,sync,0,11,0,0.098439
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,42,1000,1,99,54.6,10,main,sync,0,10,0,0.105247
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,43,1000,0,280,54.6,10,main,sync,0,28,0,0.43817
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,44,1000,1,102,54.6,10,main,sync,0,11,0,0.09813
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,45,1000,0,280,54.6,10,main,sync,0,28,0,0.149322
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,46,1000,1,106,54.6,10,main,sync,0,11,0,0.106505
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,47,1000,1,114,54.6,10,main,sync,0,12,0,0.093098
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,48,1000,1,108,54.6,10,main,sync,0,11,0,0.096473
+libero_spatial,1,pick up the black bowl next to the ramekin and place it on the plate,49,1000,1,103,54.6,10,main,sync,0,11,0,0.109587
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,30,1000,1,101,32.8,10,main,sync,0,11,0,0.099353
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,31,1000,1,95,32.8,10,main,sync,0,10,0,0.098579
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,32,1000,1,98,32.8,10,main,sync,0,10,0,0.144171
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,33,1000,1,98,32.8,10,main,sync,0,10,0,0.100542
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,34,1000,1,98,32.8,10,main,sync,0,10,0,0.100158
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,35,1000,1,93,32.8,10,main,sync,0,10,0,0.113267
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,36,1000,1,101,32.8,10,main,sync,0,11,0,0.140895
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,37,1000,1,91,32.8,10,main,sync,0,10,0,0.110559
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,38,1000,1,94,32.8,10,main,sync,0,10,0,0.104724
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,39,1000,1,87,32.8,10,main,sync,0,9,0,0.111787
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,40,1000,1,101,33.5,10,main,sync,0,11,0,0.098233
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,41,1000,1,94,33.5,10,main,sync,0,10,0,0.111263
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,42,1000,1,94,33.5,10,main,sync,0,10,0,0.100558
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,43,1000,1,88,33.5,10,main,sync,0,9,0,0.103783
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,44,1000,1,94,33.5,10,main,sync,0,10,0,0.104631
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,45,1000,1,93,33.5,10,main,sync,0,10,0,0.103899
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,46,1000,1,93,33.5,10,main,sync,0,10,0,0.103421
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,47,1000,1,94,33.5,10,main,sync,0,10,0,0.100201
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,48,1000,1,88,33.5,10,main,sync,0,9,0,0.114024
+libero_spatial,2,pick up the black bowl from table center and place it on the plate,49,1000,1,88,33.5,10,main,sync,0,9,0,0.105103
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,30,1000,1,90,49.9,10,main,sync,0,9,0,0.113971
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,31,1000,1,83,49.9,10,main,sync,0,9,0,0.12179
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,32,1000,1,79,49.9,10,main,sync,0,8,0,0.116007
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,33,1000,1,81,49.9,10,main,sync,0,9,0,0.13205
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,34,1000,1,80,49.9,10,main,sync,0,8,0,0.124539
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,35,1000,1,111,49.9,10,main,sync,0,12,0,0.192173
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,36,1000,1,145,49.9,10,main,sync,0,15,0,0.251889
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,37,1000,1,85,49.9,10,main,sync,0,9,0,0.122192
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,38,1000,0,280,49.9,10,main,sync,0,28,0,0.096789
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,39,1000,1,86,49.9,10,main,sync,0,9,0,0.172019
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,40,1000,1,88,58.0,10,main,sync,0,9,0,0.116612
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,41,1000,0,280,58.0,10,main,sync,0,28,0,0.331259
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,42,1000,1,93,58.0,10,main,sync,0,10,0,0.113376
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,43,1000,1,88,58.0,10,main,sync,0,9,0,0.119077
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,44,1000,1,84,58.0,10,main,sync,0,9,0,0.127055
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,45,1000,1,86,58.0,10,main,sync,0,9,0,0.121093
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,46,1000,1,84,58.0,10,main,sync,0,9,0,0.122727
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,47,1000,1,109,58.0,10,main,sync,0,11,0,0.196653
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,48,1000,0,280,58.0,10,main,sync,0,28,0,0.20547
+libero_spatial,3,pick up the black bowl on the cookie box and place it on the plate,49,1000,1,87,58.0,10,main,sync,0,9,0,0.168549
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,30,1000,0,280,63.0,10,main,sync,0,28,0,0.439679
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,31,1000,0,280,63.0,10,main,sync,0,28,0,0.271416
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,32,1000,1,132,63.0,10,main,sync,0,14,0,0.098846
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,33,1000,1,128,63.0,10,main,sync,0,13,0,0.099157
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,34,1000,0,280,63.0,10,main,sync,0,28,0,0.31232
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,35,1000,1,140,63.0,10,main,sync,0,14,0,0.091565
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,36,1000,1,149,63.0,10,main,sync,0,15,0,0.103961
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,37,1000,1,139,63.0,10,main,sync,0,14,0,0.092456
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,38,1000,0,280,63.0,10,main,sync,0,28,0,0.299877
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,39,1000,1,137,63.0,10,main,sync,0,14,0,0.101859
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,40,1000,0,280,60.6,10,main,sync,0,28,0,0.336934
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,41,1000,1,142,60.6,10,main,sync,0,15,0,0.17044
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,42,1000,0,280,60.6,10,main,sync,0,28,0,0.526846
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,43,1000,1,124,60.6,10,main,sync,0,13,0,0.131582
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,44,1000,1,141,60.6,10,main,sync,0,15,0,0.135056
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,45,1000,1,129,60.6,10,main,sync,0,13,0,0.096161
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,46,1000,1,128,60.6,10,main,sync,0,13,0,0.103995
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,47,1000,0,280,60.6,10,main,sync,0,28,0,0.275056
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,48,1000,0,280,60.6,10,main,sync,0,28,0,0.429319
+libero_spatial,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,49,1000,1,140,60.6,10,main,sync,0,14,0,0.100705
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,30,1000,1,90,56.0,10,main,sync,0,9,0,0.127125
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,31,1000,0,280,56.0,10,main,sync,0,28,0,0.200314
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,32,1000,1,94,56.0,10,main,sync,0,10,0,0.123542
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,33,1000,1,93,56.0,10,main,sync,0,10,0,0.117106
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,34,1000,1,91,56.0,10,main,sync,0,10,0,0.119537
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,35,1000,1,89,56.0,10,main,sync,0,9,0,0.112754
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,36,1000,1,98,56.0,10,main,sync,0,10,0,0.119917
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,37,1000,1,88,56.0,10,main,sync,0,9,0,0.13828
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,38,1000,0,280,56.0,10,main,sync,0,28,0,0.228955
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,39,1000,1,93,56.0,10,main,sync,0,10,0,0.116129
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,40,1000,1,93,54.0,10,main,sync,0,10,0,0.122831
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,41,1000,1,219,54.0,10,main,sync,0,22,0,0.30906
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,42,1000,1,87,54.0,10,main,sync,0,9,0,0.124484
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,43,1000,1,92,54.0,10,main,sync,0,10,0,0.118676
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,44,1000,0,280,54.0,10,main,sync,0,28,0,0.292398
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,45,1000,1,91,54.0,10,main,sync,0,10,0,0.120621
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,46,1000,1,85,54.0,10,main,sync,0,9,0,0.123747
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,47,1000,1,87,54.0,10,main,sync,0,9,0,0.129454
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,48,1000,1,91,54.0,10,main,sync,0,10,0,0.120605
+libero_spatial,5,pick up the black bowl on the ramekin and place it on the plate,49,1000,1,91,54.0,10,main,sync,0,10,0,0.116906
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,30,1000,1,105,50.9,10,main,sync,0,11,0,0.105416
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,31,1000,1,102,50.9,10,main,sync,0,11,0,0.151215
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,32,1000,1,102,50.9,10,main,sync,0,11,0,0.192627
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,33,1000,1,111,50.9,10,main,sync,0,12,0,0.099141
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,34,1000,0,280,50.9,10,main,sync,0,28,0,0.096981
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,35,1000,1,102,50.9,10,main,sync,0,11,0,0.107149
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,36,1000,1,99,50.9,10,main,sync,0,10,0,0.121804
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,37,1000,1,108,50.9,10,main,sync,0,11,0,0.112308
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,38,1000,1,103,50.9,10,main,sync,0,11,0,0.105182
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,39,1000,1,101,50.9,10,main,sync,0,11,0,0.117335
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,40,1000,1,102,53.9,10,main,sync,0,11,0,0.109164
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,41,1000,1,113,53.9,10,main,sync,0,12,0,0.105147
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,42,1000,1,100,53.9,10,main,sync,0,10,0,0.111278
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,43,1000,1,103,53.9,10,main,sync,0,11,0,0.109843
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,44,1000,1,100,53.9,10,main,sync,0,10,0,0.109626
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,45,1000,0,280,53.9,10,main,sync,0,28,0,0.09299
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,46,1000,1,110,53.9,10,main,sync,0,11,0,0.118633
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,47,1000,1,113,53.9,10,main,sync,0,12,0,0.112808
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,48,1000,1,104,53.9,10,main,sync,0,11,0,0.102941
+libero_spatial,6,pick up the black bowl next to the cookie box and place it on the plate,49,1000,1,102,53.9,10,main,sync,0,11,0,0.116827
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,30,1000,1,118,55.8,10,main,sync,0,12,0,0.09869
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,31,1000,1,115,55.8,10,main,sync,0,12,0,0.099258
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,32,1000,1,140,55.8,10,main,sync,0,14,0,0.096777
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,33,1000,1,126,55.8,10,main,sync,0,13,0,0.090343
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,34,1000,1,136,55.8,10,main,sync,0,14,0,0.100523
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,35,1000,1,124,55.8,10,main,sync,0,13,0,0.090315
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,36,1000,0,280,55.8,10,main,sync,0,28,0,0.072388
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,37,1000,1,125,55.8,10,main,sync,0,13,0,0.154802
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,38,1000,1,113,55.8,10,main,sync,0,12,0,0.097855
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,39,1000,1,109,55.8,10,main,sync,0,11,0,0.091336
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,40,1000,1,117,56.5,10,main,sync,0,12,0,0.087819
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,41,1000,1,128,56.5,10,main,sync,0,13,0,0.095271
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,42,1000,1,122,56.5,10,main,sync,0,13,0,0.096333
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,43,1000,1,108,56.5,10,main,sync,0,11,0,0.107109
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,44,1000,1,123,56.5,10,main,sync,0,13,0,0.085686
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,45,1000,1,119,56.5,10,main,sync,0,12,0,0.086171
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,46,1000,1,128,56.5,10,main,sync,0,13,0,0.085575
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,47,1000,1,113,56.5,10,main,sync,0,12,0,0.11048
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,48,1000,1,111,56.5,10,main,sync,0,12,0,0.095263
+libero_spatial,7,pick up the black bowl on the stove and place it on the plate,49,1000,0,280,56.5,10,main,sync,0,28,0,0.269246
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,30,1000,1,95,56.6,10,main,sync,0,10,0,0.125921
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,31,1000,1,96,56.6,10,main,sync,0,10,0,0.114852
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,32,1000,1,89,56.6,10,main,sync,0,9,0,0.11757
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,33,1000,0,280,56.6,10,main,sync,0,28,0,0.468842
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,34,1000,1,86,56.6,10,main,sync,0,9,0,0.131723
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,35,1000,1,89,56.6,10,main,sync,0,9,0,0.12701
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,36,1000,1,91,56.6,10,main,sync,0,10,0,0.116997
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,37,1000,1,92,56.6,10,main,sync,0,10,0,0.127701
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,38,1000,1,99,56.6,10,main,sync,0,10,0,0.115681
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,39,1000,0,280,56.6,10,main,sync,0,28,0,0.372253
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,40,1000,1,101,31.9,10,main,sync,0,11,0,0.115962
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,41,1000,1,91,31.9,10,main,sync,0,10,0,0.111369
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,42,1000,1,94,31.9,10,main,sync,0,10,0,0.115988
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,43,1000,1,92,31.9,10,main,sync,0,10,0,0.123058
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,44,1000,1,98,31.9,10,main,sync,0,10,0,0.124027
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,45,1000,1,89,31.9,10,main,sync,0,9,0,0.108865
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,46,1000,1,92,31.9,10,main,sync,0,10,0,0.117399
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,47,1000,1,96,31.9,10,main,sync,0,10,0,0.116936
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,48,1000,1,91,31.9,10,main,sync,0,10,0,0.116263
+libero_spatial,8,pick up the black bowl next to the plate and place it on the plate,49,1000,1,103,31.9,10,main,sync,0,11,0,0.118274
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,30,1000,1,120,37.0,10,main,sync,0,12,0,0.112105
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,31,1000,1,122,37.0,10,main,sync,0,13,0,0.113938
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,32,1000,1,121,37.0,10,main,sync,0,13,0,0.153183
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,33,1000,1,113,37.0,10,main,sync,0,12,0,0.107283
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,34,1000,1,114,37.0,10,main,sync,0,12,0,0.104852
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,35,1000,1,125,37.0,10,main,sync,0,13,0,0.147585
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,36,1000,1,119,37.0,10,main,sync,0,12,0,0.110186
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,37,1000,1,122,37.0,10,main,sync,0,13,0,0.108422
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,38,1000,1,125,37.0,10,main,sync,0,13,0,0.135673
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,39,1000,1,117,37.0,10,main,sync,0,12,0,0.101629
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,40,1000,1,120,59.0,10,main,sync,0,12,0,0.101509
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,41,1000,1,121,59.0,10,main,sync,0,13,0,0.11523
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,42,1000,0,280,59.0,10,main,sync,0,28,0,0.141569
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,43,1000,1,117,59.0,10,main,sync,0,12,0,0.117244
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,44,1000,1,112,59.0,10,main,sync,0,12,0,0.112662
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,45,1000,1,120,59.0,10,main,sync,0,12,0,0.11626
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,46,1000,1,120,59.0,10,main,sync,0,12,0,0.142785
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,47,1000,1,117,59.0,10,main,sync,0,12,0,0.108383
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,48,1000,0,280,59.0,10,main,sync,0,28,0,0.168784
+libero_spatial,9,pick up the black bowl on the wooden cabinet and place it on the plate,49,1000,1,121,59.0,10,main,sync,0,13,0,0.109296

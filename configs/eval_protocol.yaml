@@ -18,7 +18,8 @@ seeds: [1000, 2000, 3000]        # lerobot 默认 1000；种子只影响策略�
 init_states:
   per_task_available: 50
   e0: "0-9（lerobot-eval 默认序列）"
-  test: "0-9"                    # 暂定：10 初态 × 3 种子 = 300 局/组/套件；NA/Skip(Δ=4) 落差测出后定稿
+  test: "0-9"                    # 除主比较外各格：10 初态 × 3 种子 = 300 局/组/套件
+  test_main: "0-19"              # 主比较（Skip、Ours × 两套件 × ID × Δ=4）：600 局/组/套件；依据 results/S2/dev_baselines_paired.txt
   dev: "30-49"                   # 调参与 G2 试跑只用 dev
   note: "run_eval 显式写入 init_state_id 并在 reset 后读回断言。学习型方法不在 LIBERO init states 上训练，test 与 E0 的 0-9 重叠无泄露"
 noise: "流匹配噪声由 (suite, task, init, seed, 请求时刻 t) 决定（eval/noise.py），各方法共享"

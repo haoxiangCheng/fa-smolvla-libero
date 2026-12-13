@@ -1,0 +1,26 @@
+== 各方法（逐套件）
+method,suite,n,success_pct,queue_empty,mean_d2a,mean_steps_success
+sync,libero_10,200,76.0,0,0.1397,258.9
+sync,libero_spatial,200,86.0,0,0.1432,104.1
+na,libero_10,200,26.0,0,0.2185,327.5
+na,libero_spatial,200,15.0,0,0.3367,155.3
+skip,libero_10,200,68.5,0,0.1371,253.8
+skip,libero_spatial,200,79.0,0,0.1520,102.6
+
+== na - sync
+suite,n,diff_pt,x_only,y_only,discordant_rate,mcnemar_p,ci95_within_task,ci95_task_cluster
+libero_10,200,-50.0,4,104,0.540,3.43e-26,[-56.5, -43.5],[-65.5, -34.5]
+libero_spatial,200,-71.0,3,145,0.740,3.03e-39,[-77.0, -64.5],[-81.0, -60.0]
+equal_weight,-,-60.5,-,-,0.640,-,[-65.0, -55.8],[-69.8, -50.8]
+
+== skip - sync
+suite,n,diff_pt,x_only,y_only,discordant_rate,mcnemar_p,ci95_within_task,ci95_task_cluster
+libero_10,200,-7.5,12,27,0.195,0.0237,[-13.5, -1.5],[-12.0, -2.5]
+libero_spatial,200,-7.0,5,19,0.120,0.00661,[-12.0, -2.5],[-12.0, -3.0]
+equal_weight,-,-7.3,-,-,0.158,-,[-11.0, -3.5],[-10.5, -4.0]
+
+== skip - na
+suite,n,diff_pt,x_only,y_only,discordant_rate,mcnemar_p,ci95_within_task,ci95_task_cluster
+libero_10,200,+42.5,92,7,0.495,5.07e-20,[+35.5, +49.5],[+28.5, +56.0]
+libero_spatial,200,+64.0,132,4,0.680,3.23e-34,[+57.0, +70.5],[+53.0, +74.0]
+equal_weight,-,+53.2,-,-,0.588,-,[+48.2, +58.2],[+44.2, +61.7]

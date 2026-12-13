@@ -1,0 +1,201 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy,method,delta,requests,queue_empty,d2a
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,30,1000,1,277,63.9,10,main,sync,0,28,0,0.169545
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,31,1000,1,261,63.9,10,main,sync,0,27,0,0.137665
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,32,1000,1,242,63.9,10,main,sync,0,25,0,0.13918
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,33,1000,0,520,63.9,10,main,sync,0,52,0,0.073147
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,34,1000,1,261,63.9,10,main,sync,0,27,0,0.141945
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,35,1000,0,520,63.9,10,main,sync,0,52,0,0.341266
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,36,1000,0,520,63.9,10,main,sync,0,52,0,0.21463
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,37,1000,1,499,63.9,10,main,sync,0,50,0,0.295045
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,38,1000,0,520,63.9,10,main,sync,0,52,0,0.171578
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,39,1000,0,520,63.9,10,main,sync,0,52,0,0.295734
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,40,1000,0,520,68.1,10,main,sync,0,52,0,0.294737
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,41,1000,0,520,68.1,10,main,sync,0,52,0,0.247131
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,42,1000,0,520,68.1,10,main,sync,0,52,0,0.136609
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,43,1000,1,310,68.1,10,main,sync,0,31,0,0.186651
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,44,1000,1,259,68.1,10,main,sync,0,26,0,0.112118
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,45,1000,0,520,68.1,10,main,sync,0,52,0,0.207912
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,46,1000,1,267,68.1,10,main,sync,0,27,0,0.143785
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,47,1000,1,509,68.1,10,main,sync,0,51,0,0.188298
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,48,1000,0,520,68.1,10,main,sync,0,52,0,0.225453
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,49,1000,0,520,68.1,10,main,sync,0,52,0,0.302308
+libero_10,1,put both the cream cheese box and the butter in the basket,30,1000,1,339,60.1,10,main,sync,0,34,0,0.16724
+libero_10,1,put both the cream cheese box and the butter in the basket,31,1000,1,290,60.1,10,main,sync,0,29,0,0.195294
+libero_10,1,put both the cream cheese box and the butter in the basket,32,1000,1,250,60.1,10,main,sync,0,25,0,0.120043
+libero_10,1,put both the cream cheese box and the butter in the basket,33,1000,0,520,60.1,10,main,sync,0,52,0,0.274343
+libero_10,1,put both the cream cheese box and the butter in the basket,34,1000,1,250,60.1,10,main,sync,0,25,0,0.119858
+libero_10,1,put both the cream cheese box and the butter in the basket,35,1000,1,253,60.1,10,main,sync,0,26,0,0.117826
+libero_10,1,put both the cream cheese box and the butter in the basket,36,1000,1,252,60.1,10,main,sync,0,26,0,0.125172
+libero_10,1,put both the cream cheese box and the butter in the basket,37,1000,1,229,60.1,10,main,sync,0,23,0,0.13432
+libero_10,1,put both the cream cheese box and the butter in the basket,38,1000,1,228,60.1,10,main,sync,0,23,0,0.127319
+libero_10,1,put both the cream cheese box and the butter in the basket,39,1000,1,292,60.1,10,main,sync,0,30,0,0.172809
+libero_10,1,put both the cream cheese box and the butter in the basket,40,1000,1,238,42.8,10,main,sync,0,24,0,0.122415
+libero_10,1,put both the cream cheese box and the butter in the basket,41,1000,1,297,42.8,10,main,sync,0,30,0,0.169289
+libero_10,1,put both the cream cheese box and the butter in the basket,42,1000,1,247,42.8,10,main,sync,0,25,0,0.161375
+libero_10,1,put both the cream cheese box and the butter in the basket,43,1000,1,298,42.8,10,main,sync,0,30,0,0.139521
+libero_10,1,put both the cream cheese box and the butter in the basket,44,1000,1,241,42.8,10,main,sync,0,25,0,0.134161
+libero_10,1,put both the cream cheese box and the butter in the basket,45,1000,1,335,42.8,10,main,sync,0,34,0,0.222346
+libero_10,1,put both the cream cheese box and the butter in the basket,46,1000,1,253,42.8,10,main,sync,0,26,0,0.162038
+libero_10,1,put both the cream cheese box and the butter in the basket,47,1000,1,247,42.8,10,main,sync,0,25,0,0.119605
+libero_10,1,put both the cream cheese box and the butter in the basket,48,1000,1,259,42.8,10,main,sync,0,26,0,0.217369
+libero_10,1,put both the cream cheese box and the butter in the basket,49,1000,1,320,42.8,10,main,sync,0,32,0,0.216487
+libero_10,2,turn on the stove and put the moka pot on it,30,1000,1,222,66.7,10,main,sync,0,23,0,0.103093
+libero_10,2,turn on the stove and put the moka pot on it,31,1000,1,248,66.7,10,main,sync,0,25,0,0.09588
+libero_10,2,turn on the stove and put the moka pot on it,32,1000,1,235,66.7,10,main,sync,0,24,0,0.098455
+libero_10,2,turn on the stove and put the moka pot on it,33,1000,1,366,66.7,10,main,sync,0,37,0,0.112983
+libero_10,2,turn on the stove and put the moka pot on it,34,1000,1,250,66.7,10,main,sync,0,25,0,0.098582
+libero_10,2,turn on the stove and put the moka pot on it,35,1000,1,234,66.7,10,main,sync,0,24,0,0.10144
+libero_10,2,turn on the stove and put the moka pot on it,36,1000,1,238,66.7,10,main,sync,0,24,0,0.100573
+libero_10,2,turn on the stove and put the moka pot on it,37,1000,1,248,66.7,10,main,sync,0,25,0,0.100301
+libero_10,2,turn on the stove and put the moka pot on it,38,1000,1,247,66.7,10,main,sync,0,25,0,0.098044
+libero_10,2,turn on the stove and put the moka pot on it,39,1000,1,234,66.7,10,main,sync,0,24,0,0.10397
+libero_10,2,turn on the stove and put the moka pot on it,40,1000,1,334,86.3,10,main,sync,0,34,0,0.220544
+libero_10,2,turn on the stove and put the moka pot on it,41,1000,1,241,86.3,10,main,sync,0,25,0,0.098892
+libero_10,2,turn on the stove and put the moka pot on it,42,1000,1,258,86.3,10,main,sync,0,26,0,0.097558
+libero_10,2,turn on the stove and put the moka pot on it,43,1000,1,258,86.3,10,main,sync,0,26,0,0.098951
+libero_10,2,turn on the stove and put the moka pot on it,44,1000,1,261,86.3,10,main,sync,0,27,0,0.129626
+libero_10,2,turn on the stove and put the moka pot on it,45,1000,1,234,86.3,10,main,sync,0,24,0,0.103428
+libero_10,2,turn on the stove and put the moka pot on it,46,1000,0,520,86.3,10,main,sync,0,52,0,0.109681
+libero_10,2,turn on the stove and put the moka pot on it,47,1000,1,244,86.3,10,main,sync,0,25,0,0.115449
+libero_10,2,turn on the stove and put the moka pot on it,48,1000,1,246,86.3,10,main,sync,0,25,0,0.100694
+libero_10,2,turn on the stove and put the moka pot on it,49,1000,1,245,86.3,10,main,sync,0,25,0,0.100285
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,30,1000,1,207,42.5,10,main,sync,0,21,0,0.088817
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,31,1000,1,218,42.5,10,main,sync,0,22,0,0.085807
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,32,1000,1,223,42.5,10,main,sync,0,23,0,0.091299
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,33,1000,1,226,42.5,10,main,sync,0,23,0,0.088904
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,34,1000,1,214,42.5,10,main,sync,0,22,0,0.091366
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,35,1000,1,206,42.5,10,main,sync,0,21,0,0.096733
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,36,1000,1,266,42.5,10,main,sync,0,27,0,0.116955
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,37,1000,1,271,42.5,10,main,sync,0,28,0,0.090403
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,38,1000,1,287,42.5,10,main,sync,0,29,0,0.10798
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,39,1000,1,223,42.5,10,main,sync,0,23,0,0.089291
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,40,1000,1,239,45.1,10,main,sync,0,24,0,0.084984
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,41,1000,1,253,45.1,10,main,sync,0,26,0,0.101541
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,42,1000,1,213,45.1,10,main,sync,0,22,0,0.089517
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,43,1000,1,330,45.1,10,main,sync,0,33,0,0.175067
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,44,1000,1,228,45.1,10,main,sync,0,23,0,0.128023
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,45,1000,1,213,45.1,10,main,sync,0,22,0,0.092217
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,46,1000,1,227,45.1,10,main,sync,0,23,0,0.091316
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,47,1000,1,207,45.1,10,main,sync,0,21,0,0.093519
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,48,1000,1,214,45.1,10,main,sync,0,22,0,0.090791
+libero_10,3,put the black bowl in the bottom drawer of the cabinet and close it,49,1000,1,216,45.1,10,main,sync,0,22,0,0.084948
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,30,1000,1,217,60.3,10,main,sync,0,22,0,0.106735
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,31,1000,1,229,60.3,10,main,sync,0,23,0,0.114687
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,32,1000,1,228,60.3,10,main,sync,0,23,0,0.103387
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,33,1000,1,233,60.3,10,main,sync,0,24,0,0.139843
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,34,1000,1,222,60.3,10,main,sync,0,23,0,0.105613
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,35,1000,1,250,60.3,10,main,sync,0,25,0,0.113928
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,36,1000,1,216,60.3,10,main,sync,0,22,0,0.11111
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,37,1000,0,520,60.3,10,main,sync,0,52,0,0.081426
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,38,1000,0,520,60.3,10,main,sync,0,52,0,0.142306
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,39,1000,0,520,60.3,10,main,sync,0,52,0,0.132342
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,40,1000,0,520,60.6,10,main,sync,0,52,0,0.197663
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,41,1000,1,232,60.6,10,main,sync,0,24,0,0.10714
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,42,1000,0,520,60.6,10,main,sync,0,52,0,0.075442
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,43,1000,1,220,60.6,10,main,sync,0,22,0,0.113236
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,44,1000,1,237,60.6,10,main,sync,0,24,0,0.09731
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,45,1000,1,221,60.6,10,main,sync,0,23,0,0.104805
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,46,1000,0,520,60.6,10,main,sync,0,52,0,0.135621
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,47,1000,1,223,60.6,10,main,sync,0,23,0,0.10394
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,48,1000,1,227,60.6,10,main,sync,0,23,0,0.1075
+libero_10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,49,1000,0,520,60.6,10,main,sync,0,52,0,0.164871
+libero_10,5,pick up the book and place it in the back compartment of the caddy,30,1000,1,159,56.5,10,main,sync,0,16,0,0.07732
+libero_10,5,pick up the book and place it in the back compartment of the caddy,31,1000,1,178,56.5,10,main,sync,0,18,0,0.078095
+libero_10,5,pick up the book and place it in the back compartment of the caddy,32,1000,1,167,56.5,10,main,sync,0,17,0,0.075462
+libero_10,5,pick up the book and place it in the back compartment of the caddy,33,1000,1,175,56.5,10,main,sync,0,18,0,0.076034
+libero_10,5,pick up the book and place it in the back compartment of the caddy,34,1000,1,210,56.5,10,main,sync,0,21,0,0.086542
+libero_10,5,pick up the book and place it in the back compartment of the caddy,35,1000,1,184,56.5,10,main,sync,0,19,0,0.076104
+libero_10,5,pick up the book and place it in the back compartment of the caddy,36,1000,0,520,56.5,10,main,sync,0,52,0,0.098498
+libero_10,5,pick up the book and place it in the back compartment of the caddy,37,1000,1,154,56.5,10,main,sync,0,16,0,0.067874
+libero_10,5,pick up the book and place it in the back compartment of the caddy,38,1000,1,155,56.5,10,main,sync,0,16,0,0.072835
+libero_10,5,pick up the book and place it in the back compartment of the caddy,39,1000,1,165,56.5,10,main,sync,0,17,0,0.075979
+libero_10,5,pick up the book and place it in the back compartment of the caddy,40,1000,1,164,38.4,10,main,sync,0,17,0,0.073733
+libero_10,5,pick up the book and place it in the back compartment of the caddy,41,1000,1,164,38.4,10,main,sync,0,17,0,0.075411
+libero_10,5,pick up the book and place it in the back compartment of the caddy,42,1000,1,336,38.4,10,main,sync,0,34,0,0.073381
+libero_10,5,pick up the book and place it in the back compartment of the caddy,43,1000,1,172,38.4,10,main,sync,0,18,0,0.078736
+libero_10,5,pick up the book and place it in the back compartment of the caddy,44,1000,1,166,38.4,10,main,sync,0,17,0,0.073615
+libero_10,5,pick up the book and place it in the back compartment of the caddy,45,1000,1,179,38.4,10,main,sync,0,18,0,0.075989
+libero_10,5,pick up the book and place it in the back compartment of the caddy,46,1000,1,152,38.4,10,main,sync,0,16,0,0.076719
+libero_10,5,pick up the book and place it in the back compartment of the caddy,47,1000,1,167,38.4,10,main,sync,0,17,0,0.077591
+libero_10,5,pick up the book and place it in the back compartment of the caddy,48,1000,1,216,38.4,10,main,sync,0,22,0,0.092407
+libero_10,5,pick up the book and place it in the back compartment of the caddy,49,1000,1,177,38.4,10,main,sync,0,18,0,0.076493
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,30,1000,1,228,62.3,10,main,sync,0,23,0,0.094492
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,31,1000,1,224,62.3,10,main,sync,0,23,0,0.105584
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,32,1000,0,520,62.3,10,main,sync,0,52,0,0.096407
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,33,1000,0,520,62.3,10,main,sync,0,52,0,0.115392
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,34,1000,0,520,62.3,10,main,sync,0,52,0,0.368982
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,35,1000,0,520,62.3,10,main,sync,0,52,0,0.348478
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,36,1000,0,520,62.3,10,main,sync,0,52,0,0.215629
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,37,1000,0,520,62.3,10,main,sync,0,52,0,0.374924
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,38,1000,1,232,62.3,10,main,sync,0,24,0,0.139101
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,39,1000,1,205,62.3,10,main,sync,0,21,0,0.140524
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,40,1000,1,207,57.0,10,main,sync,0,21,0,0.105719
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,41,1000,1,223,57.0,10,main,sync,0,23,0,0.104312
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,42,1000,1,211,57.0,10,main,sync,0,22,0,0.102656
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,43,1000,1,225,57.0,10,main,sync,0,23,0,0.095775
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,44,1000,0,520,57.0,10,main,sync,0,52,0,0.499412
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,45,1000,1,212,57.0,10,main,sync,0,22,0,0.104031
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,46,1000,1,339,57.0,10,main,sync,0,34,0,0.173301
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,47,1000,1,229,57.0,10,main,sync,0,23,0,0.099267
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,48,1000,1,270,57.0,10,main,sync,0,27,0,0.159262
+libero_10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,49,1000,0,520,57.0,10,main,sync,0,52,0,0.273374
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,30,1000,1,238,60.3,10,main,sync,0,24,0,0.163394
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,31,1000,1,232,60.3,10,main,sync,0,24,0,0.129263
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,32,1000,1,251,60.3,10,main,sync,0,26,0,0.195974
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,33,1000,0,520,60.3,10,main,sync,0,52,0,0.194689
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,34,1000,1,279,60.3,10,main,sync,0,28,0,0.154737
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,35,1000,1,240,60.3,10,main,sync,0,24,0,0.130721
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,36,1000,0,520,60.3,10,main,sync,0,52,0,0.70875
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,37,1000,1,249,60.3,10,main,sync,0,25,0,0.194648
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,38,1000,0,520,60.3,10,main,sync,0,52,0,0.07621
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,39,1000,1,253,60.3,10,main,sync,0,26,0,0.131909
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,40,1000,0,520,57.0,10,main,sync,0,52,0,0.533669
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,41,1000,1,245,57.0,10,main,sync,0,25,0,0.122163
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,42,1000,0,520,57.0,10,main,sync,0,52,0,0.692133
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,43,1000,1,243,57.0,10,main,sync,0,25,0,0.135229
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,44,1000,1,325,57.0,10,main,sync,0,33,0,0.143865
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,45,1000,1,279,57.0,10,main,sync,0,28,0,0.263743
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,46,1000,1,281,57.0,10,main,sync,0,29,0,0.151195
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,47,1000,0,520,57.0,10,main,sync,0,52,0,0.086228
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,48,1000,1,221,57.0,10,main,sync,0,23,0,0.141823
+libero_10,7,put both the alphabet soup and the cream cheese box in the basket,49,1000,1,233,57.0,10,main,sync,0,24,0,0.124457
+libero_10,8,put both moka pots on the stove,30,1000,0,520,100.5,10,main,sync,0,52,0,0.033075
+libero_10,8,put both moka pots on the stove,31,1000,1,367,100.5,10,main,sync,0,37,0,0.078136
+libero_10,8,put both moka pots on the stove,32,1000,0,520,100.5,10,main,sync,0,52,0,0.077901
+libero_10,8,put both moka pots on the stove,33,1000,1,389,100.5,10,main,sync,0,39,0,0.095616
+libero_10,8,put both moka pots on the stove,34,1000,0,520,100.5,10,main,sync,0,52,0,0.088677
+libero_10,8,put both moka pots on the stove,35,1000,1,372,100.5,10,main,sync,0,38,0,0.069161
+libero_10,8,put both moka pots on the stove,36,1000,0,520,100.5,10,main,sync,0,52,0,0.143965
+libero_10,8,put both moka pots on the stove,37,1000,0,520,100.5,10,main,sync,0,52,0,0.086834
+libero_10,8,put both moka pots on the stove,38,1000,1,366,100.5,10,main,sync,0,37,0,0.105712
+libero_10,8,put both moka pots on the stove,39,1000,0,520,100.5,10,main,sync,0,52,0,0.100942
+libero_10,8,put both moka pots on the stove,40,1000,0,520,98.2,10,main,sync,0,52,0,0.142769
+libero_10,8,put both moka pots on the stove,41,1000,1,425,98.2,10,main,sync,0,43,0,0.091685
+libero_10,8,put both moka pots on the stove,42,1000,1,390,98.2,10,main,sync,0,39,0,0.071256
+libero_10,8,put both moka pots on the stove,43,1000,1,418,98.2,10,main,sync,0,42,0,0.115687
+libero_10,8,put both moka pots on the stove,44,1000,0,520,98.2,10,main,sync,0,52,0,0.069013
+libero_10,8,put both moka pots on the stove,45,1000,1,382,98.2,10,main,sync,0,39,0,0.096242
+libero_10,8,put both moka pots on the stove,46,1000,1,398,98.2,10,main,sync,0,40,0,0.107098
+libero_10,8,put both moka pots on the stove,47,1000,1,392,98.2,10,main,sync,0,40,0,0.104267
+libero_10,8,put both moka pots on the stove,48,1000,1,392,98.2,10,main,sync,0,40,0,0.090956
+libero_10,8,put both moka pots on the stove,49,1000,1,455,98.2,10,main,sync,0,46,0,0.110362
+libero_10,9,put the yellow and white mug in the microwave and close it,30,1000,1,286,74.9,10,main,sync,0,29,0,0.110817
+libero_10,9,put the yellow and white mug in the microwave and close it,31,1000,1,378,74.9,10,main,sync,0,38,0,0.089552
+libero_10,9,put the yellow and white mug in the microwave and close it,32,1000,0,520,74.9,10,main,sync,0,52,0,0.187524
+libero_10,9,put the yellow and white mug in the microwave and close it,33,1000,1,249,74.9,10,main,sync,0,25,0,0.096598
+libero_10,9,put the yellow and white mug in the microwave and close it,34,1000,1,262,74.9,10,main,sync,0,27,0,0.106523
+libero_10,9,put the yellow and white mug in the microwave and close it,35,1000,0,520,74.9,10,main,sync,0,52,0,0.135961
+libero_10,9,put the yellow and white mug in the microwave and close it,36,1000,1,383,74.9,10,main,sync,0,39,0,0.151171
+libero_10,9,put the yellow and white mug in the microwave and close it,37,1000,1,260,74.9,10,main,sync,0,26,0,0.102742
+libero_10,9,put the yellow and white mug in the microwave and close it,38,1000,1,255,74.9,10,main,sync,0,26,0,0.102198
+libero_10,9,put the yellow and white mug in the microwave and close it,39,1000,0,520,74.9,10,main,sync,0,52,0,0.094894
+libero_10,9,put the yellow and white mug in the microwave and close it,40,1000,1,250,72.3,10,main,sync,0,25,0,0.104658
+libero_10,9,put the yellow and white mug in the microwave and close it,41,1000,1,258,72.3,10,main,sync,0,26,0,0.104255
+libero_10,9,put the yellow and white mug in the microwave and close it,42,1000,0,520,72.3,10,main,sync,0,52,0,0.178859
+libero_10,9,put the yellow and white mug in the microwave and close it,43,1000,1,294,72.3,10,main,sync,0,30,0,0.131065
+libero_10,9,put the yellow and white mug in the microwave and close it,44,1000,0,520,72.3,10,main,sync,0,52,0,0.205725
+libero_10,9,put the yellow and white mug in the microwave and close it,45,1000,1,297,72.3,10,main,sync,0,30,0,0.132266
+libero_10,9,put the yellow and white mug in the microwave and close it,46,1000,1,237,72.3,10,main,sync,0,24,0,0.113271
+libero_10,9,put the yellow and white mug in the microwave and close it,47,1000,1,259,72.3,10,main,sync,0,26,0,0.14075
+libero_10,9,put the yellow and white mug in the microwave and close it,48,1000,1,371,72.3,10,main,sync,0,38,0,0.14236
+libero_10,9,put the yellow and white mug in the microwave and close it,49,1000,1,267,72.3,10,main,sync,0,27,0,0.100986
