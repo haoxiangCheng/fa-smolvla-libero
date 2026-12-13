@@ -3,7 +3,7 @@
 逐批动作（环境动作空间）另存 <out>/actions/*.npz，供后续指标复算。
 输出 <out>/{config.yaml, episodes.csv, git_sha.txt, videos/}。wall_s 为整批（n_envs 局并行）墙钟时间。
 """
-import argparse, csv, os, subprocess, time
+import argparse, csv, faulthandler, os, subprocess, time
 from pathlib import Path
 import numpy as np, torch, yaml, imageio.v2 as imageio
 from huggingface_hub import snapshot_download
@@ -98,6 +98,9 @@ def main():
         if not todo:
             continue
         for seed, b in todo:
+            # 单批看门狗：建环境偶发卡死（d3d12/forkserver，无异常、GPU 空转），超时打印堆栈并退出，
+            # 由 scripts/retry.sh 重跑，已完成的批按 done_keys 跳过。须小于 sentinel 的 10 min 空转阈值。
+            faulthandler.dump_traceback_later(int(os.environ.get("EVAL_BATCH_TIMEOUT", "420")), exit=True)
             t_env = time.time()
             set_seed(seed)
             init = [a.init_start + b * a.n_envs + i for i in range(a.n_envs)]
@@ -139,6 +142,7 @@ def main():
                       f"wall={wall:.1f}s env+wall={time.time()-t_env:.1f}s torch_peak={vram:.0f}MiB", flush=True)
             finally:
                 env.close()
+                faulthandler.cancel_dump_traceback_later()
 
 
 if __name__ == "__main__":   # forkserver 子进程会重新导入本文件，入口保护必须保留
