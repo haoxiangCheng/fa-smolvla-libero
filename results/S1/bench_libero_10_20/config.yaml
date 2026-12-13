@@ -1,0 +1,13 @@
+episodes_per_task: 20
+n_action_steps: 10
+n_envs: 20
+out: results/S1/bench_libero_10_20
+policy: main
+policy_path: /home/hao/.cache/huggingface/hub/models--lerobot--smolvla_libero/snapshots/1611e7bf8e0769ca05e39c7604fdee32a96dd82d
+protocol: draft-s1
+seeds:
+- 1000
+suite: libero_10
+task_ids:
+- 0
+video: 0

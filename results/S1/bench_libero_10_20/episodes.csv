@@ -1,0 +1,21 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,0,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,1,1000,1,267,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,2,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,3,1000,1,272,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,4,1000,1,514,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,5,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,6,1000,1,308,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,7,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,8,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,9,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,10,1000,1,262,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,11,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,12,1000,1,250,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,13,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,14,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,15,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,16,1000,1,258,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,17,1000,1,363,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,18,1000,0,520,140.5,20,main
+libero_10,0,put both the alphabet soup and the tomato sauce in the basket,19,1000,1,335,140.5,20,main

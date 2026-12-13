@@ -1,0 +1,13 @@
+episodes_per_task: 10
+n_action_steps: 1
+n_envs: 10
+out: results/S1/smoke_ref
+policy: reference
+policy_path: /home/hao/.cache/huggingface/hub/models--HuggingFaceVLA--smolvla_libero/snapshots/6721902bc4d61e50a3bfdb11dfb4cb626f05d102
+protocol: draft-s1
+seeds:
+- 1000
+suite: libero_spatial
+task_ids:
+- 0
+video: 0

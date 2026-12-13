@@ -1,0 +1,2 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,0,1000,1,78,13.3,1,main

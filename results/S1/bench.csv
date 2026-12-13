@@ -1,0 +1,6 @@
+suite,n_envs,ep,wall_s,env_wall_s,sum_sr,peak_gpu_mib,mean_gpu_util,peak_ram_gib,batch_steps
+libero_spatial,5,5,22.4,36,5,4279.0,16,16.8,83
+libero_spatial,10,10,31.7,47,10,6927.0,27,26.6,83
+libero_spatial,20,0,FAIL rc=124,1883,0,12212.0,1,43.2,0
+libero_10,10,10,66.1,94,4,8359.0,24,30.8,520
+libero_10,20,20,140.5,173,9,15065.0,26,48.6,520

@@ -1,0 +1,6 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,0,1000,1,78,22.4,5,main
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1000,1,83,22.4,5,main
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,2,1000,1,80,22.4,5,main
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,3,1000,1,81,22.4,5,main
+libero_spatial,0,pick up the black bowl between the plate and the ramekin and place it on the plate,4,1000,1,76,22.4,5,main

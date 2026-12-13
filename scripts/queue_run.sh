@@ -25,10 +25,10 @@ while true; do
   mv "$job" $Q/running/
   log=logs/jobs/$name.log
   echo "[queue] $(date '+%F %T') START $name" | tee -a logs/queue_history.log
-  ( JOB_NAME=$name bash $Q/running/$name.sh ) > "$log" 2>&1 &
+  JOB_NAME=$name setsid bash $Q/running/$name.sh > "$log" 2>&1 &   # 独立进程组，STOP 时连 python 一起杀
   pid=$!; echo $pid > $Q/running/$name.pid
   while kill -0 $pid 2>/dev/null; do
-    if [ -f $Q/STOP ]; then kill -TERM $pid; sleep 10; kill -KILL $pid 2>/dev/null; fi
+    if [ -f $Q/STOP ]; then kill -TERM -- -$pid; sleep 10; kill -KILL -- -$pid 2>/dev/null; fi
     sleep 30
   done
   wait $pid; rc=$?
