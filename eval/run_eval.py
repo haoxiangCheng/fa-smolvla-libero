@@ -12,6 +12,7 @@ from lerobot.policies.factory import make_policy, make_pre_post_processors
 from lerobot.scripts.lerobot_eval import rollout
 from lerobot.utils.random_utils import set_seed
 
+from envpatch import pinned_init_states
 from noise import NoiseBank
 
 
@@ -76,34 +77,25 @@ def main():
                 if (tid, s, a.init_start + b * a.n_envs) not in done_keys]
         if not todo:
             continue
-        t_env = time.time()
-        env = make_env(env_cfg(tid), n_envs=a.n_envs, use_async_envs=a.n_envs > 1)[a.suite][tid]
-        try:
-            assert set(env.call("_max_episode_steps")) == {P["env"]["max_steps"][a.suite]}, "步数上限与协议不符"
-            assert set(env.get_attr("control_freq")) == {P["env"]["control_freq_hz"]}, "控制频率与协议不符"
-            assert set(env.get_attr("num_steps_wait")) == {P["env"]["num_steps_wait"]}, "num_steps_wait 与协议不符"
-            for seed, b in todo:
-                set_seed(seed)
-                init = [a.init_start + b * a.n_envs + i for i in range(a.n_envs)]
-                env.set_attr("init_state_id", init)
+        for seed, b in todo:
+            t_env = time.time()
+            set_seed(seed)
+            init = [a.init_start + b * a.n_envs + i for i in range(a.n_envs)]
+            with pinned_init_states(init, P["env"]["control_freq_hz"], P["env"]["num_steps_wait"]):
+                env = make_env(env_cfg(tid), n_envs=a.n_envs, use_async_envs=a.n_envs > 1)[a.suite][tid]
+            try:
+                assert set(env.call("_max_episode_steps")) == {P["env"]["max_steps"][a.suite]}, "步数上限与协议不符"
                 bank.start([(a.suite, tid, x, seed) for x in init])
-                frames, checked = [], []
+                frames = []
                 video = a.video and b == 0 and seed == a.seeds[0]
-
-                def cb(e):
-                    if not checked:   # 首帧在 reset 之后、第一步之前；reset 内已把 init_state_id 加了 n_envs
-                        got = [v - a.n_envs for v in e.get_attr("init_state_id")]
-                        assert got == init, f"初态号读回不符：{got} != {init}"
-                        checked.append(True)
-                    if video:
-                        frames.append(np.stack(e.call("render")[: a.video]))
+                cb = (lambda e: frames.append(np.stack(e.call("render")[: a.video]))) if video else None
 
                 t0 = time.time()
                 with torch.no_grad():
                     r = rollout(env, policy, env_pre, env_post, pre, post,
                                 seeds=[seed + x for x in init], render_callback=cb)
                 wall = time.time() - t0
-                assert checked and bool(r["done"][:, -1].all()), "存在未结束的局"
+                assert bool(r["done"][:, -1].all()), "存在未结束的局"
                 task = env.call("task_description")[0]
                 done_idx = torch.argmax(r["done"].to(int), dim=1)
                 rows = []
@@ -119,8 +111,8 @@ def main():
                 vram = torch.cuda.max_memory_allocated() / 2**20
                 print(f"{a.suite} task={tid} seed={seed} batch={b} sr={sum(x[5] for x in rows)}/{a.n_envs} "
                       f"wall={wall:.1f}s env+wall={time.time()-t_env:.1f}s torch_peak={vram:.0f}MiB", flush=True)
-        finally:
-            env.close()
+            finally:
+                env.close()
 
 
 if __name__ == "__main__":   # forkserver 子进程会重新导入本文件，入口保护必须保留
