@@ -67,6 +67,14 @@ def expected_tasks(run_dir):
     except Exception:
         return None
 
+def total_steps(run_dir):
+    """训练总步数：run 目录 config.yaml 的 total_steps；读不到时视为很大（停滞检查全程生效）。"""
+    try:
+        import yaml
+        return float(yaml.safe_load((run_dir / "config.yaml").read_text())["total_steps"])
+    except Exception:
+        return 1e9
+
 def check(job, started):
     # 训练 loss
     for p in newest_runs("results/*/*/train_metrics.csv", started):
@@ -82,7 +90,7 @@ def check(job, started):
         if old:
             l0 = sum(float(r["loss"]) for r in old[-20:]) / len(old[-20:])
             l1 = sum(float(r["loss"]) for r in rows[-20:]) / len(rows[-20:])
-            if l0 > 0 and (l0 - l1) / l0 < RULES["loss_min_rel_drop"] and last < 0.5 * float(os.environ.get("TOTAL_STEPS", 1e9)):
+            if l0 > 0 and (l0 - l1) / l0 < RULES["loss_min_rel_drop"] and last < 0.5 * total_steps(p.parent):
                 return f"{job}: loss 停滞（{l0:.4f}->{l1:.4f}）@ {p}"
         ck = list((PROJ / "checkpoints").glob(f"{p.parent.name}/**/*"))
         if ck and time.time() - max(os.path.getmtime(c) for c in ck) > RULES["ckpt_stale_min"] * 60:

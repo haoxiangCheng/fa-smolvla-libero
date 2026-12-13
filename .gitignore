@@ -6,3 +6,4 @@ queue/
 results/**/videos/
 work_smoke/
 __pycache__/
+data/act_cache/
