@@ -1,5 +1,5 @@
 # 评测协议草案（S1 起草；S2 末冻结并打 tag protocol-v1，之后改动须经用户同意）
-version: draft-s1
+version: draft-s2
 policy:
   main: {repo: lerobot/smolvla_libero, revision: 1611e7bf8e0769ca05e39c7604fdee32a96dd82d, n_action_steps: 10, chunk_size: 50, num_steps: 10,
          rename_map: {observation.images.image: observation.images.camera1, observation.images.image2: observation.images.camera2}}
@@ -18,15 +18,29 @@ seeds: [1000, 2000, 3000]        # lerobot 默认 1000；种子只影响策略�
 init_states:
   per_task_available: 50
   e0: "0-9（lerobot-eval 默认序列）"
-  test: "0-29"                   # 草案，S2 冻结前确认
-  dev: "40-49"                   # 草案
-  note: "0.7.1 向量环境不自动 reset，终止后不会跳过初态；episodes.csv 逐局记录实际初态号"
-async:                           # S2 实现 M-A 时逐条定下
+  test: "0-9"                    # 暂定：10 初态 × 3 种子 = 300 局/组/套件；NA/Skip(Δ=4) 落差测出后定稿
+  dev: "30-49"                   # 调参与 G2 试跑只用 dev
+  note: "run_eval 显式写入 init_state_id 并在 reset 后读回断言。学习型方法不在 LIBERO init states 上训练，test 与 E0 的 0-9 重叠无泄露"
+noise: "流匹配噪声由 (suite, task, init, seed, 请求时刻 t) 决定（eval/noise.py），各方法共享"
+async:                           # M-A 时序，对所有方法一致
   k: 10
   H: 50
   delta_steps: [0, 2, 4, 8]      # Δ=4 对应仿真时间 200 ms；不标为 Orin 实测
-  first_chunk_warmup: TBD
-  queue_empty: TBD
-  request_timeout: TBD
-  episode_tail: TBD
-stats: {noninferiority_margin_pt: -3, pairing: [task, init_state, instruction, perturbation], seed_level_report: true}
+  request_times: "t = 0, k, 2k, ...；t 时刻观测发请求，t+Δ 换成新块"
+  first_chunk_warmup: "t=0 首块同步取得（物理暂停），从索引 0 执行；Δ 从 t=k 的请求起生效"
+  queue_empty: "Δ<k<H 下正常不会发生；若发生，位移动作置零、夹爪保持上一指令，并逐局计数"
+  request_timeout: "仿真内 Δ 确定性注入，无超时；真实时延只在 E6 测量"
+  episode_tail: "到 max_steps 截断；未用上的请求仍计入 VLM 调用数"
+  sync: "每 k 步推理一次，推理期间物理暂停；只作无延迟参考，另报含推理时间的完成时间（请求数 × E6 单环境 p50）"
+  overrun_rate: "E6 单环境端到端延迟超过 Δ×50ms 的请求占比（主口径），另报超过 k×50ms 的占比"
+  delta0_check: "Δ=0 时 NA 与 Skip 动作逐步一致；不通过不得打 protocol-v1"
+perturbation:                    # dev/test 不交叉
+  para: "同义替换/语序调整/干扰子句各 1/3；dev 与 test 用不同模板族（configs/instructions_{dev,test}.yaml）"
+  pert_seeds: {dev: "0-99", test: "100-199"}
+seed_pairing: "学习型方法 3 个训练种子与评测种子 1000/2000/3000 一一配对（3 组，非 9 组全组合）"
+stats:
+  noninferiority_margin_pt: -3
+  pairing: [task, init_state, seed, instruction, perturbation]
+  seed_level_report: true
+  bootstrap: {resamples: 10000, rng_seed: 0, unit: "任务内对 (task, init) 整簇重采样（分层，主结果）", also: "按任务整簇（泛化）"}
+  two_suite: "两套件各自计算后等权平均"

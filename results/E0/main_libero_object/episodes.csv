@@ -1,0 +1,301 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy
+libero_object,0,pick up the alphabet soup and place it in the basket,0,1000,1,139,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,1,1000,1,129,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,2,1000,1,129,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,3,1000,1,140,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,4,1000,1,138,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,5,1000,1,141,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,6,1000,1,147,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,7,1000,1,141,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,8,1000,1,142,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,9,1000,1,151,26.6,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,0,2000,1,142,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,1,2000,1,130,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,2,2000,1,130,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,3,2000,1,133,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,4,2000,1,139,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,5,2000,1,132,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,6,2000,1,147,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,7,2000,1,151,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,8,2000,1,149,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,9,2000,1,148,24.4,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,0,3000,1,137,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,1,3000,1,140,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,2,3000,1,130,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,3,3000,1,138,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,4,3000,1,141,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,5,3000,1,140,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,6,3000,1,142,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,7,3000,1,148,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,8,3000,1,147,24.5,10,main
+libero_object,0,pick up the alphabet soup and place it in the basket,9,3000,1,142,24.5,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,0,1000,1,122,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,1,1000,0,280,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,2,1000,1,125,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,3,1000,1,135,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,4,1000,1,129,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,5,1000,1,121,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,6,1000,1,123,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,7,1000,1,122,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,8,1000,1,122,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,9,1000,1,123,34.3,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,0,2000,1,122,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,1,2000,1,122,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,2,2000,1,126,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,3,2000,1,132,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,4,2000,1,124,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,5,2000,1,121,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,6,2000,1,125,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,7,2000,1,122,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,8,2000,1,122,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,9,2000,1,129,22.2,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,0,3000,1,121,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,1,3000,1,123,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,2,3000,1,122,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,3,3000,1,135,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,4,3000,1,126,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,5,3000,1,121,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,6,3000,1,123,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,7,3000,1,124,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,8,3000,1,130,22.8,10,main
+libero_object,1,pick up the cream cheese and place it in the basket,9,3000,1,130,22.8,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,0,1000,1,112,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,1,1000,1,109,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,2,1000,0,280,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,3,1000,1,115,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,4,1000,1,105,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,5,1000,1,116,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,6,1000,1,115,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,7,1000,1,108,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,8,1000,0,280,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,9,1000,1,111,34.6,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,0,2000,1,115,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,1,2000,1,151,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,2,2000,0,280,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,3,2000,1,115,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,4,2000,1,104,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,5,2000,1,115,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,6,2000,1,113,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,7,2000,1,108,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,8,2000,0,280,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,9,2000,1,116,33.4,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,0,3000,1,114,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,1,3000,1,151,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,2,3000,0,280,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,3,3000,1,116,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,4,3000,1,106,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,5,3000,1,117,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,6,3000,1,114,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,7,3000,1,108,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,8,3000,0,280,34.1,10,main
+libero_object,2,pick up the salad dressing and place it in the basket,9,3000,1,115,34.1,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,0,1000,1,127,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,1,1000,1,120,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,2,1000,1,122,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,3,1000,1,125,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,4,1000,1,166,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,5,1000,1,173,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,6,1000,0,280,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,7,1000,1,203,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,8,1000,1,178,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,9,1000,1,179,36.2,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,0,2000,1,127,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,1,2000,0,280,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,2,2000,0,280,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,3,2000,1,128,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,4,2000,1,166,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,5,2000,1,176,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,6,2000,1,170,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,7,2000,0,280,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,8,2000,0,280,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,9,2000,1,180,35.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,0,3000,1,127,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,1,3000,0,280,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,2,3000,1,181,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,3,3000,1,128,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,4,3000,1,168,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,5,3000,1,176,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,6,3000,1,166,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,7,3000,0,280,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,8,3000,1,173,32.4,10,main
+libero_object,3,pick up the bbq sauce and place it in the basket,9,3000,1,176,32.4,10,main
+libero_object,4,pick up the ketchup and place it in the basket,0,1000,0,280,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,1,1000,1,135,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,2,1000,1,139,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,3,1000,1,138,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,4,1000,0,280,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,5,1000,0,280,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,6,1000,1,138,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,7,1000,1,135,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,8,1000,1,141,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,9,1000,1,142,36.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,0,2000,0,280,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,1,2000,1,137,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,2,2000,1,140,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,3,2000,1,138,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,4,2000,0,280,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,5,2000,0,280,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,6,2000,1,139,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,7,2000,1,141,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,8,2000,1,140,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,9,2000,1,141,35.6,10,main
+libero_object,4,pick up the ketchup and place it in the basket,0,3000,1,131,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,1,3000,1,136,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,2,3000,1,139,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,3,3000,1,138,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,4,3000,0,280,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,5,3000,0,280,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,6,3000,1,160,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,7,3000,1,135,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,8,3000,1,141,35.3,10,main
+libero_object,4,pick up the ketchup and place it in the basket,9,3000,1,142,35.3,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,0,1000,1,133,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,1,1000,1,132,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,2,1000,1,131,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,3,1000,0,280,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,4,1000,1,209,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,5,1000,0,280,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,6,1000,1,127,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,7,1000,1,129,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,8,1000,1,127,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,9,1000,1,227,35.8,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,0,2000,1,137,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,1,2000,1,130,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,2,2000,1,131,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,3,2000,0,280,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,4,2000,0,280,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,5,2000,0,280,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,6,2000,1,175,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,7,2000,1,127,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,8,2000,1,127,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,9,2000,1,232,37.1,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,0,3000,1,117,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,1,3000,1,131,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,2,3000,1,130,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,3,3000,1,231,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,4,3000,0,280,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,5,3000,0,280,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,6,3000,1,130,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,7,3000,1,127,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,8,3000,1,129,37.7,10,main
+libero_object,5,pick up the tomato sauce and place it in the basket,9,3000,1,273,37.7,10,main
+libero_object,6,pick up the butter and place it in the basket,0,1000,1,148,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,1,1000,1,144,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,2,1000,1,141,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,3,1000,1,145,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,4,1000,1,158,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,5,1000,1,145,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,6,1000,1,151,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,7,1000,1,149,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,8,1000,1,144,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,9,1000,1,141,25.9,10,main
+libero_object,6,pick up the butter and place it in the basket,0,2000,1,143,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,1,2000,1,144,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,2,2000,1,144,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,3,2000,1,147,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,4,2000,1,182,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,5,2000,1,137,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,6,2000,1,155,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,7,2000,1,144,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,8,2000,1,147,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,9,2000,1,141,26.9,10,main
+libero_object,6,pick up the butter and place it in the basket,0,3000,1,142,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,1,3000,1,143,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,2,3000,1,141,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,3,3000,1,145,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,4,3000,1,141,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,5,3000,1,139,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,6,3000,1,156,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,7,3000,1,141,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,8,3000,1,140,24.5,10,main
+libero_object,6,pick up the butter and place it in the basket,9,3000,1,140,24.5,10,main
+libero_object,7,pick up the milk and place it in the basket,0,1000,1,129,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,1,1000,1,123,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,2,1000,0,280,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,3,1000,1,164,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,4,1000,1,123,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,5,1000,1,127,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,6,1000,1,129,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,7,1000,1,126,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,8,1000,1,127,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,9,1000,1,119,35.5,10,main
+libero_object,7,pick up the milk and place it in the basket,0,2000,1,134,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,1,2000,1,124,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,2,2000,0,280,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,3,2000,1,168,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,4,2000,1,122,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,5,2000,1,128,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,6,2000,1,139,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,7,2000,1,127,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,8,2000,1,126,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,9,2000,1,120,33.6,10,main
+libero_object,7,pick up the milk and place it in the basket,0,3000,1,130,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,1,3000,1,124,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,2,3000,0,280,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,3,3000,1,165,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,4,3000,1,122,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,5,3000,1,127,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,6,3000,1,126,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,7,3000,1,128,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,8,3000,1,126,33.7,10,main
+libero_object,7,pick up the milk and place it in the basket,9,3000,1,121,33.7,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,0,1000,1,143,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,1,1000,1,151,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,2,1000,1,190,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,3,1000,1,146,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,4,1000,0,280,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,5,1000,1,153,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,6,1000,1,145,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,7,1000,1,143,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,8,1000,1,152,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,9,1000,1,148,34.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,0,2000,1,143,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,1,2000,1,157,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,2,2000,1,191,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,3,2000,1,144,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,4,2000,1,183,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,5,2000,1,151,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,6,2000,1,150,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,7,2000,1,144,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,8,2000,1,150,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,9,2000,1,146,30.1,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,0,3000,1,144,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,1,3000,1,150,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,2,3000,0,280,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,3,3000,1,148,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,4,3000,1,199,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,5,3000,1,156,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,6,3000,1,146,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,7,3000,1,143,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,8,3000,1,150,33.5,10,main
+libero_object,8,pick up the chocolate pudding and place it in the basket,9,3000,1,145,33.5,10,main
+libero_object,9,pick up the orange juice and place it in the basket,0,1000,1,140,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,1,1000,1,140,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,2,1000,1,119,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,3,1000,1,110,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,4,1000,1,118,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,5,1000,1,112,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,6,1000,1,121,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,7,1000,1,123,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,8,1000,1,111,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,9,1000,1,125,22.2,10,main
+libero_object,9,pick up the orange juice and place it in the basket,0,2000,1,132,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,1,2000,1,138,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,2,2000,1,154,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,3,2000,1,114,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,4,2000,1,119,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,5,2000,1,112,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,6,2000,1,122,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,7,2000,1,120,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,8,2000,1,113,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,9,2000,1,127,24.6,10,main
+libero_object,9,pick up the orange juice and place it in the basket,0,3000,1,132,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,1,3000,1,125,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,2,3000,1,117,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,3,3000,1,112,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,4,3000,1,120,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,5,3000,1,112,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,6,3000,1,120,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,7,3000,1,121,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,8,3000,1,113,24.7,10,main
+libero_object,9,pick up the orange juice and place it in the basket,9,3000,1,124,24.7,10,main

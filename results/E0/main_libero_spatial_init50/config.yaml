@@ -1,0 +1,22 @@
+episodes_per_task: 50
+n_action_steps: 10
+n_envs: 10
+out: results/E0/main_libero_spatial_init50
+policy: main
+policy_path: /home/hao/.cache/huggingface/hub/models--lerobot--smolvla_libero/snapshots/1611e7bf8e0769ca05e39c7604fdee32a96dd82d
+protocol: draft-s1
+seeds:
+- 1000
+suite: libero_spatial
+task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+video: 0

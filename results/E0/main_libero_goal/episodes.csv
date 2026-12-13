@@ -1,0 +1,301 @@
+suite,task_id,task,init_state,seed,success,steps,wall_s,n_envs,policy
+libero_goal,0,open the middle drawer of the cabinet,0,1000,1,171,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,1,1000,1,123,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,2,1000,1,124,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,3,1000,1,110,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,4,1000,1,116,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,5,1000,1,116,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,6,1000,1,122,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,7,1000,1,117,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,8,1000,1,125,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,9,1000,1,116,41.9,10,main
+libero_goal,0,open the middle drawer of the cabinet,0,2000,1,126,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,1,2000,1,114,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,2,2000,1,128,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,3,2000,1,115,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,4,2000,1,122,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,5,2000,1,115,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,6,2000,1,121,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,7,2000,1,112,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,8,2000,1,121,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,9,2000,1,127,34.7,10,main
+libero_goal,0,open the middle drawer of the cabinet,0,3000,1,126,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,1,3000,1,117,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,2,3000,1,115,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,3,3000,1,116,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,4,3000,1,119,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,5,3000,1,117,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,6,3000,1,136,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,7,3000,1,115,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,8,3000,1,164,40.5,10,main
+libero_goal,0,open the middle drawer of the cabinet,9,3000,1,124,40.5,10,main
+libero_goal,1,put the bowl on the stove,0,1000,1,84,28.5,10,main
+libero_goal,1,put the bowl on the stove,1,1000,1,82,28.5,10,main
+libero_goal,1,put the bowl on the stove,2,1000,1,89,28.5,10,main
+libero_goal,1,put the bowl on the stove,3,1000,1,89,28.5,10,main
+libero_goal,1,put the bowl on the stove,4,1000,1,84,28.5,10,main
+libero_goal,1,put the bowl on the stove,5,1000,1,85,28.5,10,main
+libero_goal,1,put the bowl on the stove,6,1000,1,94,28.5,10,main
+libero_goal,1,put the bowl on the stove,7,1000,1,87,28.5,10,main
+libero_goal,1,put the bowl on the stove,8,1000,1,87,28.5,10,main
+libero_goal,1,put the bowl on the stove,9,1000,1,86,28.5,10,main
+libero_goal,1,put the bowl on the stove,0,2000,1,85,27.5,10,main
+libero_goal,1,put the bowl on the stove,1,2000,1,85,27.5,10,main
+libero_goal,1,put the bowl on the stove,2,2000,1,82,27.5,10,main
+libero_goal,1,put the bowl on the stove,3,2000,1,86,27.5,10,main
+libero_goal,1,put the bowl on the stove,4,2000,1,80,27.5,10,main
+libero_goal,1,put the bowl on the stove,5,2000,1,86,27.5,10,main
+libero_goal,1,put the bowl on the stove,6,2000,1,88,27.5,10,main
+libero_goal,1,put the bowl on the stove,7,2000,1,88,27.5,10,main
+libero_goal,1,put the bowl on the stove,8,2000,1,86,27.5,10,main
+libero_goal,1,put the bowl on the stove,9,2000,1,90,27.5,10,main
+libero_goal,1,put the bowl on the stove,0,3000,1,88,28.0,10,main
+libero_goal,1,put the bowl on the stove,1,3000,1,82,28.0,10,main
+libero_goal,1,put the bowl on the stove,2,3000,1,85,28.0,10,main
+libero_goal,1,put the bowl on the stove,3,3000,1,85,28.0,10,main
+libero_goal,1,put the bowl on the stove,4,3000,1,82,28.0,10,main
+libero_goal,1,put the bowl on the stove,5,3000,1,86,28.0,10,main
+libero_goal,1,put the bowl on the stove,6,3000,1,91,28.0,10,main
+libero_goal,1,put the bowl on the stove,7,3000,1,85,28.0,10,main
+libero_goal,1,put the bowl on the stove,8,3000,1,86,28.0,10,main
+libero_goal,1,put the bowl on the stove,9,3000,1,89,28.0,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,0,1000,1,86,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,1,1000,1,93,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,2,1000,1,98,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,3,1000,1,91,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,4,1000,1,87,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,5,1000,1,86,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,6,1000,1,84,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,7,1000,1,93,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,8,1000,1,96,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,9,1000,1,88,29.2,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,0,2000,1,87,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,1,2000,1,90,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,2,2000,1,98,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,3,2000,1,101,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,4,2000,1,90,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,5,2000,1,87,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,6,2000,1,85,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,7,2000,1,86,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,8,2000,1,96,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,9,2000,1,89,29.9,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,0,3000,1,84,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,1,3000,1,91,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,2,3000,1,92,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,3,3000,0,300,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,4,3000,1,93,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,5,3000,0,300,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,6,3000,1,83,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,7,3000,1,90,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,8,3000,1,94,54.5,10,main
+libero_goal,2,put the wine bottle on top of the cabinet,9,3000,1,87,54.5,10,main
+libero_goal,3,open the top drawer and put the bowl inside,0,1000,0,300,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,1,1000,1,174,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,2,1000,1,179,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,3,1000,1,175,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,4,1000,1,229,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,5,1000,1,238,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,6,1000,1,188,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,7,1000,1,178,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,8,1000,1,151,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,9,1000,1,194,61.1,10,main
+libero_goal,3,open the top drawer and put the bowl inside,0,2000,1,170,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,1,2000,1,171,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,2,2000,1,175,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,3,2000,1,168,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,4,2000,1,220,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,5,2000,0,300,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,6,2000,0,300,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,7,2000,1,172,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,8,2000,1,168,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,9,2000,0,300,61.6,10,main
+libero_goal,3,open the top drawer and put the bowl inside,0,3000,1,169,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,1,3000,1,172,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,2,3000,1,183,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,3,3000,1,214,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,4,3000,1,180,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,5,3000,1,257,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,6,3000,1,244,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,7,3000,0,300,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,8,3000,0,300,64.4,10,main
+libero_goal,3,open the top drawer and put the bowl inside,9,3000,1,233,64.4,10,main
+libero_goal,4,put the bowl on top of the cabinet,0,1000,1,120,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,1,1000,1,90,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,2,1000,1,85,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,3,1000,1,86,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,4,1000,1,83,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,5,1000,1,82,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,6,1000,1,118,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,7,1000,1,88,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,8,1000,1,83,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,9,1000,1,82,31.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,0,2000,1,144,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,1,2000,1,82,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,2,2000,1,82,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,3,2000,1,87,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,4,2000,1,81,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,5,2000,1,85,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,6,2000,1,83,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,7,2000,1,86,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,8,2000,1,82,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,9,2000,1,83,32.1,10,main
+libero_goal,4,put the bowl on top of the cabinet,0,3000,1,121,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,1,3000,1,83,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,2,3000,1,81,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,3,3000,1,86,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,4,3000,1,85,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,5,3000,1,116,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,6,3000,1,81,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,7,3000,1,88,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,8,3000,1,81,32.6,10,main
+libero_goal,4,put the bowl on top of the cabinet,9,3000,1,82,32.6,10,main
+libero_goal,5,push the plate to the front of the stove,0,1000,1,139,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,1,1000,1,127,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,2,1000,1,130,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,3,1000,1,148,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,4,1000,1,139,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,5,1000,1,116,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,6,1000,1,126,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,7,1000,1,131,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,8,1000,1,133,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,9,1000,1,131,38.0,10,main
+libero_goal,5,push the plate to the front of the stove,0,2000,1,132,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,1,2000,1,121,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,2,2000,1,122,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,3,2000,1,155,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,4,2000,1,124,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,5,2000,1,116,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,6,2000,1,122,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,7,2000,1,156,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,8,2000,1,150,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,9,2000,1,144,39.5,10,main
+libero_goal,5,push the plate to the front of the stove,0,3000,1,132,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,1,3000,1,133,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,2,3000,1,124,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,3,3000,1,137,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,4,3000,1,140,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,5,3000,1,119,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,6,3000,1,130,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,7,3000,1,137,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,8,3000,1,127,55.8,10,main
+libero_goal,5,push the plate to the front of the stove,9,3000,0,300,55.8,10,main
+libero_goal,6,put the cream cheese in the bowl,0,1000,0,300,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,1,1000,1,91,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,2,1000,0,300,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,3,1000,1,84,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,4,1000,0,300,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,5,1000,0,300,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,6,1000,0,300,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,7,1000,1,92,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,8,1000,1,85,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,9,1000,1,99,61.8,10,main
+libero_goal,6,put the cream cheese in the bowl,0,2000,0,300,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,1,2000,1,89,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,2,2000,1,246,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,3,2000,0,300,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,4,2000,0,300,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,5,2000,0,300,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,6,2000,0,300,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,7,2000,1,81,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,8,2000,1,84,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,9,2000,1,97,59.0,10,main
+libero_goal,6,put the cream cheese in the bowl,0,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,1,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,2,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,3,3000,1,90,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,4,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,5,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,6,3000,0,300,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,7,3000,1,83,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,8,3000,1,88,65.1,10,main
+libero_goal,6,put the cream cheese in the bowl,9,3000,0,300,65.1,10,main
+libero_goal,7,turn on the stove,0,1000,1,80,30.8,10,main
+libero_goal,7,turn on the stove,1,1000,1,71,30.8,10,main
+libero_goal,7,turn on the stove,2,1000,1,114,30.8,10,main
+libero_goal,7,turn on the stove,3,1000,1,76,30.8,10,main
+libero_goal,7,turn on the stove,4,1000,1,75,30.8,10,main
+libero_goal,7,turn on the stove,5,1000,1,77,30.8,10,main
+libero_goal,7,turn on the stove,6,1000,1,78,30.8,10,main
+libero_goal,7,turn on the stove,7,1000,1,107,30.8,10,main
+libero_goal,7,turn on the stove,8,1000,1,71,30.8,10,main
+libero_goal,7,turn on the stove,9,1000,1,70,30.8,10,main
+libero_goal,7,turn on the stove,0,2000,1,82,30.3,10,main
+libero_goal,7,turn on the stove,1,2000,1,76,30.3,10,main
+libero_goal,7,turn on the stove,2,2000,1,123,30.3,10,main
+libero_goal,7,turn on the stove,3,2000,1,76,30.3,10,main
+libero_goal,7,turn on the stove,4,2000,1,75,30.3,10,main
+libero_goal,7,turn on the stove,5,2000,1,77,30.3,10,main
+libero_goal,7,turn on the stove,6,2000,1,78,30.3,10,main
+libero_goal,7,turn on the stove,7,2000,1,82,30.3,10,main
+libero_goal,7,turn on the stove,8,2000,1,76,30.3,10,main
+libero_goal,7,turn on the stove,9,2000,1,73,30.3,10,main
+libero_goal,7,turn on the stove,0,3000,1,84,26.3,10,main
+libero_goal,7,turn on the stove,1,3000,1,71,26.3,10,main
+libero_goal,7,turn on the stove,2,3000,1,73,26.3,10,main
+libero_goal,7,turn on the stove,3,3000,1,77,26.3,10,main
+libero_goal,7,turn on the stove,4,3000,1,78,26.3,10,main
+libero_goal,7,turn on the stove,5,3000,1,78,26.3,10,main
+libero_goal,7,turn on the stove,6,3000,1,79,26.3,10,main
+libero_goal,7,turn on the stove,7,3000,1,78,26.3,10,main
+libero_goal,7,turn on the stove,8,3000,1,76,26.3,10,main
+libero_goal,7,turn on the stove,9,3000,1,71,26.3,10,main
+libero_goal,8,put the bowl on the plate,0,1000,1,78,26.9,10,main
+libero_goal,8,put the bowl on the plate,1,1000,1,79,26.9,10,main
+libero_goal,8,put the bowl on the plate,2,1000,1,80,26.9,10,main
+libero_goal,8,put the bowl on the plate,3,1000,1,76,26.9,10,main
+libero_goal,8,put the bowl on the plate,4,1000,1,78,26.9,10,main
+libero_goal,8,put the bowl on the plate,5,1000,1,78,26.9,10,main
+libero_goal,8,put the bowl on the plate,6,1000,1,73,26.9,10,main
+libero_goal,8,put the bowl on the plate,7,1000,1,79,26.9,10,main
+libero_goal,8,put the bowl on the plate,8,1000,1,75,26.9,10,main
+libero_goal,8,put the bowl on the plate,9,1000,1,76,26.9,10,main
+libero_goal,8,put the bowl on the plate,0,2000,1,77,26.6,10,main
+libero_goal,8,put the bowl on the plate,1,2000,1,75,26.6,10,main
+libero_goal,8,put the bowl on the plate,2,2000,1,79,26.6,10,main
+libero_goal,8,put the bowl on the plate,3,2000,1,74,26.6,10,main
+libero_goal,8,put the bowl on the plate,4,2000,1,80,26.6,10,main
+libero_goal,8,put the bowl on the plate,5,2000,1,77,26.6,10,main
+libero_goal,8,put the bowl on the plate,6,2000,1,72,26.6,10,main
+libero_goal,8,put the bowl on the plate,7,2000,1,75,26.6,10,main
+libero_goal,8,put the bowl on the plate,8,2000,1,75,26.6,10,main
+libero_goal,8,put the bowl on the plate,9,2000,1,75,26.6,10,main
+libero_goal,8,put the bowl on the plate,0,3000,1,78,26.5,10,main
+libero_goal,8,put the bowl on the plate,1,3000,1,76,26.5,10,main
+libero_goal,8,put the bowl on the plate,2,3000,1,79,26.5,10,main
+libero_goal,8,put the bowl on the plate,3,3000,1,76,26.5,10,main
+libero_goal,8,put the bowl on the plate,4,3000,1,78,26.5,10,main
+libero_goal,8,put the bowl on the plate,5,3000,1,77,26.5,10,main
+libero_goal,8,put the bowl on the plate,6,3000,1,72,26.5,10,main
+libero_goal,8,put the bowl on the plate,7,3000,1,74,26.5,10,main
+libero_goal,8,put the bowl on the plate,8,3000,1,75,26.5,10,main
+libero_goal,8,put the bowl on the plate,9,3000,1,75,26.5,10,main
+libero_goal,9,put the wine bottle on the rack,0,1000,1,154,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,1,1000,1,132,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,2,1000,1,141,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,3,1000,1,125,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,4,1000,0,300,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,5,1000,0,300,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,6,1000,1,136,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,7,1000,1,133,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,8,1000,1,179,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,9,1000,0,300,55.7,10,main
+libero_goal,9,put the wine bottle on the rack,0,2000,1,134,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,1,2000,1,143,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,2,2000,1,141,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,3,2000,0,300,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,4,2000,1,174,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,5,2000,1,124,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,6,2000,1,141,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,7,2000,1,126,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,8,2000,1,172,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,9,2000,0,300,57.2,10,main
+libero_goal,9,put the wine bottle on the rack,0,3000,1,145,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,1,3000,1,150,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,2,3000,1,140,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,3,3000,0,300,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,4,3000,1,182,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,5,3000,0,300,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,6,3000,1,138,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,7,3000,1,134,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,8,3000,1,151,59.2,10,main
+libero_goal,9,put the wine bottle on the rack,9,3000,0,300,59.2,10,main

@@ -12,6 +12,8 @@ from lerobot.policies.factory import make_policy, make_pre_post_processors
 from lerobot.scripts.lerobot_eval import rollout
 from lerobot.utils.random_utils import set_seed
 
+from noise import NoiseBank
+
 
 def main():
     P = yaml.safe_load(open("configs/eval_protocol.yaml"))
@@ -25,7 +27,10 @@ def main():
     ap.add_argument("--video", type=int, default=1, help="每任务首个种子首批保存前几个环境的视频")
     ap.add_argument("--out", required=True)
     ap.add_argument("--obs-size", type=int, default=P["env"]["obs_size"], help="仿真渲染边长；仅对照实验覆盖协议值")
+    ap.add_argument("--init-start", type=int, default=0, help="每任务首个初态号（dev/test 划分见协议）")
+    ap.add_argument("--n-action-steps", type=int, default=None, help="覆盖协议的执行步数，仅对照实验用（如 h=50）")
     a = ap.parse_args()
+    assert a.init_start + a.episodes_per_task <= P["init_states"]["per_task_available"], "初态号超出 0-49"
     assert a.episodes_per_task % a.n_envs == 0, "episodes-per-task 必须是 n-envs 的整数倍"
     out = Path(a.out); (out / "videos").mkdir(parents=True, exist_ok=True)
     pc = P["policy"][a.policy]
@@ -36,14 +41,21 @@ def main():
 
     def env_cfg(tid):
         s = a.obs_size
-        return LiberoEnvConfig(task=a.suite, task_ids=[tid], observation_height=s, observation_width=s)
+        return LiberoEnvConfig(task=a.suite, task_ids=[tid], observation_height=s, observation_width=s,
+                               fps=P["env"]["control_freq_hz"], control_mode=P["env"]["control_mode"])
 
     pcfg = PreTrainedConfig.from_pretrained(path); pcfg.pretrained_path = path; pcfg.device = "cuda"
+    if a.policy == "main":   # 协议里写明的字段必须与 checkpoint 配置一致，不静默依赖默认值
+        for k in ("n_action_steps", "chunk_size", "num_steps"):
+            assert getattr(pcfg, k) == pc[k], f"{k}: checkpoint={getattr(pcfg, k)} 协议={pc[k]}"
+    if a.n_action_steps is not None:
+        pcfg.n_action_steps = a.n_action_steps
     ecfg = env_cfg(a.task_ids[0])
     policy = make_policy(cfg=pcfg, env_cfg=ecfg, rename_map=rename); policy.eval()
     pre, post = make_pre_post_processors(policy_cfg=pcfg, pretrained_path=path, preprocessor_overrides={
         "device_processor": {"device": "cuda"}, "rename_observations_processor": {"rename_map": rename}})
     env_pre, env_post = make_env_pre_post_processors(env_cfg=ecfg, policy_cfg=pcfg)
+    bank = NoiseBank(policy, stride=pcfg.n_action_steps)
 
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (out / "git_sha.txt").write_text(sha + "\n")
@@ -59,43 +71,56 @@ def main():
 
     n_batches = a.episodes_per_task // a.n_envs
     for tid in a.task_ids:
-        todo = [(s, b) for s in a.seeds for b in range(n_batches) if (tid, s, b * a.n_envs) not in done_keys]
+        # 已完成的 (seed, batch) 整批跳过；行按批一次写入，不会重复追加
+        todo = [(s, b) for s in a.seeds for b in range(n_batches)
+                if (tid, s, a.init_start + b * a.n_envs) not in done_keys]
         if not todo:
             continue
-        for seed in sorted({s for s, _ in todo}):
-            # 每个种子重建环境，使初态号从 0 开始（LiberoEnv 每次 reset 自增 n_envs）
-            t_env = time.time()
-            env = make_env(env_cfg(tid), n_envs=a.n_envs, use_async_envs=a.n_envs > 1)[a.suite][tid]
-            set_seed(seed)
-            try:
-                for b in range(n_batches):
-                    frames = []
-                    cb = None
-                    if a.video and b == 0 and seed == a.seeds[0]:
-                        cb = lambda e: frames.append(np.stack(e.call("render")[: a.video]))
-                    t0 = time.time()
-                    with torch.no_grad():
-                        r = rollout(env, policy, env_pre, env_post, pre, post,
-                                    seeds=list(range(seed + b * a.n_envs, seed + (b + 1) * a.n_envs)), render_callback=cb)
-                    wall = time.time() - t0
-                    # 向量环境不暴露 init_state_id；按 LiberoEnv 规则推算：episode_index=i，每次 reset 自增 n_envs，对 50 取模
-                    init = [(i + b * a.n_envs) % 50 for i in range(a.n_envs)]
-                    task = env.call("task_description")[0]
-                    done_idx = torch.argmax(r["done"].to(int), dim=1)
-                    with open(csv_path, "a", newline="") as f:
-                        w = csv.writer(f)
-                        for i in range(a.n_envs):
-                            n = int(done_idx[i]) + 1
-                            ok = int(bool(r["success"][i, :n].any()))
-                            w.writerow([a.suite, tid, task, init[i], seed, ok, n, round(wall, 1), a.n_envs, a.policy])
-                            if cb and i < a.video:
-                                imageio.mimsave(out / "videos" / f"{a.suite}_t{tid}_i{init[i]}_s{seed}_{'ok' if ok else 'fail'}.mp4",
-                                                [fr[i] for fr in frames[: n + 1]], fps=P["env"]["control_freq_hz"])
-                    vram = torch.cuda.max_memory_allocated() / 2**20
-                    print(f"{a.suite} task={tid} seed={seed} batch={b} sr={int(r['success'].any(1).sum())}/{a.n_envs} "
-                          f"wall={wall:.1f}s env+wall={time.time()-t_env:.1f}s torch_peak={vram:.0f}MiB", flush=True)
-            finally:
-                env.close()
+        t_env = time.time()
+        env = make_env(env_cfg(tid), n_envs=a.n_envs, use_async_envs=a.n_envs > 1)[a.suite][tid]
+        try:
+            assert set(env.call("_max_episode_steps")) == {P["env"]["max_steps"][a.suite]}, "步数上限与协议不符"
+            assert set(env.get_attr("control_freq")) == {P["env"]["control_freq_hz"]}, "控制频率与协议不符"
+            assert set(env.get_attr("num_steps_wait")) == {P["env"]["num_steps_wait"]}, "num_steps_wait 与协议不符"
+            for seed, b in todo:
+                set_seed(seed)
+                init = [a.init_start + b * a.n_envs + i for i in range(a.n_envs)]
+                env.set_attr("init_state_id", init)
+                bank.start([(a.suite, tid, x, seed) for x in init])
+                frames, checked = [], []
+                video = a.video and b == 0 and seed == a.seeds[0]
+
+                def cb(e):
+                    if not checked:   # 首帧在 reset 之后、第一步之前；reset 内已把 init_state_id 加了 n_envs
+                        got = [v - a.n_envs for v in e.get_attr("init_state_id")]
+                        assert got == init, f"初态号读回不符：{got} != {init}"
+                        checked.append(True)
+                    if video:
+                        frames.append(np.stack(e.call("render")[: a.video]))
+
+                t0 = time.time()
+                with torch.no_grad():
+                    r = rollout(env, policy, env_pre, env_post, pre, post,
+                                seeds=[seed + x for x in init], render_callback=cb)
+                wall = time.time() - t0
+                assert checked and bool(r["done"][:, -1].all()), "存在未结束的局"
+                task = env.call("task_description")[0]
+                done_idx = torch.argmax(r["done"].to(int), dim=1)
+                rows = []
+                for i in range(a.n_envs):
+                    n = int(done_idx[i]) + 1
+                    ok = int(bool(r["success"][i, :n].any()))
+                    rows.append([a.suite, tid, task, init[i], seed, ok, n, round(wall, 1), a.n_envs, a.policy])
+                    if video and i < a.video:
+                        imageio.mimsave(out / "videos" / f"{a.suite}_t{tid}_i{init[i]}_s{seed}_{'ok' if ok else 'fail'}.mp4",
+                                        [fr[i] for fr in frames[: n + 1]], fps=P["env"]["control_freq_hz"])
+                with open(csv_path, "a", newline="") as f:
+                    csv.writer(f).writerows(rows)
+                vram = torch.cuda.max_memory_allocated() / 2**20
+                print(f"{a.suite} task={tid} seed={seed} batch={b} sr={sum(x[5] for x in rows)}/{a.n_envs} "
+                      f"wall={wall:.1f}s env+wall={time.time()-t_env:.1f}s torch_peak={vram:.0f}MiB", flush=True)
+        finally:
+            env.close()
 
 
 if __name__ == "__main__":   # forkserver 子进程会重新导入本文件，入口保护必须保留
