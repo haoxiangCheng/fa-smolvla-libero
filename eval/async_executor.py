@@ -25,6 +25,13 @@ class AsyncExecutor(nn.Module):
         self.policy.reset()
         self.t, self.chunk, self.base, self.pending = 0, None, 0, None
 
+    def in_flight(self):
+        """下一步若是请求时刻（t>0），返回旧队列中确定会在 t..t+Δ-1 执行的动作 (B,Δ,A)；否则 None。"""
+        t = self.t
+        if t == 0 or t % self.k or not self.delta:
+            return None
+        return self.chunk[:, t - self.base : t - self.base + self.delta]
+
     def select_action(self, batch):
         t = self.t
         if t % self.k == 0:

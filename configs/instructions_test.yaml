@@ -1,0 +1,81 @@
+# PARA 指令改写（test）：syn 同义替换 / order 语序调整 / distract 干扰子句。键为官方原指令。dev 与 test 模板族不同。
+"pick up the black bowl between the plate and the ramekin and place it on the plate":
+  syn: "take the dark bowl that is between the plate and the ramekin and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is between the plate and the ramekin"
+  distract: "pick up the black bowl that is between the plate and the ramekin and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl from table center and place it on the plate":
+  syn: "take the dark bowl at the center of the table and lay it onto the dish"
+  order: "onto the plate, move the black bowl at the center of the table"
+  distract: "pick up the black bowl at the center of the table and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate":
+  syn: "take the dark bowl that is in the top drawer of the wooden cabinet and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is in the top drawer of the wooden cabinet"
+  distract: "pick up the black bowl that is in the top drawer of the wooden cabinet and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl next to the cookie box and place it on the plate":
+  syn: "take the dark bowl that is next to the cookie box and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is next to the cookie box"
+  distract: "pick up the black bowl that is next to the cookie box and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl next to the plate and place it on the plate":
+  syn: "take the dark bowl that is next to the plate and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is next to the plate"
+  distract: "pick up the black bowl that is next to the plate and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl next to the ramekin and place it on the plate":
+  syn: "take the dark bowl that is next to the ramekin and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is next to the ramekin"
+  distract: "pick up the black bowl that is next to the ramekin and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl on the cookie box and place it on the plate":
+  syn: "take the dark bowl that is on the cookie box and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is on the cookie box"
+  distract: "pick up the black bowl that is on the cookie box and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl on the ramekin and place it on the plate":
+  syn: "take the dark bowl that is on the ramekin and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is on the ramekin"
+  distract: "pick up the black bowl that is on the ramekin and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl on the stove and place it on the plate":
+  syn: "take the dark bowl that is on the stove and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is on the stove"
+  distract: "pick up the black bowl that is on the stove and place it on the plate, there is no need to touch anything else"
+"pick up the black bowl on the wooden cabinet and place it on the plate":
+  syn: "take the dark bowl that is on the wooden cabinet and lay it onto the dish"
+  order: "onto the plate, move the black bowl that is on the wooden cabinet"
+  distract: "pick up the black bowl that is on the wooden cabinet and place it on the plate, there is no need to touch anything else"
+"put the white mug on the left plate and put the yellow and white mug on the right plate":
+  syn: "move the white mug onto the left dish and the yellow and white mug onto the right dish"
+  order: "onto the right plate goes the yellow and white mug, and onto the left plate goes the white mug"
+  distract: "put the white mug on the left plate and put the yellow and white mug on the right plate, there is no need to touch anything else"
+"put the white mug on the plate and put the chocolate pudding to the right of the plate":
+  syn: "move the white mug onto the dish and the chocolate pudding to the dish's right side"
+  order: "to the right of the plate goes the chocolate pudding, and onto the plate goes the white mug"
+  distract: "put the white mug on the plate and put the chocolate pudding to the right of the plate, there is no need to touch anything else"
+"put the yellow and white mug in the microwave and close it":
+  syn: "move the yellow and white mug into the microwave oven and shut the door"
+  order: "into the microwave goes the yellow and white mug, then close it"
+  distract: "put the yellow and white mug in the microwave and close it, there is no need to touch anything else"
+"turn on the stove and put the moka pot on it":
+  syn: "light the stove and then move the coffee maker onto it"
+  order: "onto the stove goes the moka pot, once you have turned the stove on"
+  distract: "turn on the stove and put the moka pot on it, there is no need to touch anything else"
+"put both the alphabet soup and the cream cheese box in the basket":
+  syn: "move the alphabet soup and the cream cheese package into the basket, both of them"
+  order: "into the basket go both the cream cheese box and the alphabet soup"
+  distract: "put both the alphabet soup and the cream cheese box in the basket, there is no need to touch anything else"
+"put both the alphabet soup and the tomato sauce in the basket":
+  syn: "move the alphabet soup and the ketchup-like tomato sauce into the basket, both of them"
+  order: "into the basket go both the tomato sauce and the alphabet soup"
+  distract: "put both the alphabet soup and the tomato sauce in the basket, there is no need to touch anything else"
+"put both moka pots on the stove":
+  syn: "move the two coffee makers to the cooktop"
+  order: "the stove is where both moka pots should go, put them there"
+  distract: "put both moka pots on the stove, there is no need to touch anything else"
+"put both the cream cheese box and the butter in the basket":
+  syn: "move the cream cheese package and the stick of butter into the basket, both of them"
+  order: "into the basket go both the butter and the cream cheese box"
+  distract: "put both the cream cheese box and the butter in the basket, there is no need to touch anything else"
+"put the black bowl in the bottom drawer of the cabinet and close it":
+  syn: "move the dark bowl into the cabinet's lower drawer and push the drawer shut"
+  order: "into the cabinet's bottom drawer goes the black bowl, then close it"
+  distract: "put the black bowl in the bottom drawer of the cabinet and close it, there is no need to touch anything else"
+"pick up the book and place it in the back compartment of the caddy":
+  syn: "take the book and slot it into the caddy's rear section"
+  order: "into the back compartment of the caddy, move the book"
+  distract: "pick up the book and place it in the back compartment of the caddy, there is no need to touch anything else"

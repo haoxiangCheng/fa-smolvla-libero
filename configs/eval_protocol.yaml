@@ -38,6 +38,9 @@ async:                           # M-A 时序，对所有方法一致
 perturbation:                    # dev/test 不交叉
   para: "同义替换/语序调整/干扰子句各 1/3；dev 与 test 用不同模板族（configs/instructions_{dev,test}.yaml）"
   pert_seeds: {dev: "0-99", test: "100-199"}
+  para_assign: "类型 = (syn, order, distract)[(init + seed//1000) % 3]，各方法一致"
+  pert: "自写 eval/perturb.py：光照位置±0.5 m、强度×0.5-1.3、背景/桌面色调×0.6-1.0、主相机±2 cm/±3°、物体平面±2 cm；接触或叠放物体同组平移，新增穿插则重抽（dev 幅度校准后定稿）"
+a2: "eval/kin_extrap.py：请求时刻按在途动作外推末端状态到 t+Δ；增益 configs/kin_gain.yaml（示范数据 Δ=4 最小二乘，6 个标量），图像不外推"
 seed_pairing: "学习型方法 3 个训练种子与评测种子 1000/2000/3000 一一配对（3 组，非 9 组全组合）"
 stats:
   noninferiority_margin_pt: -3

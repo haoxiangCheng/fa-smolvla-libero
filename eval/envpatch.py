@@ -9,8 +9,10 @@ from functools import partial
 
 from lerobot.sim.integrations import libero
 
+import perturb
 
-def _build(make, target, freq, wait):
+
+def _build(make, target, freq, wait, pert=None):
     env = make()
     base = env.unwrapped
     assert base.control_freq == freq, f"control_freq={base.control_freq} 协议={freq}"
@@ -24,12 +26,14 @@ def _build(make, target, freq, wait):
         return out
 
     base.reset = reset
+    if pert is not None:
+        perturb.hook(base, pert)
     return env
 
 
 @contextmanager
-def pinned_init_states(init, freq, wait):
-    """在此上下文内调用 make_env；init[i] 是第 i 个子环境的初态号。环境构造时即生效。"""
+def pinned_init_states(init, freq, wait, perts=None):
+    """在此上下文内调用 make_env；init[i] 是第 i 个子环境的初态号，perts[i] 是其扰动种子（None=无扰动）。环境构造时即生效。"""
     original = libero.env_fns
 
     def patched(*args, **kwargs):
@@ -37,7 +41,7 @@ def pinned_init_states(init, freq, wait):
         for tasks in suites.values():
             for tid, fns in tasks.items():
                 assert len(fns) == len(init), "批大小与初态列表不符"
-                tasks[tid] = [partial(_build, fn, x, freq, wait) for fn, x in zip(fns, init)]
+                tasks[tid] = [partial(_build, fn, x, freq, wait, p) for fn, x, p in zip(fns, init, perts or [None] * len(init))]
         return suites
 
     libero.env_fns = patched

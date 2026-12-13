@@ -78,15 +78,16 @@ def main():
         data[name] = load([first, *group[1:]])
 
     print("== 各方法（逐套件）")
-    print("method,suite,n,success_pct,queue_empty,mean_d2a,mean_steps_success")
+    print("method,suite,n,success_pct,queue_empty,mean_d2a,mean_steps_success,vlm_calls_per_100steps")
     for name, rows in data.items():
         for suite in sorted({k[0] for k in rows}):
             rs = [r for k, r in rows.items() if k[0] == suite]
             ok = [float(r["steps"]) for r in rs if int(r["success"])]
             qe = sum(int(float(r.get("queue_empty") or 0)) for r in rs)
             d2a = np.mean([float(r["d2a"]) for r in rs if r.get("d2a")])
+            calls = 100 * sum(float(r.get("requests") or 0) for r in rs) / sum(float(r["steps"]) for r in rs)
             print(f"{name},{suite},{len(rs)},{100 * np.mean([int(r['success']) for r in rs]):.1f},"
-                  f"{qe},{d2a:.4f},{np.mean(ok) if ok else float('nan'):.1f}")
+                  f"{qe},{d2a:.4f},{np.mean(ok) if ok else float('nan'):.1f},{calls:.2f}")
 
     for pair in a.pair:
         x, y = pair.split(":")

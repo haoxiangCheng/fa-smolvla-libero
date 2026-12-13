@@ -1,0 +1,9 @@
+fit: lerobot/libero Spatial+Long, delta=4, least squares
+pos:
+- 0.01089
+- 0.01229
+- 0.01154
+rot:
+- 0.11516
+- 0.08445
+- 0.1128

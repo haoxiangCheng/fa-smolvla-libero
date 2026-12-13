@@ -45,4 +45,17 @@ for bad in (("sync", 4), ("na", 10)):
     except AssertionError:
         continue
     raise SystemExit(f"应拒绝 {bad}")
+# in_flight 给出的动作必须等于随后 Δ 步实际执行的动作
+for method in ("na", "skip"):
+    for delta in (2, 4, 8):
+        ex = AsyncExecutor(Fake(), method, delta, K, H)
+        seen, done = {}, []
+        for t in range(T):
+            f = ex.in_flight()
+            if f is not None:
+                seen[t] = [tuple(x) for x in f[0].tolist()]
+            done.append(tuple(ex.select_action({})[0].tolist()))
+        assert sorted(seen) == list(range(K, T, K))
+        for t, acts in seen.items():
+            assert acts[: len(done[t : t + delta])] == done[t : t + delta], (method, delta, t)
 print("test_async OK")
