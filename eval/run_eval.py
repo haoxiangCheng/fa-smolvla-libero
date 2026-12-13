@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--n-envs", type=int, default=P["env"]["n_envs"])
     ap.add_argument("--video", type=int, default=1, help="每任务首个种子首批保存前几个环境的视频")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--obs-size", type=int, default=P["env"]["obs_size"], help="仿真渲染边长；仅对照实验覆盖协议值")
     a = ap.parse_args()
     assert a.episodes_per_task % a.n_envs == 0, "episodes-per-task 必须是 n-envs 的整数倍"
     out = Path(a.out); (out / "videos").mkdir(parents=True, exist_ok=True)
@@ -34,7 +35,7 @@ def main():
     set_seed(a.seeds[0])
 
     def env_cfg(tid):
-        s = P["env"]["obs_size"]
+        s = a.obs_size
         return LiberoEnvConfig(task=a.suite, task_ids=[tid], observation_height=s, observation_width=s)
 
     pcfg = PreTrainedConfig.from_pretrained(path); pcfg.pretrained_path = path; pcfg.device = "cuda"
