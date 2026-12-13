@@ -23,6 +23,7 @@ uv pip install --python "$PY" "lerobot[smolvla,libero]==$LEROBOT_VER" \
   --index-url https://pypi.tuna.tsinghua.edu.cn/simple --extra-index-url "$TORCH_INDEX" --index-strategy unsafe-best-match
 
 echo "[4/5] 冻结依赖"
+uv pip install --python "$PY" imageio imageio-ffmpeg   # eval/run_eval.py 存视频用
 uv pip freeze --python "$PY" > requirements.lock.txt
 
 echo "[5/5] 下载基座权重与 LIBERO 数据集到 HF 缓存"

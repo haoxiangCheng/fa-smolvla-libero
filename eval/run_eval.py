@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np, torch, yaml, imageio.v2 as imageio
 from huggingface_hub import snapshot_download
 from lerobot.configs.policies import PreTrainedConfig
-from lerobot.envs.configs import LiberoEnv as LiberoEnvConfig
+from lerobot.envs.configs import LiberoEnvConfig
 from lerobot.envs.factory import make_env, make_env_pre_post_processors
 from lerobot.policies.factory import make_policy, make_pre_post_processors
 from lerobot.scripts.lerobot_eval import rollout
@@ -75,7 +75,8 @@ for tid in a.task_ids:
                     r = rollout(env, policy, env_pre, env_post, pre, post,
                                 seeds=list(range(seed + b * a.n_envs, seed + (b + 1) * a.n_envs)), render_callback=cb)
                 wall = time.time() - t0
-                init = [int(x) - a.n_envs for x in env.call("init_state_id")]
+                # 向量环境不暴露 init_state_id；按 LiberoEnv 规则推算：episode_index=i，每次 reset 自增 n_envs，对 50 取模
+                init = [(i + b * a.n_envs) % 50 for i in range(a.n_envs)]
                 task = env.call("task_description")[0]
                 done_idx = torch.argmax(r["done"].to(int), dim=1)
                 with open(csv_path, "a", newline="") as f:
