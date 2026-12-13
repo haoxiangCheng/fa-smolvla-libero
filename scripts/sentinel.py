@@ -58,6 +58,15 @@ def gpu_util():
 def newest_runs(pattern, since):
     return [Path(p) for p in glob.glob(str(PROJ / pattern)) if os.path.getmtime(p) >= since]
 
+def expected_tasks(run_dir):
+    """从 run 目录的 config.yaml 读 task_ids；读不到返回 None（此时不做基线比较）。"""
+    try:
+        import yaml
+        cfg = yaml.safe_load((run_dir / "config.yaml").read_text())
+        return {str(t) for t in cfg["task_ids"]}
+    except Exception:
+        return None
+
 def check(job, started):
     # 训练 loss
     for p in newest_runs("results/*/*/train_metrics.csv", started):
@@ -82,10 +91,22 @@ def check(job, started):
     for p in newest_runs("results/*/*/episodes.csv", started):
         rows = read_csv(p)
         if len(rows) >= RULES["min_eps_for_sr_check"]:
-            sr = sum(int(float(r["success"])) for r in rows) / len(rows)
+            # episodes.csv 按任务顺序写入（先 task0 全部，再 task1…），部分结果只代表前几个任务，
+            # 不能直接和整套基线比。规则：
+            #  1) 早期程序错误检查：已有 ≥min_eps 局且全部失败 → WARN；
+            #  2) 基线比较：config.yaml 的 task_ids 每个都已有结果后，按任务等权平均再比。
+            n_succ = sum(int(float(r["success"])) for r in rows)
+            if n_succ == 0:
+                warn(f"{job}: 前 {len(rows)} 局全部失败，疑似程序错误 @ {p}")
+            per = {}
+            for r in rows:
+                per.setdefault(str(r["task_id"]), []).append(int(float(r["success"])))
+            expected = expected_tasks(p.parent)
             bl = p.parent / "baseline.txt"
-            if bl.exists() and sr < float(bl.read_text()) - RULES["sr_drop_vs_baseline"]:
-                warn(f"{job}: 成功率 {sr:.2f} 低于基线 {bl.read_text().strip()} 超 30pt，请排查程序错误 @ {p}")
+            if bl.exists() and expected and expected <= set(per):
+                sr = sum(sum(v) / len(v) for k, v in per.items() if k in expected) / len(expected)
+                if sr < float(bl.read_text()) - RULES["sr_drop_vs_baseline"]:
+                    warn(f"{job}: 成功率 {sr:.2f}（{len(expected)} 个任务等权，{len(rows)} 局）低于基线 {bl.read_text().strip()} 超 30pt，请排查程序错误 @ {p}")
         if rows and RULES["episode_ref_s"] > 0:
             w = float(rows[-1].get("wall_s", 0) or 0)
             if w > RULES["episode_ref_s"] * RULES["episode_slow_factor"]:
