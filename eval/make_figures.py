@@ -132,6 +132,8 @@ def e4():
             "Skip": [f"results/E4/skip_d0_{suite}", f"results/E4/skip_d2_{suite}",
                      f"results/CAL2cpu/skip_id_{suite}", f"results/E4/skip_d8_{suite}"],
             "NA": [None, f"results/E4/na_d2_{suite}", f"results/CAL2cpu/na_id_{suite}", f"results/E4/na_d8_{suite}"],
+            "Ours": [f"results/E4/ours_s*_d0_{suite}", f"results/E4/ours_s*_d2_{suite}",
+                     f"results/E3_2cpu/ours_s*_id_{suite}", f"results/E4/ours_s*_d8_{suite}"],
         }
         if sync:
             ax.axhline(sync[0], color=COLOR["Sync"], lw=2, ls="--", label="Sync（无延迟参考）")
@@ -144,7 +146,8 @@ def e4():
                         yerr=[[v[1] for _, v in pts], [v[2] for _, v in pts]],
                         color=COLOR[name], lw=2, marker="o", ms=8, capsize=3, label=name)
             for d, v in pts:
-                ax.annotate(f"{v[0]:.1f}", (d, v[0]), xytext=(6, 6), textcoords="offset points", fontsize=11)
+                off = {"Skip": (6, 6), "Ours": (-30, -16), "NA": (6, 6)}[name]
+                ax.annotate(f"{v[0]:.1f}", (d, v[0]), xytext=off, textcoords="offset points", fontsize=11, color=COLOR[name])
         ax.set_xticks(deltas, [f"{d}\n{d * 50} ms" for d in deltas])
         ax.set_title(label, pad=4)
         ax.set_xlabel("注入延迟 Δ（控制步 / 仿真时间）")
@@ -173,14 +176,60 @@ def a2():
          "图像不外推；2cpu 同机配对，300 局/组；Wilson 95% 区间。数据 results/E5、results/CAL2cpu")
 
 
+def ladder():
+    series = ["Skip", "L0 续训", "L1 前缀条件化", "L2 +状态头(Ours)", "A2 运动学外推"]
+    colors = dict(zip(series, ["#00b894", "#8d99a6", "#f4a030", "#ec4647", "#257de0"]))
+    pats = ["results/CAL2cpu/skip_id_{}", "results/E5/l0_s*_skip4_{}", "results/E5/l1_s*_skip4_{}",
+            "results/E3_2cpu/ours_s*_id_{}", "results/E5/a2_skip4_{}"]
+    data = {(label, s): rate(load(p.format(suite))) for suite, label in SUITES.items() for s, p in zip(series, pats)}
+    fig, ax = new()
+    bars(ax, list(SUITES.values()), series, data, colors, 0.86)
+    ax.set_ylabel("成功率（%）")
+    legend(fig, [ax])
+    save(fig, "e5_ladder.png", "归因阶梯：训练分布内成功率（Δ=4）",
+         "同机（2cpu）；init 0–9 × 3 种子 = 300 局/组；L0–L2 为 3 个训练种子合并；Wilson 95% 区间。数据 results/E5、E3_2cpu、CAL2cpu")
+
+
+def fa_curves():
+    fig, axes = new(2)
+    fig.subplots_adjust(wspace=0.2)
+    for mode, color in (("L0", "#8d99a6"), ("L1", "#f4a030"), ("L2", "#ec4647")):
+        logs = []
+        for seed in (1000, 2000, 3000):
+            with open(f"checkpoints/fa_{mode}_s{seed}/train_log.csv", newline="") as h:
+                logs.append(list(csv.DictReader(h)))
+
+        def mean(split, key):
+            cols = [[(int(x["step"]), float(x[key])) for x in r if x["split"] == split] for r in logs]
+            return [c[0][0] for c in zip(*cols)], [sum(v for _, v in c) / len(c) for c in zip(*cols)]
+
+        x, y = mean("train", "flow_loss")
+        smooth = [sum(y[max(0, i - 4):i + 1]) / len(y[max(0, i - 4):i + 1]) for i in range(len(y))]
+        axes[0].plot(x, smooth, color=color, lw=1.6, label=mode)
+        x, y = mean("val", "flow_loss")
+        axes[0].plot(x, y, color=color, ls="none", marker="o", ms=8)
+        if mode == "L2":
+            for split, ls, name in (("train", "-", "训练"), ("val", "--", "验证")):
+                x, y = mean(split, "head_loss")
+                axes[1].plot(x, y, color=color, ls=ls, lw=1.6, marker="o" if split == "val" else None, label=f"L2 {name}")
+    axes[0].set_title("流匹配损失（线=训练，点=验证）", pad=4)
+    axes[1].set_title("前瞻状态头损失（归一化 MSE，对数轴）", pad=4)
+    axes[1].set_yscale("log")
+    axes[1].legend()
+    for ax in axes:
+        ax.set_xlabel("训练步")
+    legend(fig, [axes[0]])
+    save(fig, "train_curve_fa.png", "L0 / L1 / L2 训练曲线（3 个训练种子均值）",
+         "每 50 步记一个训练批次，训练流损失做 5 点滑动平均；L0 无前缀，损失计算位置与 L1/L2 不同，数值不可直接比较。数据 checkpoints/fa_*/train_log.csv")
+
+
 def method_runs(method, cond, suite):
-    """cond: id / para / pert。ID 用 lab-wsl 的 E3；PARA/PERT 用 2cpu 回传的 E3_2cpu（同块两臂同机）。"""
-    root = "results/E3" if cond == "id" else "results/E3_2cpu"
+    """cond: id / para / pert。SmolVLA 各方法与 Ours 均取 2cpu（同机）；ACT-L 的 ID 只在 lab-wsl 跑过。"""
     if method == "ACT-L":
-        return load(f"{root}/act_s*_{cond}_{suite}")
+        return load(f"{'results/E3' if cond == 'id' else 'results/E3_2cpu'}/act_s*_{cond}_{suite}")
     if method == "Ours":
         return load(f"results/E3_2cpu/ours_s*_{cond}_{suite}")
-    return load(f"{root}/{method.lower()}_{cond}_{suite}")
+    return load(f"{'results/CAL2cpu' if cond == 'id' else 'results/E3_2cpu'}/{method.lower()}_{cond}_{suite}")
 
 
 def conditions():
@@ -195,12 +244,12 @@ def conditions():
         ax.set_ylabel("成功率（%）")
     legend(fig, axes, 0.945)
     save(fig, "e3_three_conditions.png", "三类测试条件下的成功率（Δ=4）",
-         "init 0–9 × 3 种子；Wilson 95% 区间。ID 为 lab-wsl（Ours 为 2cpu），PARA/PERT 为 2cpu。数据 results/E3、E3_2cpu")
+         "init 0–9 × 3 种子；Wilson 95% 区间。除 ACT-L 的 ID（lab-wsl）外均为同一台机器（2cpu）。数据 results/CAL2cpu、E3、E3_2cpu")
 
 
 def per_task():
-    methods = ["Sync", "NA", "Skip", "ACT-L"]
-    markers = {"Sync": "o", "NA": "X", "Skip": "s", "ACT-L": "D"}
+    methods = ["Sync", "NA", "Skip", "ACT-L", "Ours"]
+    markers = {"Sync": "o", "NA": "X", "Skip": "s", "ACT-L": "D", "Ours": "^"}
     fig, axes = new(2, sharey=True)
     for ax, (suite, label) in zip(axes, SUITES.items()):
         for j, m in enumerate(methods):
@@ -209,7 +258,7 @@ def per_task():
             for t in range(10):
                 v = rate([r for r in rows if int(r["task_id"]) == t])
                 if v:
-                    xs.append(t + (j - 1.5) * 0.17)
+                    xs.append(t + (j - 2) * 0.15)
                     ys.append(v[0])
             ax.scatter(xs, ys, s=64, marker=markers[m], color=COLOR[m], label=m, edgecolors="white", linewidths=1)
         ax.set_xticks(range(10), [f"T{t}" for t in range(10)])
@@ -219,7 +268,7 @@ def per_task():
     axes[0].set_ylabel("成功率（%）")
     legend(fig, axes)
     save(fig, "e3_per_task.png", "逐任务成功率（训练分布内，Δ=4）",
-         "lab-wsl；每任务每方法 30 局。数据 results/E3")
+         "每任务每方法 30 局；ACT-L 为 lab-wsl，其余为 2cpu。数据 results/CAL2cpu、E3、E3_2cpu")
 
 
 def train_curves():
@@ -275,5 +324,5 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results/figures")
     OUT = Path(ap.parse_args().out)
     OUT.mkdir(parents=True, exist_ok=True)
-    for fn in (e0, e4, a2, conditions, per_task, train_curves, latency):
+    for fn in (e0, e4, a2, ladder, conditions, per_task, train_curves, fa_curves, latency):
         fn()

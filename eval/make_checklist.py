@@ -11,7 +11,7 @@ import yaml
 ROOT = Path("results")
 GROUPS = [("E0 基座零样本复现", "E0"), ("E1 ACT-L 开发集", "E1"), ("E3 三条件（test）", "E3"), ("E3 PARA/PERT 与学习型方法（2cpu）", "E3_2cpu"),
           ("E4 延迟扫描", "E4"), ("E5 消融", "E5"), ("跨机校准（2cpu）", "CAL2cpu"), ("开发集调参（不作正式结果）", "S2"),
-          ("学习型方法开发集闸门（不作正式结果）", "S3"), ("分辨率对照", "S1")]
+          ("学习型方法开发集闸门（g2_*，不作正式结果）与语言诊断（diag_*）", "S3"), ("分辨率对照", "S1")]
 
 
 def span(xs):
@@ -82,6 +82,8 @@ def main():
 
     out += ["## 配对统计原文", ""]
     for f in sorted(ROOT.rglob("*paired*.txt")):
+        out += [f"### {f.relative_to(ROOT).as_posix()}", "", "```", f.read_text(encoding="utf-8").rstrip(), "```", ""]
+    for f in sorted((ROOT / "S3").glob("state_head_err.csv")) + sorted((ROOT / "S3").glob("diag_*.txt")):
         out += [f"### {f.relative_to(ROOT).as_posix()}", "", "```", f.read_text(encoding="utf-8").rstrip(), "```", ""]
     (ROOT / "checklist.md").write_text("\n".join(out), encoding="utf-8")
     print(f"写入 results/checklist.md，{len(out)} 行")
