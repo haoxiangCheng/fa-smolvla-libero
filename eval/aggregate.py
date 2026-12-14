@@ -66,10 +66,30 @@ def ci(x):
     return f"[{100 * lo:+.1f}, {100 * hi:+.1f}]"
 
 
+def continuous(rx, ry, rng):
+    """连续指标的配对差（逐局 d2a 之差，×1000；区间做法同成功率）。"""
+    print("suite,n,diff_x1000,ci95_within_task,ci95_task_cluster")
+    boots_w, boots_t, means = [], [], []
+    for suite in sorted({k[0] for k in rx}):
+        diff = {}
+        for k in sorted(rx):
+            if k[0] == suite:
+                diff.setdefault((k[1], k[2]), []).append(10 * (float(rx[k]["d2a"]) - float(ry[k]["d2a"])))
+        flat = [v for vs in diff.values() for v in vs]
+        w, t = boot_within_task(diff, rng), boot_task_cluster(diff, rng)
+        boots_w.append(w)
+        boots_t.append(t)
+        means.append(np.mean(flat))
+        print(f"{suite},{len(flat)},{100 * means[-1]:+.2f},{ci(w)},{ci(t)}")
+    if len(means) > 1:
+        print(f"equal_weight,-,{100 * np.mean(means):+.2f},{ci(np.mean(boots_w, 0))},{ci(np.mean(boots_t, 0))}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="append", nargs="+", required=True, metavar="NAME=DIR")
     ap.add_argument("--pair", action="append", default=[], metavar="A:B")
+    ap.add_argument("--metric", default="success", choices=["success", "d2a"], help="d2a：动作不连续度，报原单位×1000")
     a = ap.parse_args()
 
     data = {}
@@ -96,6 +116,9 @@ def main():
             raise SystemExit(f"{pair} 配对键不一致：仅{x} {len(set(rx) - set(ry))}，仅{y} {len(set(ry) - set(rx))}")
         rng = np.random.default_rng(SEED)
         print(f"\n== {x} - {y}")
+        if a.metric == "d2a":
+            continuous(rx, ry, rng)
+            continue
         print("suite,n,diff_pt,x_only,y_only,discordant_rate,mcnemar_p,ci95_within_task,ci95_task_cluster")
         boots_w, boots_t, means, disc = [], [], [], []
         for suite in sorted({k[0] for k in rx}):

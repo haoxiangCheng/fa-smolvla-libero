@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--instruction", default="id", choices=["id", "para"])
     ap.add_argument("--perturb", action="store_true")
     ap.add_argument("--split", choices=["dev", "test"], help="PARA/PERT 的模板与种子划分")
+    ap.add_argument("--para-file", help="仅诊断用：替换改写指令表（如换成别的任务的指令）")
     a = ap.parse_args()
     assert (a.policy in ("act", "fa")) == bool(a.ckpt), "--ckpt 与 --policy act/fa 配套"
     assert a.policy != "fa" or a.method == "skip", "S3 学习型方法块从请求时刻起算，按 Skip 时序部署（Δ=0 即同步）"
@@ -123,13 +124,13 @@ def main():
         if a.extrap:
             pre = ExtrapPre(pre, post, agent)
     method = a.method + ("_ex" if a.extrap else "")
-    para = yaml.safe_load(open(f"configs/instructions_{a.split}.yaml", encoding="utf-8")) if a.instruction == "para" else None
+    para = yaml.safe_load(open(a.para_file or f"configs/instructions_{a.split}.yaml", encoding="utf-8")) if a.instruction == "para" else None
 
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (out / "actions").mkdir(exist_ok=True)
     if (out / "config.yaml").exists():   # 续跑不得把不同方法/条件写进同一目录
         old = yaml.safe_load((out / "config.yaml").read_text())
-        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split"):
+        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file"):
             assert old.get(key) == getattr(a, key), f"{out} 已有 {key}={old.get(key)}，本次 {getattr(a, key)}"
     (out / "git_sha.txt").write_text(sha + "\n")
     (out / "config.yaml").write_text(yaml.safe_dump(dict(vars(a), policy_path=path, n_action_steps=pcfg.n_action_steps,
