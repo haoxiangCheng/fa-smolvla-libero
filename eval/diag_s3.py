@@ -41,9 +41,10 @@ def padding_diag(policy, pre):
     orig_euler = fa.euler_integrate
 
     def clamped(fn, noise, num_steps, **kw):
-        mask = torch.zeros(noise.shape, dtype=torch.bool, device=noise.device)
-        mask[..., fa.A_DIM:] = True
-        return orig_euler(fn, noise, num_steps, hard_prefix=torch.zeros_like(noise), hard_prefix_mask=mask)
+        # 7..31 起点置 0 且速度置 0 即全程钉 0；不用 hard_prefix（它产生二维时间，原版 embed_suffix 不收）。
+        keep = torch.ones_like(noise)
+        keep[..., fa.A_DIM:] = 0
+        return orig_euler(fn, noise * keep, num_steps, velocity_scale=keep)
 
     def run(clamp):
         fa.euler_integrate = clamped if clamp else orig_euler
