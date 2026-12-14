@@ -43,7 +43,7 @@ class _Plain:
 def main():
     P = yaml.safe_load(open("configs/eval_protocol.yaml"))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--policy", default="main", choices=["main", "reference", "act"])
+    ap.add_argument("--policy", default="main", choices=["main", "reference", "act", "fa"])
     ap.add_argument("--suite", required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=P["seeds"])
     ap.add_argument("--task-ids", type=int, nargs="+", default=list(range(10)))
@@ -56,13 +56,14 @@ def main():
     ap.add_argument("--n-action-steps", type=int, default=None, help="覆盖协议的执行步数，仅对照实验用（如 h=50）")
     ap.add_argument("--method", default="native", choices=["native", *METHODS])
     ap.add_argument("--delta", type=int, default=0, help="控制步延迟 Δ，仅 na/skip")
-    ap.add_argument("--ckpt", help="仅 --policy act")
+    ap.add_argument("--ckpt", help="仅 --policy act/fa")
     ap.add_argument("--extrap", action="store_true", help="A2：请求时刻按在途动作外推状态（na/skip）")
     ap.add_argument("--instruction", default="id", choices=["id", "para"])
     ap.add_argument("--perturb", action="store_true")
     ap.add_argument("--split", choices=["dev", "test"], help="PARA/PERT 的模板与种子划分")
     a = ap.parse_args()
-    assert (a.policy == "act") == bool(a.ckpt), "--ckpt 与 --policy act 配套"
+    assert (a.policy in ("act", "fa")) == bool(a.ckpt), "--ckpt 与 --policy act/fa 配套"
+    assert a.policy != "fa" or a.method == "skip", "S3 学习型方法块从请求时刻起算，按 Skip 时序部署（Δ=0 即同步）"
     assert not a.extrap or (a.method in ("na", "skip") and a.delta > 0 and a.policy == "main")
     if a.instruction == "para" or a.perturb:
         assert a.split, "PARA/PERT 须指定 --split"
@@ -92,16 +93,21 @@ def main():
         pre, post = _Plain(pre_f), _Plain(post_f)
         pcfg, path = policy.config, a.ckpt
     else:
-        pc = P["policy"][a.policy]
+        pc = P["policy"]["main" if a.policy == "fa" else a.policy]
         path = snapshot_download(pc["repo"], revision=pc.get("revision"), local_files_only=True)
         rename = pc["rename_map"]
         pcfg = PreTrainedConfig.from_pretrained(path); pcfg.pretrained_path = path; pcfg.device = "cuda"
-        if a.policy == "main":   # 协议里写明的字段必须与 checkpoint 配置一致，不静默依赖默认值
+        if a.policy in ("main", "fa"):   # 协议里写明的字段必须与 checkpoint 配置一致，不静默依赖默认值
             for k in ("n_action_steps", "chunk_size", "num_steps"):
                 assert getattr(pcfg, k) == pc[k], f"{k}: checkpoint={getattr(pcfg, k)} 协议={pc[k]}"
         if a.n_action_steps is not None:
             pcfg.n_action_steps = a.n_action_steps
         policy = make_policy(cfg=pcfg, env_cfg=ecfg, rename_map=rename); policy.eval()
+        if a.policy == "fa":   # S3：在底座上挂 L0/L1/L2 补丁并载入训练参数（train/fa_smolvla.py）
+            sys.path.insert(0, "train")
+            import fa_smolvla
+            ck = fa_smolvla.load_ckpt(policy, a.ckpt); policy.eval()
+            assert a.seeds == [ck["seed"]], f"训练种子 {ck['seed']} 与评测种子一一配对"
         pre, post = make_pre_post_processors(policy_cfg=pcfg, pretrained_path=path, preprocessor_overrides={
             "device_processor": {"device": "cuda"}, "rename_observations_processor": {"rename_map": rename}})
     env_pre, env_post = make_env_pre_post_processors(env_cfg=ecfg, policy_cfg=pcfg)
@@ -112,6 +118,8 @@ def main():
         assert T["k"] == k and T["H"] == pcfg.chunk_size, "checkpoint 与协议 async 节不符"
         assert a.method == "sync" or a.delta in T["delta_steps"], "Δ 不在协议取值内"
         agent = AsyncExecutor(policy, a.method, a.delta, T["k"], T["H"], bank)
+        if a.policy == "fa":
+            fa_smolvla.bind_executor(policy, agent)
         if a.extrap:
             pre = ExtrapPre(pre, post, agent)
     method = a.method + ("_ex" if a.extrap else "")
