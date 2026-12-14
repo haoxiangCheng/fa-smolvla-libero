@@ -1,5 +1,5 @@
-# 评测协议草案（S1 起草；S2 末冻结并打 tag protocol-v1，之后改动须经用户同意）
-version: draft-s2
+# 评测协议（S2 末冻结，tag protocol-v1；之后改动须经用户同意）
+version: protocol-v1
 policy:
   main: {repo: lerobot/smolvla_libero, revision: 1611e7bf8e0769ca05e39c7604fdee32a96dd82d, n_action_steps: 10, chunk_size: 50, num_steps: 10,
          rename_map: {observation.images.image: observation.images.camera1, observation.images.image2: observation.images.camera2}}
@@ -39,7 +39,8 @@ perturbation:                    # dev/test 不交叉
   para: "同义替换/语序调整/干扰子句各 1/3；dev 与 test 用不同模板族（configs/instructions_{dev,test}.yaml）"
   pert_seeds: {dev: "0-99", test: "100-199"}
   para_assign: "类型 = (syn, order, distract)[(init + seed//1000) % 3]，各方法一致"
-  pert: "自写 eval/perturb.py：光照位置±0.5 m、强度×0.5-1.3、背景/桌面色调×0.6-1.0、主相机±2 cm/±3°、物体平面±2 cm；接触或叠放物体同组平移，新增穿插则重抽（dev 幅度校准后定稿）"
+  para_dev_check: "dev Skip Δ4：Spatial/Long 79.0/68.5 → 32.9 等三类合计见 results/S2/dev_para_skip4_*；指令最长 32 token（上限 48），无截断，模板不改"
+  pert: "自写 eval/perturb.py：光照位置±0.5 m、强度×0.5-1.3、背景/桌面色调×0.6-1.0、主相机±2 cm/±3°、物体平面±2 cm；接触或叠放物体同组平移，新增穿插则重抽（dev 校准 Skip Δ4：Spatial/Long 成功率 79.0/68.5 → 57.0/44.5，幅度定稿不变）"
 a2: "eval/kin_extrap.py：请求时刻按在途动作外推末端状态到 t+Δ；增益 configs/kin_gain.yaml（示范数据 Δ=4 最小二乘，6 个标量），图像不外推"
 seed_pairing: "学习型方法 3 个训练种子与评测种子 1000/2000/3000 一一配对（3 组，非 9 组全组合）"
 stats:
