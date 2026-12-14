@@ -95,6 +95,7 @@ def main():
     ap.add_argument("--delta", type=int, default=4)
     ap.add_argument("--warmup", type=int, default=5, help="丢弃的前若干次请求")
     ap.add_argument("--replay", type=int, default=100, help="对照：连续推理次数")
+    ap.add_argument("--diag", type=int, default=0, help="长尾诊断：每个条件的推理次数（见 latency_diag.py）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     assert (a.policy == "act") == bool(a.ckpt), "--ckpt 与 --policy act 配套"
@@ -164,6 +165,12 @@ def main():
             raw_predict(dict(batch))
             replay.append(1000 * (now() - t0))
     replay = np.array(replay[a.warmup:])
+
+    if a.diag:
+        import latency_diag
+        latency_diag.run(a.diag, out, batch, raw_predict, bank, (a.suites[-1], a.task_ids[-1], 0, seed),
+                         lambda: make_env(env_cfg(a.suites[-1], a.task_ids[-1]), n_envs=1,
+                                          use_async_envs=False)[a.suites[-1]][a.task_ids[-1]])
 
     with open(out / "requests.csv", "w", newline="") as f:
         w = csv.writer(f)
