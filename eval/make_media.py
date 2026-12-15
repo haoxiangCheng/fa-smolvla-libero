@@ -8,6 +8,8 @@
 import argparse, csv, glob
 from pathlib import Path
 
+import yaml
+
 import av
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -17,6 +19,24 @@ LABEL = {"sync": "Sync（无延迟）", "na": "NA（直接套用过期动作）"
 COND = {"id": "训练分布内", "para": "指令改写", "pert": "场景扰动"}
 FONT = Path.home() / ".cache/vla-hw3/NotoSansSC-Regular.ttf"  # 由 make_figures.py 生成
 FPS = 20
+PARA_YAML = Path(__file__).resolve().parents[1] / "configs/instructions_test.yaml"
+_PARA = None
+
+
+def show_instruction(raw, task, suite, tid):
+    """para:<标签> 显示 instructions_test.yaml 的改写原文；查不到时报错退出。"""
+    global _PARA
+    raw = raw or task
+    if not raw.startswith("para:"):
+        return raw
+    label = raw.split(":", 1)[1]
+    if _PARA is None:
+        _PARA = yaml.safe_load(PARA_YAML.read_text(encoding="utf-8"))
+    if task not in _PARA or label not in _PARA[task]:
+        raise SystemExit(f"指令原文查不到：{suite} T{tid} task={task!r} label={label!r}（{PARA_YAML}）")
+    text = _PARA[task][label]
+    print(f"[指令] {suite} T{tid} {raw} -> {text!r}（{PARA_YAML.name} 键 {task!r} 的 {label}）")
+    return text
 
 
 def font(size):
@@ -35,7 +55,7 @@ def find(root, method, cond, suite, tid, seed):
     with av.open(hits[0]) as c:
         # 评测保存的 render() 画面左右镜像（牛奶盒文字反向），展示前翻正
         frames = [x.to_image().transpose(Image.FLIP_LEFT_RIGHT) for x in c.decode(video=0)]
-    return frames, hits[0].endswith("_ok.mp4"), row.get("instruction") or row["task"]
+    return frames, hits[0].endswith("_ok.mp4"), show_instruction(row.get("instruction"), row["task"], suite, tid)
 
 
 def wrap(draw, text, f, width):
