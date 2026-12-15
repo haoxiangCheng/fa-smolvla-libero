@@ -3,7 +3,7 @@
 用法：python train/train_fa_smolvla.py --mode L1 --seed 1000 --steps 4000 --out checkpoints/fa_L1_s1000
 输出：<out>/final.pt（仅可训练参数 + 元数据）、<out>/train_log.csv（步、流损失、状态头损失、学习率、耗时）。
 """
-import argparse, csv, math, os, sys, time
+import argparse, contextlib, csv, json, math, os, sys, time
 from pathlib import Path
 
 import cv2, numpy as np, torch, yaml
@@ -53,7 +53,7 @@ class CacheDS(torch.utils.data.Dataset):
         pad = np.arange(i, i + H) > end
         d = int(torch.randint(0, fa.DMAX + 1, (1,)).item())   # worker 内 torch 随机流由 DataLoader 生成器决定
         return dict(im1=self.img(i, 0), im2=self.img(i, 1), state=torch.from_numpy(self.state[i]),
-                    state_f=torch.from_numpy(self.state[min(i + d, end)]), action=torch.from_numpy(self.action[idx]),
+                    state_f=torch.from_numpy(self.state[min(i + d, end)]), fvalid=bool(i + d <= end), action=torch.from_numpy(self.action[idx]),
                     pad=torch.from_numpy(pad), delta=d, task=self.text[int(self.task[i])])
 
 
@@ -101,6 +101,9 @@ def main():
     ap.add_argument("--head-w", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--loss-dims", type=int, choices=(7, 32), default=7, help="流损失计入的动作维数；7=v1，32=含补零维（对齐底座训练口径）")
+    ap.add_argument("--head-mask", action="store_true", help="I1：状态头损失只用 i+Δ≤回合末 的样本（v1 默认不遮罩）")
+    ap.add_argument("--val-det", action="store_true", help="验证用固定随机种子并在 step 0 先验证一次（写 step0_val.json）；不扰动训练随机流")
     ap.add_argument("--val-frac", type=float, default=0.05, help="按回合留出的验证集比例（只报损失）")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -127,7 +130,7 @@ def main():
     opt = torch.optim.AdamW(params, lr=a.lr, betas=(0.9, 0.95), eps=1e-8, weight_decay=1e-10)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / a.warmup) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     logf = open(out / "train_log.csv", "w", newline=""); log = csv.writer(logf)
-    log.writerow(["step", "flow_loss", "head_loss", "lr", "sec", "split"])
+    log.writerow(["step", "flow_loss", "head_loss", "lr", "sec", "split", "flow7"])
 
     def step_loss(b):
         batch, fut = to_policy_batch(pre, b)
@@ -139,34 +142,51 @@ def main():
         with torch.autocast("cuda", dtype=torch.bfloat16):
             losses, pmask, head = m.fa_forward(images, img_masks, batch["observation.language.tokens"],
                                                batch["observation.language.attention_mask"], state, actions, delta,
-                                               s_future=fut[:, :fa.S_DIM].float())
+                                               s_future=fut[:, :fa.S_DIM].float(),
+                                               s_mask=b["fvalid"].cuda() if a.head_mask else None)
         valid = (~b["pad"].cuda() & ~pmask).unsqueeze(-1).float()
-        losses = losses[:, :, :fa.A_DIM]
-        flow = (losses * valid).sum() / (valid.sum() * fa.A_DIM).clamp_min(1)
-        return flow, head
+        flow7 = (losses[:, :, :fa.A_DIM] * valid).sum() / (valid.sum() * fa.A_DIM).clamp_min(1)
+        if a.loss_dims == 7:
+            flow = flow7
+        else:
+            flow = (losses[:, :, :a.loss_dims] * valid).sum() / (valid.sum() * a.loss_dims).clamp_min(1)
+        return flow, head, flow7
+
+    def evaluate():
+        """验证集平均 (流损失[训练口径], 流损失[7 维口径], 状态头损失)。--val-det 时固定种子且不改动训练随机流。"""
+        policy.eval(); fl, f7, hd, n = 0.0, 0.0, 0.0, 0
+        with contextlib.ExitStack() as es:
+            if a.val_det:
+                es.enter_context(torch.random.fork_rng(devices=[0])); torch.manual_seed(12345)
+            with torch.no_grad():
+                for vb in va_dl:
+                    f_, h_, g_ = step_loss(vb); fl += float(f_); f7 += float(g_); hd += float(h_) if h_ is not None else 0; n += 1
+        policy.train()
+        return fl / n, f7 / n, hd / n
 
     t0, s, it = time.time(), 0, iter(dl)
+    if a.val_det:
+        v = evaluate()
+        log.writerow([0, v[0], v[2] if a.mode == "L2" else "", "", 0, "val", v[1]]); logf.flush()
+        json.dump(dict(flow_val=v[0], flow7_val=v[1], head_val=v[2], loss_dims=a.loss_dims, mode=a.mode), open(out / "step0_val.json", "w"))
+        print(f"[val] step 0 flow={v[0]:.4f} flow7={v[1]:.4f}", flush=True)
     while s < a.steps:
         try:
             b = next(it)
         except StopIteration:
             it = iter(dl); b = next(it)
-        flow, head = step_loss(b)
+        flow, head, flow7 = step_loss(b)
         loss = flow + (a.head_w * head if head is not None else 0)
         opt.zero_grad(set_to_none=True); loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 10.0); opt.step(); sched.step(); s += 1
         if s % 50 == 0 or s == 1:
             hl = float(head) if head is not None else ""
-            log.writerow([s, float(flow), hl, sched.get_last_lr()[0], round(time.time() - t0, 1), "train"]); logf.flush()
+            log.writerow([s, float(flow), hl, sched.get_last_lr()[0], round(time.time() - t0, 1), "train", float(flow7)]); logf.flush()
             print(f"step {s} flow={float(flow):.4f} head={hl} {(time.time()-t0)/s:.3f}s/step", flush=True)
         if s % 500 == 0 or s == a.steps:
-            policy.eval(); fl, hd, n = 0.0, 0.0, 0
-            with torch.no_grad():
-                for vb in va_dl:
-                    f_, h_ = step_loss(vb); fl += float(f_); hd += float(h_) if h_ is not None else 0; n += 1
-            policy.train()
-            log.writerow([s, fl / n, hd / n if a.mode == "L2" else "", "", round(time.time() - t0, 1), "val"]); logf.flush()
-            print(f"[val] step {s} flow={fl/n:.4f}", flush=True)
+            v = evaluate()
+            log.writerow([s, v[0], v[2] if a.mode == "L2" else "", "", round(time.time() - t0, 1), "val", v[1]]); logf.flush()
+            print(f"[val] step {s} flow={v[0]:.4f} flow7={v[1]:.4f}", flush=True)
     torch.save({"mode": a.mode, "seed": a.seed, "steps": a.steps, "args": vars(a), "params": fa.trainable_state(policy)},
                out / "final.pt")
     print("DONE", out / "final.pt", flush=True)

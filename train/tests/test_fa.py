@@ -32,7 +32,7 @@ def main():
         ok = np.allclose(it["action"][0], ac[i]) and np.allclose(it["action"][n_in - 1], ac[i + n_in - 1]) \
             and bool(it["pad"][:n_in].sum() == 0) and int(it["pad"].sum()) == H - n_in \
             and (n_in == H or np.allclose(it["action"][-1], ac[end])) \
-            and np.allclose(it["state_f"], st[min(i + it["delta"], end)]) and np.allclose(it["state"], st[i])
+            and bool(it["fvalid"]) == bool(i + it["delta"] <= end) and np.allclose(it["state_f"], st[min(i + it["delta"], end)]) and np.allclose(it["state"], st[i])
         check(f"标签下标 row={i} Δ={it['delta']} 有效={n_in}", ok)
 
     policy, pre, post, cfg = build_policy(); policy.eval()
@@ -65,6 +65,15 @@ def main():
         loss = (losses[:, :, :7] * valid).sum() / valid.sum() + (head if head is not None else 0)
         loss.backward()
         gn = lambda mod: sum(float(p.grad.abs().sum()) for p in mod.parameters() if p.grad is not None)
+        if mode == "L2":   # I1：状态头遮罩。零初始化时 ŝ=s，逐样本误差可手算
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                mk = torch.tensor([True, False, True, False], device="cuda")
+                _, _, hm = m.fa_forward(images, img_masks, lt, lm, state, actions, delta, s_future=fut[:, :8].float(), s_mask=mk)
+                _, _, h0 = m.fa_forward(images, img_masks, lt, lm, state, actions, delta, s_future=fut[:, :8].float(), s_mask=~mk | mk & False)
+                _, _, hz = m.fa_forward(images, img_masks, lt, lm, state, actions, delta, s_future=fut[:, :8].float(), s_mask=torch.zeros(4, dtype=torch.bool, device="cuda"))
+            per = ((state[:, :8].float() - fut[:, :8].float()) ** 2).mean(-1)
+            check("I1 状态头遮罩=子集均值", abs(float(hm) - float(per[mk].mean())) < 1e-5 and abs(float(h0) - float(per[~mk].mean())) < 1e-5, f"{float(hm):.3e} vs {float(per[mk].mean()):.3e}")
+            check("I1 全遮罩为 0 且有限", float(hz) == 0.0)
         check(f"{mode} Δ嵌入有梯度", gn(m.fa.delta_emb) > 0)
         if mode == "L2":
             check("L2 状态头有梯度", gn(m.fa.head) > 0)

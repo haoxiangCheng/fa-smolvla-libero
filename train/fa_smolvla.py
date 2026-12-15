@@ -85,7 +85,7 @@ def attach(policy, mode):
         s_hat = adapter.predict_state(state[:, :S_DIM].float(), prefix.float(), delta)
         return _pad_state(s_hat, state.shape[-1]).to(state.dtype), s_hat
 
-    def fa_forward(images, img_masks, lang_tokens, lang_masks, state, actions, delta, s_future=None):
+    def fa_forward(images, img_masks, lang_tokens, lang_masks, state, actions, delta, s_future=None, s_mask=None):
         """训练前向。actions:(B,50,32) 归一化补零；delta:(B,) long。返回 (逐元素流匹配损失, 前缀掩码, 状态头损失)。"""
         B, T = actions.shape[:2]
         ar = torch.arange(T, device=actions.device)
@@ -106,7 +106,13 @@ def attach(policy, mode):
                                                 inputs_embeds=[pe, se], use_cache=False)
         v_t = m.action_out_proj(out[:, -m.config.chunk_size:].to(torch.float32))
         losses = F.mse_loss(u_t, v_t, reduction="none")
-        head_loss = F.mse_loss(s_hat, s_future) if s_hat is not None else None
+        if s_hat is None:
+            head_loss = None
+        elif s_mask is None:   # v1 行为
+            head_loss = F.mse_loss(s_hat, s_future)
+        else:   # I1：只对 i+Δ≤回合末 的样本算（s_mask:(B,) bool），全为假时为 0
+            per = ((s_hat - s_future) ** 2).mean(-1); mf = s_mask.to(per.dtype)
+            head_loss = (per * mf).sum() / mf.sum().clamp_min(1)
         return losses, pmask, head_loss
 
     m.fa_forward = fa_forward

@@ -1,0 +1,13 @@
+# 底座 lerobot/smolvla_libero 的训练配方（来源：HF 缓存 train_config.json，snapshot 1611e7bf8e0769ca05e39c7604fdee32a96dd82d；读取于 2026-12-15）
+dataset=lerobot/libero  seed=1000  steps=25000  batch_size=32  num_workers=4
+optimizer=adamw lr=1e-4 betas=(0.9,0.95) eps=1e-8 weight_decay=1e-10 grad_clip=10
+scheduler=cosine_decay_with_warmup warmup=1000 decay_steps=25000 peak_lr=1e-4 decay_lr=2.5e-6
+policy: train_expert_only=false freeze_vision_encoder=false use_amp=false(fp32 配置，非 bf16)
+        chunk_size=50 n_action_steps=50 max_action_dim=32 max_state_dim=32 num_steps=10
+        normalization STATE/ACTION=MEAN_STD, VISUAL=IDENTITY; resize_imgs_with_padding=[512,512]
+        peft=null
+损失口径：lerobot SmolVLA 默认对补零到 32 维的动作全部维度取均值（含 25 个补零维），未只算前 7 维。
+# 与 v1 续训（train_fa_smolvla.py）的差异（可能的伤底座来源，供 T2 Stage A 解读）：
+v1: lr=5e-5 恒 4000 步余弦，专家单独训练（VLM+视觉冻结，底座原配方为全参数），bf16 autocast，损失仅前 7 维（--loss-dims 7），预热 200。
+v2 Stage A 各配方：lr 1e-5/5e-6（较底座峰值低 10–20 倍），--loss-dims 32 或 7，其余同 v1。
+step0 验证（本会话 smoke，fa L0=底座，val 256 样本，固定种子）：32 维口径 flow=0.0135，7 维口径 flow7=0.0589。
