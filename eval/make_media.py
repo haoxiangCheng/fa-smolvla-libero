@@ -4,6 +4,7 @@
 用法（项目根）：python eval/make_media.py --root results/E3 --cond id --a na --b skip --cases spatial:0 spatial:4 long:1
 失败案例单独出图：--a skip --b none --cases long:0 long:7
 视频来自评测时保存的 videos/（每任务 init 0、首个种子一局），帧率 20 Hz = 控制频率，时间戳为仿真时间。
+两臂在不同根目录：--root results/E3_2cpu --root-b results/CAL2cpu（--root 用于 a，--root-b 用于 b，缺省同 --root）。
 """
 import argparse, csv, glob
 from pathlib import Path
@@ -137,6 +138,7 @@ def main():
     ap.add_argument("--a", default="na", help="对照方法")
     ap.add_argument("--b", default="skip", help="改进方法；none 表示只出 a（失败案例）")
     ap.add_argument("--seed", type=int, default=1000)
+    ap.add_argument("--root-b", default=None, help="b 方法的单独结果根目录，缺省与 --root 相同")
     ap.add_argument("--cases", nargs="+", required=True, help="套件:任务号，如 spatial:0")
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--out", default="results/figures")
@@ -148,7 +150,8 @@ def main():
     for case in a.cases:
         short, tid = case.split(":")
         methods = [a.a] + ([] if a.b == "none" else [a.b])
-        runs = [(m, *find(a.root, m, a.cond, SUITES[short], int(tid), a.seed)) for m in methods]
+        run_roots = {a.a: a.root, a.b: a.root_b or a.root}
+        runs = [(m, *find(run_roots[m], m, a.cond, SUITES[short], int(tid), a.seed)) for m in methods]
         stem = f"{a.cond}_{short}_task{tid}_{'_vs_'.join(methods)}"
         title = f"{SUITES[short]} T{tid} | {COND[a.cond]} | init 0，种子 {a.seed}，Δ=4"
         keyframes(runs, title, out / f"keyframes_{stem}.png")
