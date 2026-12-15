@@ -1,0 +1,49 @@
+T1c 部署输入下的 t+Δ 状态预测误差（Δ=4，CPU；L2 s1000，Skip，init 0-9，seed 1000）
+
+[0] 输入确认（numpy 打印，每个套件首个文件；其余文件经脚本断言同构）
+state mean = [-0.04651878,  0.03440907,  0.76455247,  2.97220945, -0.22046979,
+ -0.1255794 ,  0.02691425, -0.02719078]
+state std  = [0.10494395, 0.1517662 , 0.37851673, 0.34427372, 0.90694684, 0.32539192,
+ 0.0141759 , 0.01405889]
+来源 policy_preprocessor.json -> normalizer_processor -> state_file；与 state_head_err.py 的 norm_stats 同源（已实机核对一致）
+
+[libero_spatial] t0_s1000_i0.npz
+  state keys: state=(83, 10, 8) float32; init=(10,) int64; req_t=(9,) int64; shat=(9, 10, 8) float32
+  actions keys: action=(10, 83, 7) float32; steps=(10,) int64; init=(10,) int64
+  各文件断言：state (T,B,8)，shat (R,B,8)，B=10，T=max(steps)，req_t=0,10,..., R=len(req_t)，init/steps 与 actions、episodes.csv 一致
+
+[libero_10] t0_s1000_i0.npz
+  state keys: state=(520, 10, 8) float32; init=(10,) int64; req_t=(52,) int64; shat=(52, 10, 8) float32
+  actions keys: action=(10, 520, 7) float32; steps=(10,) int64; init=(10,) int64
+  各文件断言：state (T,B,8)，shat (R,B,8)，B=10，T=max(steps)，req_t=0,10,..., R=len(req_t)，init/steps 与 actions、episodes.csv 一致
+
+[对齐] state[t] = select_action 在控制步 t 记录的 observation.state[:8]（执行 a_t 前）；
+  真值 = state[t+4]；hold=s_t，kinematic=integrate(s_t, a[t:t+4], kin_gain)，head=shat[r]。
+  state/shat 用同一 mean/std 反归一化；位置=100*||Δp|| cm；姿态=|R_true R_pred^-1| rad（同 state_head_err.py）。
+  剔除：t=0（无在途动作，头按 Δ=0 调用）与 t+4>=steps（越过回合末）。按局平均后跨局平均；
+  区间=按局自助 10000 次（seed=0）的 2.5/97.5 分位。
+
+[表] 两套件（请求×局；n_ep=有有效请求的局数）
+
+suite=libero_spatial
+method,n_req,n_ep,pos_err_cm,pos_lo,pos_hi,rot_err_rad,rot_lo,rot_hi
+hold,1277,100,3.611,3.466,3.745,0.0293,0.0278,0.0308
+kinematic,1277,100,0.760,0.726,0.796,0.0163,0.0155,0.0171
+fa_L2_s1000,1277,100,1.332,1.276,1.387,0.0163,0.0154,0.0172
+剔除计数：t0=100，回合末=1083，无有效请求局=0
+
+suite=libero_10
+method,n_req,n_ep,pos_err_cm,pos_lo,pos_hi,rot_err_rad,rot_lo,rot_hi
+hold,3326,100,2.261,2.125,2.397,0.0296,0.0267,0.0325
+kinematic,3326,100,0.609,0.560,0.665,0.0088,0.0083,0.0094
+fa_L2_s1000,3326,100,1.149,1.105,1.192,0.0166,0.0150,0.0183
+剔除计数：t0=100，回合末=1604，无有效请求局=0
+
+[并排] state_head_err.csv（示范验证集 Δ=4, n=6905）：T1c 部署日志 vs 示范输入
+suite,method,t1c_pos_cm,t1c_rot_rad,csv_pos_cm,csv_rot_rad
+libero_spatial,hold,3.611,0.0293,2.834,0.0387
+libero_spatial,kinematic,0.760,0.0163,0.713,0.0146
+libero_spatial,fa_L2_s1000,1.332,0.0163,1.257,0.0199
+libero_10,hold,2.261,0.0296,2.834,0.0387
+libero_10,kinematic,0.609,0.0088,0.713,0.0146
+libero_10,fa_L2_s1000,1.149,0.0166,1.257,0.0199
