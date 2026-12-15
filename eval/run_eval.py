@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--obs-size", type=int, default=P["env"]["obs_size"], help="仿真渲染边长；仅对照实验覆盖协议值")
     ap.add_argument("--init-start", type=int, default=0, help="每任务首个初态号（dev/test 划分见协议）")
     ap.add_argument("--n-action-steps", type=int, default=None, help="覆盖协议的执行步数，仅对照实验用（如 h=50）")
+    ap.add_argument("--num-steps", type=int, default=None, help="覆盖流匹配去噪步数，仅 E6 回测用（main/fa）")
     ap.add_argument("--method", default="native", choices=["native", *METHODS])
     ap.add_argument("--delta", type=int, default=0, help="控制步延迟 Δ，仅 na/skip")
     ap.add_argument("--ckpt", help="仅 --policy act/fa")
@@ -101,6 +102,9 @@ def main():
         if a.policy in ("main", "fa"):   # 协议里写明的字段必须与 checkpoint 配置一致，不静默依赖默认值
             for k in ("n_action_steps", "chunk_size", "num_steps"):
                 assert getattr(pcfg, k) == pc[k], f"{k}: checkpoint={getattr(pcfg, k)} 协议={pc[k]}"
+        if a.num_steps is not None:
+            assert a.policy in ("main", "fa"), "--num-steps 只用于流匹配底座"
+            pcfg.num_steps = a.num_steps
         if a.n_action_steps is not None:
             pcfg.n_action_steps = a.n_action_steps
         policy = make_policy(cfg=pcfg, env_cfg=ecfg, rename_map=rename); policy.eval()
@@ -111,6 +115,8 @@ def main():
             assert a.seeds == [ck["seed"]], f"训练种子 {ck['seed']} 与评测种子一一配对"
         pre, post = make_pre_post_processors(policy_cfg=pcfg, pretrained_path=path, preprocessor_overrides={
             "device_processor": {"device": "cuda"}, "rename_observations_processor": {"rename_map": rename}})
+    if a.num_steps is not None:
+        assert policy.model.config.num_steps == a.num_steps, "去噪步数覆盖未生效"
     env_pre, env_post = make_env_pre_post_processors(env_cfg=ecfg, policy_cfg=pcfg)
     bank = NoiseBank(policy, stride=pcfg.n_action_steps)
     agent, k = policy, pcfg.n_action_steps
@@ -130,7 +136,7 @@ def main():
     (out / "actions").mkdir(exist_ok=True)
     if (out / "config.yaml").exists():   # 续跑不得把不同方法/条件写进同一目录
         old = yaml.safe_load((out / "config.yaml").read_text())
-        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file"):
+        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file", "num_steps"):
             assert old.get(key) == getattr(a, key), f"{out} 已有 {key}={old.get(key)}，本次 {getattr(a, key)}"
     (out / "git_sha.txt").write_text(sha + "\n")
     (out / "config.yaml").write_text(yaml.safe_dump(dict(vars(a), policy_path=path, n_action_steps=pcfg.n_action_steps,

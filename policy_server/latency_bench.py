@@ -4,7 +4,7 @@
 分阶段：pre = 观测到 predict_action_chunk 入口；vlm = 入口到首个 denoise_step（视觉塔 + 语言前缀 KV，含噪声采样）；
 denoise = 首个 denoise_step 到返回；post = 返回到 env.step。各边界做 cuda.synchronize。
 ACT 无去噪循环：整个前向记在 vlm 列、denoise=0。
-用法（项目根）：python policy_server/latency_bench.py --out results/E6/main_ns10 [--num-steps 5] [--policy act --ckpt ...]
+用法（项目根）：python policy_server/latency_bench.py --out results/E6/main_ns10 [--num-steps 5] [--policy act|fa --ckpt ...]
 另报 replay_infer_ms：脱离仿真连续调用 predict_action_chunk 的对照值（不含前后处理）。
 输出 <out>/{requests.csv, summary.yaml}。
 """
@@ -87,7 +87,7 @@ def main():
     P = yaml.safe_load(open("configs/eval_protocol.yaml"))
     A = P["async"]
     ap = argparse.ArgumentParser()
-    ap.add_argument("--policy", default="main", choices=["main", "act"])
+    ap.add_argument("--policy", default="main", choices=["main", "act", "fa"])
     ap.add_argument("--ckpt")
     ap.add_argument("--num-steps", type=int, help="流匹配去噪步数；默认用协议值")
     ap.add_argument("--suites", nargs="+", default=list(P["suites"].values()))
@@ -98,7 +98,7 @@ def main():
     ap.add_argument("--diag", type=int, default=0, help="长尾诊断：每个条件的推理次数（见 latency_diag.py）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    assert (a.policy == "act") == bool(a.ckpt), "--ckpt 与 --policy act 配套"
+    assert (a.policy in ("act", "fa")) == bool(a.ckpt), "--ckpt 与 --policy act/fa 配套"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     gpu_before = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used", "--format=csv,noheader"],
                                 capture_output=True, text=True).stdout.strip()
@@ -127,13 +127,20 @@ def main():
         policy = make_policy(cfg=pcfg, env_cfg=ecfg, rename_map=pc["rename_map"]); policy.eval()
         pre, post = make_pre_post_processors(policy_cfg=pcfg, pretrained_path=path, preprocessor_overrides={
             "device_processor": {"device": "cuda"}, "rename_observations_processor": {"rename_map": pc["rename_map"]}})
+        if a.policy == "fa":
+            sys.path.insert(0, "train")
+            import fa_smolvla
+            fa_smolvla.load_ckpt(policy, a.ckpt); policy.eval()
         k, num_steps = pcfg.n_action_steps, pcfg.num_steps
+        assert policy.model.config.num_steps == num_steps
         assert policy.config.num_steps == num_steps
     env_pre, env_post = make_env_pre_post_processors(env_cfg=ecfg, policy_cfg=pcfg)
     probe = Probe()
     bank = NoiseBank(policy, stride=k)
     probe.wrap_policy(policy)
     agent = AsyncExecutor(policy, "skip", a.delta, k, A["H"], bank)
+    if a.policy == "fa":
+        fa_smolvla.bind_executor(policy, agent)
 
     total_steps = total_requests = 0
     for suite in a.suites:
