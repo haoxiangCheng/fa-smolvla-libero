@@ -63,8 +63,10 @@ def main():
     ap.add_argument("--perturb", action="store_true")
     ap.add_argument("--split", choices=["dev", "test"], help="PARA/PERT 的模板与种子划分")
     ap.add_argument("--para-file", help="仅诊断用：替换改写指令表（如换成别的任务的指令）")
+    ap.add_argument("--log-state", action="store_true", help="T1c：只读记录每步状态与 ŝ，存 states/；不改动作、不耗随机数")
     a = ap.parse_args()
     assert (a.policy in ("act", "fa")) == bool(a.ckpt), "--ckpt 与 --policy act/fa 配套"
+    assert not a.log_state or (a.policy == "fa" and a.method == "skip"), "--log-state 只用于 fa+skip"
     assert a.policy != "fa" or a.method == "skip", "S3 学习型方法块从请求时刻起算，按 Skip 时序部署（Δ=0 即同步）"
     assert not a.extrap or (a.method in ("na", "skip") and a.delta > 0 and a.policy == "main")
     if a.instruction == "para" or a.perturb:
@@ -134,10 +136,12 @@ def main():
 
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (out / "actions").mkdir(exist_ok=True)
+    if a.log_state:
+        (out / "states").mkdir(exist_ok=True)
     if (out / "config.yaml").exists():   # 续跑不得把不同方法/条件写进同一目录
         old = yaml.safe_load((out / "config.yaml").read_text())
-        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file", "num_steps"):
-            assert old.get(key) == getattr(a, key), f"{out} 已有 {key}={old.get(key)}，本次 {getattr(a, key)}"
+        for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file", "num_steps", "log_state"):
+            assert old.get(key, False if key == "log_state" else None) == getattr(a, key), f"{out} 已有 {key}={old.get(key)}，本次 {getattr(a, key)}"
     (out / "git_sha.txt").write_text(sha + "\n")
     (out / "config.yaml").write_text(yaml.safe_dump(dict(vars(a), policy_path=path, n_action_steps=pcfg.n_action_steps,
                                                          protocol=P["version"]), allow_unicode=True))
@@ -183,12 +187,21 @@ def main():
                 video = a.video and b == 0 and seed == a.seeds[0]
                 cb = (lambda e: frames.append(np.stack(e.call("render")[: a.video]))) if video else None
 
+                if a.log_state:
+                    agent.state_log, agent.shat_log = [], []
                 t0 = time.time()
                 with torch.no_grad():
                     r = rollout(env, agent, env_pre, env_post, pre, post,
                                 seeds=[seed + x for x in init], render_callback=cb)
                 wall = time.time() - t0
                 assert bool(r["done"][:, -1].all()), "存在未结束的局"
+                if a.log_state:   # (T,B,8) 归一化状态；请求时刻 t；ŝ (R,B,8)（L2）
+                    shs = [x for x in agent.shat_log if x[1] is not None]
+                    np.savez_compressed(out / "states" / f"t{tid}_s{seed}_i{init[0]}.npz",
+                                        state=torch.stack(agent.state_log).numpy(), init=init,
+                                        req_t=np.array([x[0] for x in shs]),
+                                        shat=torch.stack([x[1] for x in shs]).numpy() if shs else np.zeros((0,)))
+                    agent.state_log = agent.shat_log = None
                 task = call("task_description")[0]
                 done_idx = torch.argmax(r["done"].to(int), dim=1)
                 actions = r["action"].numpy()
