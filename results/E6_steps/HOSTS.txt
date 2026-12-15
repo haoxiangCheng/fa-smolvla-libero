@@ -1,0 +1,27 @@
+# results/E6_steps host 标注 — T0-3 / Codex F7（补 host.txt）
+# 机器：lab-wsl（DESKTOP-4ES0EUK；RTX 5080 / WSL2）。
+# 依据：logs/queue_history.log 的 START/DONE 行 + logs/jobs/<job>.log；队列（scripts/queue_run.sh、sentinel.py）只在 lab-wsl 上运行。
+# 各 run 的 config.yaml/episodes.csv 不含 hostname 字段；如需机器级证据，E6 同批 summary.yaml 的 gpu_before=NVIDIA GeForce RTX 5080。
+# 列：run_dir | host | commit | queue_job | START | DONE | log
+run_dir	host	commit	queue_job	start	done	log
+ours_s1000_ns10_libero_10	lab-wsl	6bb9b51	99_E6st1_s1000_libero_10_ns10	2026-12-15 14:35:34	2026-12-15 14:47:49	logs/jobs/99_E6st1_s1000_libero_10_ns10.log
+ours_s1000_ns10_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s1000_libero_spatial_ns10	2026-12-15 15:10:14	2026-12-15 15:19:56	logs/jobs/99_E6st1_s1000_libero_spatial_ns10.log
+ours_s1000_ns3_libero_10	lab-wsl	6bb9b51	99_E6st1_s1000_libero_10_ns3	2026-12-15 14:47:49	2026-12-15 14:59:05	logs/jobs/99_E6st1_s1000_libero_10_ns3.log
+ours_s1000_ns3_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s1000_libero_spatial_ns3	2026-12-15 15:19:56	2026-12-15 15:28:07	logs/jobs/99_E6st1_s1000_libero_spatial_ns3.log
+ours_s1000_ns5_libero_10	lab-wsl	6bb9b51	99_E6st1_s1000_libero_10_ns5	2026-12-15 14:59:05	2026-12-15 15:10:14	logs/jobs/99_E6st1_s1000_libero_10_ns5.log
+ours_s1000_ns5_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s1000_libero_spatial_ns5	2026-12-15 15:28:07	2026-12-15 15:37:18	logs/jobs/99_E6st1_s1000_libero_spatial_ns5.log
+ours_s2000_ns10_libero_10	lab-wsl	6bb9b51	99_E6st1_s2000_libero_10_ns10	2026-12-15 15:37:18	2026-12-15 15:49:35	logs/jobs/99_E6st1_s2000_libero_10_ns10.log
+ours_s2000_ns10_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s2000_libero_spatial_ns10	2026-12-15 16:12:03	2026-12-15 16:22:14	logs/jobs/99_E6st1_s2000_libero_spatial_ns10.log
+ours_s2000_ns3_libero_10	lab-wsl	6bb9b51	99_E6st1_s2000_libero_10_ns3	2026-12-15 15:49:35	2026-12-15 16:00:21	logs/jobs/99_E6st1_s2000_libero_10_ns3.log
+ours_s2000_ns3_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s2000_libero_spatial_ns3	2026-12-15 16:22:14	2026-12-15 16:31:24	logs/jobs/99_E6st1_s2000_libero_spatial_ns3.log
+ours_s2000_ns5_libero_10	lab-wsl	6bb9b51	99_E6st1_s2000_libero_10_ns5	2026-12-15 16:00:21	2026-12-15 16:12:03	logs/jobs/99_E6st1_s2000_libero_10_ns5.log
+ours_s2000_ns5_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s2000_libero_spatial_ns5	2026-12-15 16:31:24	2026-12-15 16:40:38	logs/jobs/99_E6st1_s2000_libero_spatial_ns5.log
+ours_s3000_ns10_libero_10	lab-wsl	6bb9b51	99_E6st1_s3000_libero_10_ns10	2026-12-15 16:40:38	2026-12-15 16:53:28	logs/jobs/99_E6st1_s3000_libero_10_ns10.log
+ours_s3000_ns10_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s3000_libero_spatial_ns10	2026-12-15 17:15:07	2026-12-15 17:24:54	logs/jobs/99_E6st1_s3000_libero_spatial_ns10.log
+ours_s3000_ns3_libero_10	lab-wsl	6bb9b51	99_E6st1_s3000_libero_10_ns3	2026-12-15 16:53:29	2026-12-15 17:04:18	logs/jobs/99_E6st1_s3000_libero_10_ns3.log
+ours_s3000_ns3_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s3000_libero_spatial_ns3	2026-12-15 17:24:54	2026-12-15 17:34:41	logs/jobs/99_E6st1_s3000_libero_spatial_ns3.log
+ours_s3000_ns5_libero_10	lab-wsl	6bb9b51	99_E6st1_s3000_libero_10_ns5	2026-12-15 17:04:18	2026-12-15 17:15:07	logs/jobs/99_E6st1_s3000_libero_10_ns5.log
+ours_s3000_ns5_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s3000_libero_spatial_ns5	2026-12-15 17:34:42	2026-12-15 17:44:28	logs/jobs/99_E6st1_s3000_libero_spatial_ns5.log
+# 非 run 文件：
+paired_stats.txt	不适用（聚合文件；输入为上列 18 个 run）	-	-	-	-	results/E6_steps/paired_stats.txt
+# 存疑：run 内文件无 hostname 字段，host 是由队列历史推断；若当时手工绕过队列运行则可能不符。【待核实】
