@@ -22,7 +22,10 @@ TORCH_INDEX=https://download.pytorch.org/whl/cu128
 PYPI=https://pypi.tuna.tsinghua.edu.cn/simple
 CONDA=https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
 LOCK=$PROJ/requirements.lock.txt
-export HF_HOME=${HF_HOME:-$HOME/.cache/huggingface}
+if [ -z "${HF_HOME:-}" ]; then   # 默认与 env.sh 各平台分支一致：WSL 用 ~/.cache/huggingface，原生机用仓库内 hf_cache
+  if [ -d /usr/lib/wsl/lib ]; then HF_HOME=$HOME/.cache/huggingface; else HF_HOME=$PROJ/hf_cache; fi
+fi
+export HF_HOME
 export HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
 export HF_HUB_ENABLE_HF_TRANSFER=0 HF_HUB_DISABLE_XET=1   # transfer/xet 在镜像上不稳，走普通 HTTP
 cd "$PROJ"
