@@ -11,7 +11,7 @@ import yaml
 ROOT = Path("results")
 GROUPS = [("E0 基座零样本复现", "E0"), ("E1 ACT-L 开发集", "E1"), ("E3 三条件（test）", "E3"), ("E3 PARA/PERT 与学习型方法（2cpu）", "E3_2cpu"),
           ("E4 延迟扫描", "E4"), ("E5 消融", "E5"), ("跨机校准（2cpu）", "CAL2cpu"), ("开发集调参（不作正式结果）", "S2"),
-          ("学习型方法开发集闸门（g2_*，不作正式结果）与语言诊断（diag_*）", "S3"), ("分辨率对照", "S1")]
+          ("学习型方法开发集闸门（g2_*，不作正式结果）与语言诊断（diag_*）", "S3"), ("分辨率对照", "S1"), ("E6 去噪步数回测（Ours，Δ=4 Skip）", "E6_steps")]
 
 
 def span(xs):
@@ -62,7 +62,7 @@ def main():
         if rows:
             out += [f"## {title}", ""] + table(head, rows)
 
-    lat = sorted((ROOT / "E6").glob("*/summary.yaml"))
+    lat = [f for f in sorted((ROOT / "E6").glob("*/summary.yaml")) if f.parent.name in {"act_s1000", "main_ns10_r3", "ours_ns10_r2", "ours_ns5_r2", "ours_ns3_r2"}]  # 其余批次作废
     if lat:
         rows = []
         for f in lat:

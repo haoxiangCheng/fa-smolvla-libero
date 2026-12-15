@@ -290,13 +290,16 @@ def train_curves():
 
 def latency():
     runs = []
+    VALID = {"act_s1000", "main_ns10_r3", "ours_ns10_r2", "ours_ns5_r2", "ours_ns3_r2"}  # 其余为 GPU 争用批次，已作废
     for f in sorted(glob.glob("results/E6/*/summary.yaml")):
+        if Path(f).parent.name not in VALID:
+            continue
         runs.append((Path(f).parent.name, yaml.safe_load(open(f))))
     if not runs:
         print("E6 无数据，跳过延迟图")
         return
     runs.sort(key=lambda x: (x[1]["policy"] == "act", -(x[1]["num_steps"] or 0)))
-    labels = ["ACT-L" if s["policy"] == "act" else f"SmolVLA\n去噪 {s['num_steps']} 步" for _, s in runs]
+    labels = ["ACT-L" if s["policy"] == "act" else (f"{'Ours' if s['policy'] == 'fa' else '底座'}\n去噪 {s['num_steps']} 步") for _, s in runs]
     stages = [("pre", "预处理", "#257de0"), ("vlm", "视觉+语言前缀（ACT 为整个前向）", "#f47230"),
               ("denoise", "去噪", "#00b894"), ("post", "后处理", "#6a4ce2")]
     fig, ax = new()
