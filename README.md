@@ -1,43 +1,76 @@
 # FA-SmolVLA：推理延迟下的在途动作条件化（课程作业，赛道 A）
 
-> 草案。标【待补】处等学习型方法（L0/L1/L2，分支 `s3-2cpu`）并入后填写。
+> 代码在远端仓库 `~/projects/vla-hw3`（唯一真源）；本文件是随包 README。L0/L1/L2 已并入 master。
 
 ## 复现部分与自主部分
 
 | 类别 | 内容 |
 |---|---|
 | 复现 | LeRobot 0.7.1、SmolVLA（`lerobot/smolvla_libero@1611e7b`，Apache-2.0）、LIBERO、ACT 原实现 |
-| 自主 | 异步执行器与评测协议、PARA/PERT 扰动、运动学状态外推、L1/L2【待补】、ACT 语言条件化、延迟测量、配对统计与出图 |
+| 自主 | 异步执行器与评测协议、PARA/PERT 扰动、运动学状态外推、L0/L1/L2 学习型方法、ACT 语言条件化、延迟测量、配对统计与出图 |
 
 ## 目录
 
 ```
 configs/        评测协议、改写指令模板、外推增益
-train/          ACT-L 数据缓存与训练；学习型方法【待补】
+train/          ACT-L 数据缓存与训练、FA 补丁（fa_smolvla.py）与训练脚本；单测 train/tests/
 eval/           评测入口、异步执行器、扰动、统计、出图、评测清单
 policy_server/  单环境闭环推理与延迟测量
-scripts/        环境安装、复现入口、队列与监控
+scripts/        环境安装、复现入口、队列与监控、打包
 results/        逐局记录（episodes.csv）与配对统计
-checkpoints/    权重
+checkpoints/    权重与训练日志
 ```
 
-## 环境
-
-实测环境：Ubuntu（WSL2）、RTX 5080 16 GB、Python 3.12、PyTorch 2.11.0+cu128。需先装 `micromamba` 与 `uv`，无需 sudo。
+## 复现流程（环境 → 数据/权重 → verify → reproduce）
 
 ```bash
-PROJ=$PWD bash scripts/setup_env.sh      # 建 .env/、装依赖、下载权重与数据集；精确版本见 requirements.lock.txt
+# 1) 环境：自备 micromamba 与 uv（无需 sudo），装 .env/、按锁文件装依赖
+PROJ=$PWD bash scripts/setup_env.sh          # 日志 logs/setup_env.log；版本以 requirements.lock.txt 为准
+# 2) 数据/权重：setup_env.sh 已把基座/数据集/LIBERO assets 下到 HF 缓存；自有权重见下节
+# 3) verify：3 局复核（底座 native、底座 sync Δ=0、Ours fa L2 Δ4）
+bash scripts/verify_one_episode.sh           # 输出 results/verify/；每局约 30–45s
+# 4) reproduce：全流程分阶段（结果写 results_repro/，不覆盖随包 results/）
+bash scripts/reproduce.sh verify|e0|act|e3|e4|e5|e6|stats|figures
+DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 ```
 
-`scripts/env.sh` 里有两处机器相关设置，运行前核对：
+`scripts/env.sh` 按平台分支：有 `/usr/lib/wsl/lib` 走 WSL2 的 `GALLIUM_DRIVER=d3d12`；否则按原生 Linux + NVIDIA 驱动
+处理（不设 GALLIUM/MESA 变量，EGL 直接用系统 libEGL）。`PROJ` 在原生分支可用环境变量覆盖，WSL 分支仍写死
+`$HOME/projects/vla-hw3`。`verify_one_episode.sh` 可用 `OUT=` 改输出根、`FA_CKPT=` 改 Ours 权重路径（2cpu 验证写
+`results/verify_2cpu/`）。
 
-- `PROJ` 写死为 `$HOME/projects/vla-hw3`，放在别处须改。
-- `GALLIUM_DRIVER=d3d12` 等只用于 WSL2；原生 Linux + NVIDIA 驱动删掉这几个变量。
+## 已知环境坑（2cpu 从零重建实测，T06）
 
-## 一键运行
+1. `micromamba`/`uv` 未必预装，系统 python 可能无 pip；`setup_env.sh` 只做前置检查并提示，不自动 sudo/dnf。
+2. GitHub 可达性不稳，micromamba 静态二进制改从 conda-forge 镜像取；分发格式是裸二进制（不是 tar.bz2），下载后 `chmod +x`。
+3. `requirements.lock.txt` 里 `packaging`/`pip` 两行带 conda 的 `file:///` 本地路径，uv 装不了，安装前过滤这 2 行（147→145）。
+4. hf-mirror 会瞬时 502/限流，下载需 5 次指数退避重试；镜像用 `HF_ENDPOINT` 覆盖。
+5. `hf-libero` wheel 不含 LIBERO assets，须另下 `lerobot/libero-assets` 放进包内 `assets`，否则报 `scenes/*.xml` 缺失。
+6. 缓存路径分裂：LeRobot 自己的 `~/.cache/huggingface/lerobot/hub` 与 `HF_HOME` 不是一处，脚本要显式指定。
+7. `scripts/env.sh` 原为 WSL 专用；原生 Linux 照搬会误导 EGL（现按平台分支，另保留 `scripts/env_2cpu.sh`）。
+8. 后台任务被 kill 后残留 `curl` 仍占目标文件，重跑会报「文本文件忙」，确认是自己的进程再杀。
+
+## 数据与权重
+
+| 权重 | 仓库路径 | 包内路径 | 说明 |
+|---|---|---|---|
+| ACT-L（3 种子） | `checkpoints/act_lang_s{1000,2000,3000}/final.pt` | `weights/act_lang_s*.pt` | 50k 步，每个约 199 MB |
+| Ours L2（3 种子） | `checkpoints/fa_L2_s{1000,2000,3000}/final.pt` | `weights/fa_L2_s*.pt` | 底座 + L2 补丁，每个约 207 MB；同目录 `train_log.csv` 是训练曲线数据 |
+| L0/L1 | `checkpoints/fa_L{0,1}_s*/final.pt` | 不随包 | 消融用；训练日志同样有 `train_log.csv` |
+| 基座 | 不提交 | — | `lerobot/smolvla_libero`，从 Hugging Face 下载（setup_env.sh） |
+
+权重加载：`--policy fa --ckpt <权重>`，`train/fa_smolvla.py:load_ckpt()` 内部**已经** `attach()` 对应 mode
+（L0/L1/L2）再覆盖训练参数，**不要**在调用前再手动 `attach`，否则 `embed_suffix` 会被重复包装。
+`eval/run_eval.py` 用 `--policy act/fa` 时必须同时给 `--ckpt`；FA 只支持 `--method skip`（Δ=0 即同步）。
+
+观测：两路 RGB（agentview、腕部；基座渲染 360，ACT-L 渲染 256）与 8 维状态（末端位置 3、轴角 3、夹爪 2）。动作 7 维：
+末端位置增量 3、姿态增量 3、夹爪 1（−1 张开，+1 闭合），相对控制，20 Hz。归一化系数取自各权重自带的预处理器统计。
+推理示例见 `eval/run_eval.py`（加载、前后处理、闭环）与 `policy_server/latency_bench.py`。
+
+## 一键运行（reproduce.sh）
 
 ```bash
-bash scripts/reproduce.sh verify            # 1 局复核：加载基座跑 1 个 episode，输出 csv 末行与视频
+bash scripts/reproduce.sh verify            # 1 组复核（调 verify_one_episode.sh：native/sync/fa 三局）
 bash scripts/reproduce.sh e0                # 基座零样本
 bash scripts/reproduce.sh act               # 训练 ACT-L（3 种子）
 bash scripts/reproduce.sh e3 e4 e5 stats    # 三条件、延迟扫描、消融、配对统计
@@ -47,22 +80,26 @@ DRY=1 bash scripts/reproduce.sh e3          # 只看命令
 ```
 
 评测结果默认写 `results_repro/`，不覆盖提交的 `results/`。全部评测在单张 RTX 5080 上需数十小时（估算）。
+打包：`bash scripts/pack.sh <学号> <姓名>` 产出 `_pack/<学号>-<姓名>-赛道A.zip`（code/ + weights/，含 9 份 FA
+`train_log.csv` 与 `results/**/actions/*.npz`）；报告/图/视频由本地 `最终提交/pack.sh` 合入。
+
+## 2cpu（原生 Linux + NVIDIA 驱动）用法
+
+环境：`source scripts/env_2cpu.sh`（或直接用新 `scripts/env.sh` 的原生分支），再 `export HF_HUB_OFFLINE=1`；
+它设 `PROJ=/root/projects/vla-hw3`、`HF_HOME=$PROJ/hf_cache`、`HF_ENDPOINT=https://hf-mirror.com`，并把 `$PROJ/.env/lib`
+放在 `LD_LIBRARY_PATH` 最前（含 ffmpeg/torchcodec 共享库）。实测 `EGL_VENDOR=NVIDIA`，`GL_RENDERER` 为
+`NVIDIA RTX PRO 5000 72GB Blackwell/PCIe/SSE2`，不是 llvmpipe。内容与新 `scripts/env.sh` 的原生分支重叠，保留作兼容
+（`scripts/prun.sh` 仍 source 它）。
+
+并行队列：`nohup bash scripts/prun.sh <并行数 4-8> > queue/logs/prun.log 2>&1 &`，任务放 `queue/pending/<名>.sh`
+（文件里一行 `run_eval` 命令，工作目录为项目根），默认并发 6；任务名含 `E6` 的置独占标记、等其余任务排空后单独跑；
+失败重试 3 次后再记 FAILED，完成/失败会 `mv` 到 `queue/{done,failed}/` 并写 `host.txt`。`queue/STOP` 停止领取新任务，
+`queue/FINISH` 存在且 `pending` 清空后退出。
 
 ## 随机种子与协议
 
-评测种子 1000/2000/3000 只决定流匹配噪声，初态号固定（test 0–9，主比较 0–19，dev 30–49）。训练种子与评测种子一一对应。协议见 `configs/eval_protocol.yaml`，git tag `protocol-v1`。同一配置在不同机器上总体成功率一致，但约 12–14% 的单局结果会翻转。
-
-## 权重与推理示例
-
-| 权重 | 说明 |
-|---|---|
-| `checkpoints/act_lang_s{1000,2000,3000}/final.pt` | ACT-L，50k 步，每个约 199 MB |
-| 【待补】L2 权重 | 动作专家 + Δ 嵌入 + 前瞻状态头 |
-| 基座 | 不随包提交，从 Hugging Face 下载 |
-
-观测：两路 RGB（agentview、腕部；基座渲染 360，ACT-L 渲染 256）与 8 维状态（末端位置 3、轴角 3、夹爪 2）。动作 7 维：末端位置增量 3、姿态增量 3、夹爪 1（−1 张开，+1 闭合），相对控制，20 Hz。归一化系数取自各权重自带的预处理器统计。
-
-推理示例见 `eval/run_eval.py`（加载、前后处理、闭环）与 `policy_server/latency_bench.py`。
+评测种子 1000/2000/3000 只决定流匹配噪声，初态号固定（test 0–9，主比较 0–19，dev 30–49）。训练种子与评测种子一一对应。
+协议见 `configs/eval_protocol.yaml`，git tag `protocol-v1`。同一配置在不同机器上总体成功率一致，但约 12–14% 的单局结果会翻转。
 
 ## 许可证
 
