@@ -28,7 +28,7 @@ def split():
     return ep, np.isin(ep, val)
 
 
-def padding_diag(policy, pre):
+def padding_diag(policy, pre, names=("base", "fa_L0_s1000", "fa_L0_s2000", "fa_L0_s3000"), out=None):
     _, is_val = split()
     va_idx = np.random.default_rng(1).choice(np.where(is_val)[0], 256, replace=False)
     dl = torch.utils.data.DataLoader(CacheDS(va_idx, 0), batch_size=32, shuffle=False, num_workers=4)
@@ -64,7 +64,7 @@ def padding_diag(policy, pre):
         return torch.cat(outs), torch.cat(tgts), torch.cat(pads)
 
     rows = ["model,clamp,pad_abs_mean,pad_abs_p99,mse_first10,mse_all,eff_rmsdiff_vs_unclamped_first10"]
-    for name in ("base", "fa_L0_s1000", "fa_L0_s2000", "fa_L0_s3000"):
+    for name in names:
         sd = base
         if name != "base":
             ck = torch.load(f"checkpoints/{name}/final.pt", map_location="cpu", weights_only=False)
@@ -86,7 +86,7 @@ def padding_diag(policy, pre):
             free = o if free is None else free
             rows.append(f"{name},{int(clamp)},{float(pd.mean()):.4f},{p99:.4f},{mse10:.5f},{mse:.5f},{diff}")
             print(rows[-1], flush=True)
-    (OUT / "diag_padding.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    (out or OUT / "diag_padding.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
 def state_head_diag(pre):
@@ -165,5 +165,9 @@ def state_head_diag(pre):
 
 if __name__ == "__main__":
     policy, pre, _, _ = build_policy()
+    if len(sys.argv) > 2 and sys.argv[1] == "--t2":   # T2 闸门 A②：python eval/diag_s3.py --t2 T2/A1 T2/A2 ...（只做补零维诊断）
+        Path("results/T2").mkdir(parents=True, exist_ok=True)
+        padding_diag(policy, pre, ("base",) + tuple(sys.argv[2:]), Path("results/T2/diag_padding_A.csv"))
+        sys.exit(0)
     padding_diag(policy, pre)
     state_head_diag(pre)
