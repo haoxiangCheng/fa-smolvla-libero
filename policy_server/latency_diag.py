@@ -36,7 +36,7 @@ def run(n, out, batch, predict, bank, key, make_env):
                             "--format=csv", "-lms", "200"], stdout=gpu)
     f = open(out / "diag.csv", "w", newline="")
     w = csv.writer(f)
-    w.writerow(["cond", "i", "unix_t", "total_ms", "launch_ms", "sync_ms", "cpu_ms", "small_ms", "big_ms"])
+    w.writerow(["cond", "i", "unix_t", "total_ms", "pre_return_ms", "sync_ms", "cpu_ms", "small_ms", "big_ms"])
     bank.start([key])
     try:
         with torch.no_grad():

@@ -93,6 +93,10 @@ def main():
     ap.add_argument("--suites", nargs="+", default=list(P["suites"].values()))
     ap.add_argument("--task-ids", type=int, nargs="+", default=list(range(10)))
     ap.add_argument("--delta", type=int, default=4)
+    ap.add_argument("--seeds", type=int, nargs="+", help="轮换的种子（默认只用协议第一个种子）")
+    ap.add_argument("--inits", type=int, nargs="+", default=[0], help="轮换的初态号（默认只用 0）")
+    ap.add_argument("--cold-n", type=int, default=20, help="全程前多少次请求记为冷启动，与稳态分开统计")
+    ap.add_argument("--boot", type=int, default=1000, help="按回合整体重抽的自助次数")
     ap.add_argument("--warmup", type=int, default=5, help="丢弃的前若干次请求")
     ap.add_argument("--replay", type=int, default=100, help="对照：连续推理次数")
     ap.add_argument("--diag", type=int, default=0, help="长尾诊断：每个条件的推理次数（见 latency_diag.py）")
@@ -103,7 +107,8 @@ def main():
     gpu_before = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used", "--format=csv,noheader"],
                                 capture_output=True, text=True).stdout.strip()
     torch.backends.cudnn.benchmark = True
-    seed = P["seeds"][0]
+    seeds = a.seeds or [P["seeds"][0]]
+    seed = seeds[0]
     set_seed(seed)
     obs = 256 if a.policy == "act" else P["env"]["obs_size"]
 
@@ -143,27 +148,29 @@ def main():
         fa_smolvla.bind_executor(policy, agent)
 
     total_steps = total_requests = 0
-    for suite in a.suites:
-        for tid in a.task_ids:
-            with pinned_init_states([0], P["env"]["control_freq_hz"], P["env"]["num_steps_wait"]):
+    for sd in seeds:
+      for init in a.inits:
+        for suite in a.suites:
+          for tid in a.task_ids:
+            with pinned_init_states([init], P["env"]["control_freq_hz"], P["env"]["num_steps_wait"]):
                 env = make_env(env_cfg(suite, tid), n_envs=1, use_async_envs=False)[suite][tid]
             try:
-                probe.tag = (suite, tid)
+                probe.tag = (suite, tid, init, sd)
                 probe.wrap_env(env)
-                bank.start([(suite, tid, 0, seed)])
+                bank.start([(suite, tid, init, sd)])
                 n_before = len(probe.rows)
                 with torch.no_grad():
-                    r = rollout(env, agent, env_pre, env_post, pre, post, seeds=[seed])
+                    r = rollout(env, agent, env_pre, env_post, pre, post, seeds=[sd])
                 n = int(torch.argmax(r["done"].to(int), dim=1)[0]) + 1
                 total_steps += n
                 total_requests += len(probe.rows) - n_before
-                print(f"{suite} task={tid} steps={n} requests={len(probe.rows) - n_before}", flush=True)
+                print(f"{suite} task={tid} init={init} seed={sd} steps={n} requests={len(probe.rows) - n_before}", flush=True)
             finally:
                 env.close()
 
     # 对照：脱离仿真、同一输入连续推理（无渲染争用、GPU 不空闲降频），用来区分闭环尾延迟的来源
     batch, raw_predict = probe.last
-    bank.start([(a.suites[-1], a.task_ids[-1], 0, seed)])
+    bank.start([(a.suites[-1], a.task_ids[-1], a.inits[-1], seeds[-1])])
     replay = []
     with torch.no_grad():
         for _ in range(a.warmup + a.replay):
@@ -181,10 +188,26 @@ def main():
 
     with open(out / "requests.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["suite", "task_id", "t", *STAGES])
+        w.writerow(["suite", "task_id", "init", "seed", "t", *STAGES])
         w.writerows(probe.rows)
-    x = np.array([row[3:] for row in probe.rows[a.warmup:]])
+    x = np.array([row[5:] for row in probe.rows[a.warmup:]])
     e2e = x[:, 0]
+    # 冷启动（全程前 cold_n 次请求）与稳态分开；按回合（suite,task,init,seed）整体重抽做自助区间
+    allx = np.array([row[5:] for row in probe.rows]); keys = [tuple(row[:4]) for row in probe.rows]
+    cold, steady = allx[:a.cold_n], allx[a.cold_n:]
+    ep_ids = sorted(set(keys)); idx = {k: [i for i, kk in enumerate(keys) if kk == k and i >= a.cold_n] for k in ep_ids}
+    ep_ids = [k for k in ep_ids if idx[k]]
+    rng = np.random.default_rng(0)
+    boots = {50: [], 95: []}
+    for _ in range(a.boot):
+        pick = rng.integers(0, len(ep_ids), len(ep_ids))
+        v = allx[np.concatenate([idx[ep_ids[j]] for j in pick]), 0]
+        for q in boots: boots[q].append(np.percentile(v, q))
+    split = dict(cold_n=len(cold), steady_n=len(steady), n_episodes=len(ep_ids),
+                 cold_e2e_ms={"p50": round(float(np.percentile(cold[:, 0], 50)), 2), "p95": round(float(np.percentile(cold[:, 0], 95)), 2), "mean": round(float(cold[:, 0].mean()), 2)},
+                 steady_e2e_ms={f"p{q}": round(float(np.percentile(steady[:, 0], q)), 2) for q in (50, 95)}
+                                | {f"p{q}_ci95": [round(float(np.percentile(boots[q], 2.5)), 2), round(float(np.percentile(boots[q], 97.5)), 2)] for q in boots},
+                 steady_overrun={f"delta{d}": round(float((steady[:, 0] > d * 1000 / P["env"]["control_freq_hz"]).mean()), 4) for d in A["delta_steps"] if d}) if len(steady) and len(ep_ids) else None
     dt = 1000 / P["env"]["control_freq_hz"]
     summary = dict(
         policy=a.policy, ckpt=a.ckpt, num_steps=num_steps, delta=a.delta, k=k, n_requests=len(x), warmup_dropped=a.warmup,
@@ -194,6 +217,7 @@ def main():
         vlm_calls_per_100_steps=round(100 * total_requests / total_steps, 3),
         overrun_rate={f"delta{d}_{int(d * dt)}ms": round(float((e2e > d * dt).mean()), 4) for d in A["delta_steps"] if d}
                      | {f"chunk_k{k}_{int(k * dt)}ms": round(float((e2e > k * dt).mean()), 4)},
+        cold_steady=split, seeds=seeds, inits=a.inits,
         gpu_before=gpu_before, torch_peak_mib=round(torch.cuda.max_memory_allocated() / 2**20),
         git_sha=subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
     )
