@@ -14,6 +14,8 @@
 #   --ckpt weights/fa_L2_s1000.pt 或 FA_CKPT=weights/fa_L2_s1000.pt。
 set -euo pipefail
 cd "$(dirname "$0")/.."
+PY=${PYTHON:-}
+if [ -z "$PY" ]; then if [ -x .env/bin/python ]; then PY=.env/bin/python; else PY=python3; fi; fi
 ID=${1:-}; NAME=${2:-}
 SHA=$(git rev-parse --short HEAD)
 PKG=${ID:+$ID-}${NAME:+$NAME-}赛道A
@@ -76,7 +78,7 @@ else
 fi
 
 echo "== zip =="
-python - "$PKG" "$ROOT" <<'PY'
+"$PY" - "$PKG" "$ROOT" <<'PY'
 import os, sys, zipfile
 pkg, root = sys.argv[1], sys.argv[2]
 src = os.path.join(root, pkg)
