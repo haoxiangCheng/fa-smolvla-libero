@@ -22,10 +22,12 @@ class AsyncExecutor(nn.Module):
         # T1c 只读日志（--log-state）：None=关闭。开启时不消耗随机数、不改任何张量，只把状态拷到 CPU 列表。
         self.state_log = None   # 每个控制步的 observation.state[:, :8]（归一化空间）
         self.shat_log = None    # [(请求时刻 t, ŝ_{t+Δ} 或 None)]，由 fa_smolvla.bind_executor 写入
+        self.hist = None   # L2h：请求时刻的 (s_{t-1}, s_{t-2})（归一化 (B,8)，回合开头截断复制）；其他方法不读取
         self.reset()
 
     def reset(self):
         self.policy.reset()
+        self._prev, self.hist = [], None
         self.t, self.chunk, self.base, self.pending = 0, None, 0, None
 
     def in_flight(self):
@@ -37,6 +39,12 @@ class AsyncExecutor(nn.Module):
 
     def select_action(self, batch):
         t = self.t
+        if "observation.state" in batch:   # 状态历史只做张量拷贝，不消耗随机数、不改任何输入
+            cur = batch["observation.state"][:, :8].detach().clone()
+            h1 = self._prev[-1] if self._prev else cur
+            h2 = self._prev[-2] if len(self._prev) > 1 else h1
+            self.hist = (h1, h2)
+            self._prev = (self._prev + [cur])[-2:]
         if self.state_log is not None:
             self.state_log.append(batch["observation.state"][:, :8].detach().float().cpu().clone())
         if t % self.k == 0:

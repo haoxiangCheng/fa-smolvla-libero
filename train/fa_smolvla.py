@@ -24,7 +24,9 @@ from torch import nn
 from lerobot.policies.common.flow_matching import FlowConvention, euler_integrate, make_flow_matching_inputs
 from lerobot.policies.smolvla.modeling_smolvla import create_sinusoidal_pos_embedding
 
-MODES = ("L0", "L1", "L2")
+MODES = ("L0", "L1", "L2", "L2h")   # L2h（plan_v2 §4.4）：状态头另读 s_{t-1}、s_{t-2}（速度信息）；L2 即 L2a
+HEAD_MODES, DELTA_MODES = ("L2", "L2h"), ("L1", "L2", "L2h")
+HIST_SCALE = 10.0   # L2h：差分 (s_t - s_{t-k}) 在归一化空间很小，固定放大 10 倍再喂头（常数，无参数）
 DMAX = 8          # 训练时 Δ ~ U{0..DMAX}；协议 Δ ∈ {0,2,4,8}
 A_DIM, S_DIM = 7, 8
 
@@ -34,17 +36,23 @@ class FAAdapter(nn.Module):
         super().__init__()
         assert mode in MODES
         self.mode, self.max_state_dim = mode, max_state_dim
-        if mode in ("L1", "L2"):
+        if mode in DELTA_MODES:
             self.delta_emb = nn.Embedding(DMAX + 1, expert_hidden)
             nn.init.zeros_(self.delta_emb.weight)
-        if mode == "L2":
-            self.head = nn.Sequential(nn.Linear(S_DIM + DMAX * A_DIM + DMAX + 1, 256), nn.SiLU(),
+        if mode in HEAD_MODES:
+            n_hist = 2 * S_DIM if mode == "L2h" else 0
+            self.head = nn.Sequential(nn.Linear(S_DIM + DMAX * A_DIM + DMAX + 1 + n_hist, 256), nn.SiLU(),
                                       nn.Linear(256, 256), nn.SiLU(), nn.Linear(256, S_DIM))
             nn.init.zeros_(self.head[-1].weight); nn.init.zeros_(self.head[-1].bias)
 
-    def predict_state(self, s, prefix, delta):
-        """s:(B,8) 归一化状态；prefix:(B,DMAX,7) 归一化在途动作（Δ 之后为 0）；delta:(B,) long。返回 ŝ_{t+Δ}。"""
-        x = torch.cat([s, prefix.flatten(1), F.one_hot(delta, DMAX + 1).to(s.dtype)], dim=1)
+    def predict_state(self, s, prefix, delta, hist=None):
+        """s:(B,8) 归一化状态；prefix:(B,DMAX,7) 归一化在途动作（Δ 之后为 0）；delta:(B,) long。返回 ŝ_{t+Δ}。
+        L2h：hist=(s_{t-1}, s_{t-2})，各 (B,8) 归一化；回合开头已截断复制。hist 为 None 时按“无运动”（=s）处理。"""
+        parts = [s, prefix.flatten(1), F.one_hot(delta, DMAX + 1).to(s.dtype)]
+        if self.mode == "L2h":
+            h1, h2 = (s, s) if hist is None else (h.to(s.dtype) for h in hist)
+            parts += [(s - h1) * HIST_SCALE, (s - h2) * HIST_SCALE]
+        x = torch.cat(parts, dim=1)
         return s + self.head(x)
 
 
@@ -58,6 +66,7 @@ def attach(policy, mode):
     adapter = FAAdapter(mode, m.vlm_with_expert.expert_hidden_size, m.config.max_state_dim)
     adapter.to(next(m.parameters()).device)
     m.fa = adapter
+    m._fa_hist = None  # 推理：L2h 的 (s_{t-1}, s_{t-2})，各 (B,8) 归一化，由 bind_executor 在每次请求前写入
     m._fa_ctx = None   # 推理：(prefix (B,Δ,7) 归一化, Δ int, s (B,8) 归一化)；None 表示无在途动作
     orig_embed_suffix = m.embed_suffix
 
@@ -78,14 +87,14 @@ def attach(policy, mode):
 
     m.embed_suffix = embed_suffix
 
-    def state_tokens(state, prefix, delta):
-        """state:(B,32) 已补零；L2 用 ŝ_{t+Δ} 替换 state token。返回 (state_in, ŝ 或 None)。"""
-        if mode != "L2":
+    def state_tokens(state, prefix, delta, hist=None):
+        """state:(B,32) 已补零；L2/L2h 用 ŝ_{t+Δ} 替换 state token。返回 (state_in, ŝ 或 None)。"""
+        if mode not in HEAD_MODES:
             return state, None
-        s_hat = adapter.predict_state(state[:, :S_DIM].float(), prefix.float(), delta)
+        s_hat = adapter.predict_state(state[:, :S_DIM].float(), prefix.float(), delta, hist)
         return _pad_state(s_hat, state.shape[-1]).to(state.dtype), s_hat
 
-    def fa_forward(images, img_masks, lang_tokens, lang_masks, state, actions, delta, s_future=None, s_mask=None):
+    def fa_forward(images, img_masks, lang_tokens, lang_masks, state, actions, delta, s_future=None, s_mask=None, hist=None):
         """训练前向。actions:(B,50,32) 归一化补零；delta:(B,) long。返回 (逐元素流匹配损失, 前缀掩码, 状态头损失)。"""
         B, T = actions.shape[:2]
         ar = torch.arange(T, device=actions.device)
@@ -95,7 +104,7 @@ def attach(policy, mode):
         x_t, u_t, mt = make_flow_matching_inputs(actions, noise, time, convention=FlowConvention.NOISE_AT_ONE,
                                                  prefix_mask=pmask if mode != "L0" else None)
         prefix = torch.where(pmask[:, :DMAX, None], actions[:, :DMAX, :A_DIM], 0.0)
-        st, s_hat = state_tokens(state, prefix, delta)
+        st, s_hat = state_tokens(state, prefix, delta, hist)
         m._fa_delta = delta
         pe, pp, pa = m.embed_prefix(images, img_masks, lang_tokens, lang_masks, state=st)
         se, sp, sa = m.embed_suffix(x_t, mt)
@@ -130,7 +139,7 @@ def attach(policy, mode):
             prefix[:, :d] = ctx[0].to(dev, torch.float32)
             hard = torch.zeros(shape, device=dev); hard[:, :d, :A_DIM] = prefix[:, :d]
             hmask = torch.zeros(shape, dtype=torch.bool, device=dev); hmask[:, :d] = True
-        st, s_hat = state_tokens(state, prefix, delta)
+        st, s_hat = state_tokens(state, prefix, delta, getattr(m, "_fa_hist", None))
         m._fa_last_shat = s_hat
         m._fa_delta = delta
         from lerobot.policies.smolvla.modeling_smolvla import make_att_2d_masks
@@ -152,6 +161,7 @@ def bind_executor(policy, agent):
     def predict_action_chunk(batch, **kw):
         fl = agent.in_flight()
         policy.model._fa_ctx = None if fl is None else (fl[..., :A_DIM], fl.shape[1])
+        policy.model._fa_hist = getattr(agent, "hist", None)
         out = orig(batch, **kw)
         if getattr(agent, "shat_log", None) is not None:   # T1c 只读日志，不改 out
             sh = getattr(policy.model, "_fa_last_shat", None)

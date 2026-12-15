@@ -34,6 +34,10 @@ class CacheDS(torch.utils.data.Dataset):
         for i, e in enumerate(self.ep):
             last[int(e)] = i
         self.last = np.array([last[int(e)] for e in self.ep])
+        first = {}
+        for i in range(len(self.ep) - 1, -1, -1):
+            first[int(self.ep[i])] = i
+        self.first = np.array([first[int(e)] for e in self.ep])   # 回合首帧下标（L2h 历史状态在回合开头截断复制）
         self.rows, self.seed, self.f = rows, seed, None
 
     def __len__(self):
@@ -53,7 +57,9 @@ class CacheDS(torch.utils.data.Dataset):
         pad = np.arange(i, i + H) > end
         d = int(torch.randint(0, fa.DMAX + 1, (1,)).item())   # worker 内 torch 随机流由 DataLoader 生成器决定
         return dict(im1=self.img(i, 0), im2=self.img(i, 1), state=torch.from_numpy(self.state[i]),
-                    state_f=torch.from_numpy(self.state[min(i + d, end)]), fvalid=bool(i + d <= end), action=torch.from_numpy(self.action[idx]),
+                    state_f=torch.from_numpy(self.state[min(i + d, end)]),
+                    state_h1=torch.from_numpy(self.state[max(i - 1, int(self.first[i]))]),
+                    state_h2=torch.from_numpy(self.state[max(i - 2, int(self.first[i]))]), fvalid=bool(i + d <= end), action=torch.from_numpy(self.action[idx]),
                     pad=torch.from_numpy(pad), delta=d, task=self.text[int(self.task[i])])
 
 
@@ -81,12 +87,15 @@ def norm_stats(pre):
     raise RuntimeError("找不到归一化步骤")
 
 
-def to_policy_batch(pre, b):
+def to_policy_batch(pre, b, hist=False):
     raw = {"observation.images.image": b["im1"].cuda().float() / 255, "observation.images.image2": b["im2"].cuda().float() / 255,
            "observation.state": b["state"].cuda(), "action": b["action"].cuda(), "task": list(b["task"])}
     out = pre(raw)
     # 未来状态用同一流水线归一化（单独过一遍，只取 state）
     fut = pre({**raw, "observation.state": b["state_f"].cuda()})["observation.state"]
+    if hist:   # L2h：s_{t-1}、s_{t-2} 同一流水线归一化
+        h = tuple(pre({**raw, "observation.state": b[k].cuda()})["observation.state"][:, :8].float() for k in ("state_h1", "state_h2"))
+        return out, fut, h
     return out, fut
 
 
@@ -98,6 +107,7 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--warmup", type=int, default=200)
+    ap.add_argument("--new-lr", type=float, default=None, help="新增模块（Δ 嵌入、状态头）单独参数组的学习率；默认同 --lr（v1 行为）")
     ap.add_argument("--head-w", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--out", required=True)
@@ -113,6 +123,10 @@ def main():
     adapter = fa.attach(policy, a.mode)
     policy.train()
     params = [p for p in policy.model.parameters() if p.requires_grad]
+    new_ids = {id(p) for p in adapter.parameters()}
+    groups = [{"params": [p for p in params if id(p) not in new_ids], "lr": a.lr}]
+    if new_ids:
+        groups.append({"params": [p for p in params if id(p) in new_ids], "lr": a.new_lr if a.new_lr is not None else a.lr})
     n_tr = sum(p.numel() for p in params)
     print(f"mode={a.mode} 可训练参数 {n_tr/1e6:.1f}M（含 adapter {sum(p.numel() for p in adapter.parameters())/1e6:.2f}M）", flush=True)
 
@@ -127,13 +141,16 @@ def main():
     va_idx = np.random.default_rng(1).choice(va_rows, 256, replace=False)
     va_dl = torch.utils.data.DataLoader(CacheDS(va_idx, 0), batch_size=a.bs, shuffle=False, num_workers=4)
 
-    opt = torch.optim.AdamW(params, lr=a.lr, betas=(0.9, 0.95), eps=1e-8, weight_decay=1e-10)
+    opt = torch.optim.AdamW(groups, betas=(0.9, 0.95), eps=1e-8, weight_decay=1e-10)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / a.warmup) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     logf = open(out / "train_log.csv", "w", newline=""); log = csv.writer(logf)
     log.writerow(["step", "flow_loss", "head_loss", "lr", "sec", "split", "flow7"])
 
     def step_loss(b):
-        batch, fut = to_policy_batch(pre, b)
+        if a.mode == "L2h":
+            batch, fut, hist = to_policy_batch(pre, b, hist=True)
+        else:
+            (batch, fut), hist = to_policy_batch(pre, b), None
         m = policy.model
         images, img_masks = policy.prepare_images(batch)
         state = policy.prepare_state(batch)
@@ -143,7 +160,7 @@ def main():
             losses, pmask, head = m.fa_forward(images, img_masks, batch["observation.language.tokens"],
                                                batch["observation.language.attention_mask"], state, actions, delta,
                                                s_future=fut[:, :fa.S_DIM].float(),
-                                               s_mask=b["fvalid"].cuda() if a.head_mask else None)
+                                               s_mask=b["fvalid"].cuda() if a.head_mask else None, hist=hist)
         valid = (~b["pad"].cuda() & ~pmask).unsqueeze(-1).float()
         flow7 = (losses[:, :, :fa.A_DIM] * valid).sum() / (valid.sum() * fa.A_DIM).clamp_min(1)
         if a.loss_dims == 7:
@@ -167,7 +184,7 @@ def main():
     t0, s, it = time.time(), 0, iter(dl)
     if a.val_det:
         v = evaluate()
-        log.writerow([0, v[0], v[2] if a.mode == "L2" else "", "", 0, "val", v[1]]); logf.flush()
+        log.writerow([0, v[0], v[2] if a.mode in fa.HEAD_MODES else "", "", 0, "val", v[1]]); logf.flush()
         json.dump(dict(flow_val=v[0], flow7_val=v[1], head_val=v[2], loss_dims=a.loss_dims, mode=a.mode), open(out / "step0_val.json", "w"))
         print(f"[val] step 0 flow={v[0]:.4f} flow7={v[1]:.4f}", flush=True)
     while s < a.steps:
@@ -185,7 +202,7 @@ def main():
             print(f"step {s} flow={float(flow):.4f} head={hl} {(time.time()-t0)/s:.3f}s/step", flush=True)
         if s % 500 == 0 or s == a.steps:
             v = evaluate()
-            log.writerow([s, v[0], v[2] if a.mode == "L2" else "", "", round(time.time() - t0, 1), "val", v[1]]); logf.flush()
+            log.writerow([s, v[0], v[2] if a.mode in fa.HEAD_MODES else "", "", round(time.time() - t0, 1), "val", v[1]]); logf.flush()
             print(f"[val] step {s} flow={v[0]:.4f} flow7={v[1]:.4f}", flush=True)
     torch.save({"mode": a.mode, "seed": a.seed, "steps": a.steps, "args": vars(a), "params": fa.trainable_state(policy)},
                out / "final.pt")
