@@ -58,4 +58,24 @@ for method in ("na", "skip"):
         assert sorted(seen) == list(range(K, T, K))
         for t, acts in seen.items():
             assert acts[: len(done[t : t + delta])] == done[t : t + delta], (method, delta, t)
+# T1c：开/关 state_log，动作逐元素一致，且不消耗随机数
+for method in ("na", "skip"):
+    for delta in (0, 2, 4, 8):
+        if method == "na" and delta == 0:
+            continue
+        outs = []
+        for log in (False, True):
+            torch.manual_seed(123)
+            ex = AsyncExecutor(Fake(), method, delta, K, H)
+            if log:
+                ex.state_log = []
+            acts = [ex.select_action({"observation.state": torch.randn(1, 32)} if log else {})[0].tolist() for _ in range(T)]
+            outs.append((acts, torch.rand(1).item()))
+        assert outs[0][0] == outs[1][0], (method, delta)
+        # 日志开启时多了 randn（测试自己造的输入）；用独立生成器核对“日志本身不耗随机数”
+        torch.manual_seed(5); ex = AsyncExecutor(Fake(), method, delta, K, H); ex.state_log = []
+        st = torch.zeros(1, 32)
+        [ex.select_action({"observation.state": st}) for _ in range(T)]
+        r1 = torch.rand(1).item(); torch.manual_seed(5); r2 = torch.rand(1).item()
+        assert r1 == r2 and len(ex.state_log) == T
 print("test_async OK")

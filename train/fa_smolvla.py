@@ -146,7 +146,11 @@ def bind_executor(policy, agent):
     def predict_action_chunk(batch, **kw):
         fl = agent.in_flight()
         policy.model._fa_ctx = None if fl is None else (fl[..., :A_DIM], fl.shape[1])
-        return orig(batch, **kw)
+        out = orig(batch, **kw)
+        if getattr(agent, "shat_log", None) is not None:   # T1c 只读日志，不改 out
+            sh = getattr(policy.model, "_fa_last_shat", None)
+            agent.shat_log.append((agent.t, None if sh is None else sh.detach().float().cpu().clone()))
+        return out
 
     policy.predict_action_chunk = predict_action_chunk
 

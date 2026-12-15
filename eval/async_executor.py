@@ -19,6 +19,9 @@ class AsyncExecutor(nn.Module):
         assert method != "sync" or delta == 0, "sync 不接受 Δ"
         self.policy, self.method, self.delta, self.k, self.H, self.bank = policy, method, delta, k, H, bank
         self.config = getattr(policy, "config", None)
+        # T1c 只读日志（--log-state）：None=关闭。开启时不消耗随机数、不改任何张量，只把状态拷到 CPU 列表。
+        self.state_log = None   # 每个控制步的 observation.state[:, :8]（归一化空间）
+        self.shat_log = None    # [(请求时刻 t, ŝ_{t+Δ} 或 None)]，由 fa_smolvla.bind_executor 写入
         self.reset()
 
     def reset(self):
@@ -34,6 +37,8 @@ class AsyncExecutor(nn.Module):
 
     def select_action(self, batch):
         t = self.t
+        if self.state_log is not None:
+            self.state_log.append(batch["observation.state"][:, :8].detach().float().cpu().clone())
         if t % self.k == 0:
             if self.bank is not None:
                 self.bank.set_time(t)   # 噪声只由请求时刻决定，与 Δ 和方法无关
