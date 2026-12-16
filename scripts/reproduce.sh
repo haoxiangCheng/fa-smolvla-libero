@@ -220,8 +220,10 @@ v2() {  # protocol-v2：Stage D 11 个 run + Stage E 主比较族（Δ4/Δ8 各�
   done
 }
 
-v2stats() {  # v2 主比较与阶梯（Holm 下界需另行对 aggregate 输出做单侧分位处理，仓库无脚本）
+v2stats() {  # v2 主比较与阶梯：agg_E.py 出报告用的分层自助、Holm 判定（α=0.025 主口径、0.05 披露）与阶梯；aggregate.py 为逐套件交叉核对
   local d=$OUT/E sub=$OUT/_subset
+  echo "+ python eval/agg_E.py $d --alpha 0.025,0.05 > $d/agg_E.txt"
+  [ "${DRY:-0}" = 1 ] || python eval/agg_E.py "$d" --alpha 0.025,0.05 > "$d/agg_E.txt"
   for dd in 4 8; do
     local ours=() skip=()
     for suite in $SUITES; do
