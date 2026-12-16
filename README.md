@@ -30,7 +30,7 @@ PROJ=$PWD bash scripts/setup_env.sh          # 日志 logs/setup_env.log；版�
 # 3) verify：3 局复核（底座 native、底座 sync Δ=0、Ours fa L2 Δ4）
 bash scripts/verify_one_episode.sh           # 输出 results/verify/；每局约 30–45s
 # 4) reproduce：全流程分阶段（结果写 results_repro/，不覆盖随包 results/）
-bash scripts/reproduce.sh verify|e0|act|e3|e4|e5|e6|stats|figures
+bash scripts/reproduce.sh verify|e0|act|fa|e3|e4|e5|e6|stats|v2|v2stats|figures
 DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 ```
 
@@ -73,6 +73,9 @@ DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 bash scripts/reproduce.sh verify            # 1 组复核（调 verify_one_episode.sh：native/sync/fa 三局）
 bash scripts/reproduce.sh e0                # 基座零样本
 bash scripts/reproduce.sh act               # 训练 ACT-L（3 种子）
+bash scripts/reproduce.sh fa                # 训练 v1 学习型权重 L0/L1/L2 × 3 种子（写 checkpoints/fa_*）
+bash scripts/reproduce.sh v2                # v2 探索性复验：Stage D 11 个 run + Stage E 主比较/阶梯（写 checkpoints/D/、results_repro/E/）
+bash scripts/reproduce.sh v2stats           # v2 主比较与阶梯配对统计（Holm 下界需另对 aggregate 输出做单侧分位处理）
 bash scripts/reproduce.sh e3 e4 e5 stats    # 三条件、延迟扫描、消融、配对统计
 bash scripts/reproduce.sh e6                # 延迟测量
 bash scripts/reproduce.sh figures           # 图、视频、评测清单（读 results/）
