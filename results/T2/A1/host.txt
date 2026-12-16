@@ -1,0 +1,5 @@
+host=2cpu (localhost.localdomain)
+NVIDIA RTX PRO 5000 72GB Blackwell, 620.70.10
+render=NVIDIA native EGL (lab-wsl 为 mesa d3d12)
+git=a9db38e
+2026-12-15 22:22:27
