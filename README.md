@@ -81,7 +81,7 @@ bash scripts/reproduce.sh e0                # 基座零样本
 bash scripts/reproduce.sh act               # 训练 ACT-L（3 种子）
 bash scripts/reproduce.sh fa                # 训练 v1 学习型权重 L0/L1/L2 × 3 种子（写 checkpoints/fa_*）
 bash scripts/reproduce.sh v2                # v2 探索性复验：Stage D 11 个 run + Stage E 主比较/阶梯（写 checkpoints/D/、results_repro/E/）
-bash scripts/reproduce.sh v2stats           # v2 主比较与 Holm 判定（eval/agg_E.py，α=0.025 主口径 + 0.05 披露 + 共用种子敏感性）
+bash scripts/reproduce.sh v2stats           # v2 主比较与 Holm 判定（eval/agg_E.py，α=0.025 主口径 + 0.05 披露 + 共用种子敏感性；有 actions 时另出 supp_E 平滑度）
 bash scripts/reproduce.sh e3 e4 e5 stats    # 三条件、延迟扫描、消融、配对统计
 bash scripts/reproduce.sh e6                # 延迟测量
 bash scripts/reproduce.sh figures           # 图、视频、评测清单（读 results/）

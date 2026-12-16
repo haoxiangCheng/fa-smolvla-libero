@@ -230,6 +230,8 @@ v2stats() {  # v2 主比较与阶梯：agg_E.py 出报告用的分层自助、Ho
   local d=$OUT/E sub=$OUT/_subset
   echo "+ python eval/agg_E.py $d --alpha 0.025,0.05 > $d/agg_E.txt"
   [ "${DRY:-0}" = 1 ] || python eval/agg_E.py "$d" --alpha 0.025,0.05 > "$d/agg_E.txt"
+  echo "+ python eval/supp_E.py $d > $d/supp_E.txt   # 平滑度，需 actions/*.npz"
+  [ "${DRY:-0}" = 1 ] || { ls "$d"/main_Ours_d4_libero_10_s1000/actions/*.npz >/dev/null 2>&1 && python eval/supp_E.py "$d" > "$d/supp_E.txt" || echo "  跳过 supp_E：$d 下无 actions（只在 2cpu）"; }
   for dd in 4 8; do
     local ours=() skip=()
     for suite in $SUITES; do

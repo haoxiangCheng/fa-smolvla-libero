@@ -1,7 +1,7 @@
 """评测清单：扫描 results/**/episodes.csv，逐组列出配置、种子与指标原始值，写 results/checklist.md。
 配对差值直接附上 results/**/*paired*.txt 原文，E6 延迟取 results/E6/*/summary.yaml。
 v2（protocol-v2）：Stage B/C dev 在 results/T2，Stage E test 在 results/E，训练日志在 checkpoints/D/*/train_log.csv，
-配对与 Holm 判定原文取 results/E/agg_E.txt（eval/agg_E.py 生成）。T1 诊断在 results/T1（T1d 计时取 lat_*/summary.yaml）。
+配对与 Holm 判定原文取 results/E/agg_E.txt（eval/agg_E.py 生成），v2 平滑度取 results/E/supp_E.txt（eval/supp_E.py 生成）。T1 诊断在 results/T1（T1d 计时取 lat_*/summary.yaml）。
 v2 结果与 L2a 训练日志由 2cpu 经本机中转到 lab-wsl（不含 videos/actions/权重），目录内 host.txt 标明原机器。数字全部来自结果文件，回传新结果后重跑即可。
 用法（项目根）：python eval/make_checklist.py
 """
@@ -117,7 +117,7 @@ def main():
     out += table(["run", "训练种子", "步数", "batch", "学习率", "chunk", "数据"], rows)
 
     out += ["## 配对统计原文", ""]
-    for f in sorted(ROOT.rglob("*paired*.txt")) + sorted((ROOT / "E").glob("agg_E.txt")) + sorted((ROOT / "T1").glob("t1ab_stats.txt")):
+    for f in sorted(ROOT.rglob("*paired*.txt")) + sorted((ROOT / "E").glob("agg_E.txt")) + sorted((ROOT / "E").glob("supp_E.txt")) + sorted((ROOT / "T1").glob("t1ab_stats.txt")):
         out += [f"### {f.relative_to(ROOT).as_posix()}", "", "```", f.read_text(encoding="utf-8").rstrip(), "```", ""]
 
     diag = (sorted((ROOT / "S3").glob("state_head_err.csv")) + sorted((ROOT / "S3").glob("diag_*.csv"))
