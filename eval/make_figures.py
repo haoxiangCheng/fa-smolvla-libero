@@ -289,18 +289,13 @@ def train_curves():
 
 
 def latency():
-    runs = []
-    VALID = {"act_s1000", "main_ns10_r3", "ours_ns10_r2", "ours_ns5_r2", "ours_ns3_r2"}  # 其余为 GPU 争用批次，已作废
-    for f in sorted(glob.glob("results/E6/*/summary.yaml")):
-        if Path(f).parent.name not in VALID:
-            continue
-        runs.append((Path(f).parent.name, yaml.safe_load(open(f))))
-    if not runs:
-        print("E6 无数据，跳过延迟图")
-        return
-    runs.sort(key=lambda x: (x[1]["policy"] == "act", -(x[1]["num_steps"] or 0)))
-    labels = ["ACT-L" if s["policy"] == "act" else (f"{'Ours' if s['policy'] == 'fa' else '底座'}\n去噪 {s['num_steps']} 步") for _, s in runs]
-    stages = [("pre", "预处理", "#257de0"), ("vlm", "视觉+语言前缀（ACT 为整个前向）", "#f47230"),
+    # T1d 重测（results/T1/lat_*）：底座 10 步与 Ours 10/5/3 步，同一批 78 回合/配置；
+    # 各配置 git_sha 不同（51194a5 / 0fd10f1 / 587101f），L2 推理路径未变。ACT-L 未同批重测，不入本图。
+    RUNS = [("lat_main_ns10", "底座\n去噪 10 步"), ("lat_ours_ns10", "Ours\n去噪 10 步"),
+            ("lat_ours_ns5", "Ours\n去噪 5 步"), ("lat_ours_ns3", "Ours\n去噪 3 步")]
+    runs = [(name, yaml.safe_load(open(f"results/T1/{name}/summary.yaml"))) for name, _ in RUNS]
+    labels = [label for _, label in RUNS]
+    stages = [("pre", "预处理", "#257de0"), ("vlm", "视觉+语言前缀", "#f47230"),
               ("denoise", "去噪", "#00b894"), ("post", "后处理", "#6a4ce2")]
     fig, ax = new()
     bottom = [0.0] * len(runs)
@@ -319,7 +314,7 @@ def latency():
     ax.set_ylabel("单次请求延迟（ms）")
     legend(fig, [ax])
     save(fig, "e6_latency.png", "单环境端到端推理延迟分解（RTX 5080）",
-         "柱为各阶段均值；batch=1，闭环仿真内测得，非嵌入式平台实测。数据 results/E6")
+         "柱为各阶段均值；batch=1，闭环仿真内测得，非嵌入式平台实测。数据 results/T1/lat_*（T1d 重测）")
 
 
 if __name__ == "__main__":
