@@ -5,13 +5,16 @@
 #   3) Ours     —— fa L2 s1000，Δ=4、skip 时序；--ckpt 由 load_ckpt 自带 attach，勿再手动调 attach
 # 用法（项目根）：bash scripts/verify_one_episode.sh [suite] [task_id] [seed]
 #   OUT=results/verify_2cpu     改输出根（2cpu 机验证用，默认 results/verify）
-#   FA_CKPT=weights/fa_L2_s1000.pt  改 Ours 权重（默认 checkpoints/fa_L2_s1000/final.pt；
-#   包内权重是 weights/<run>.pt 平铺，二者等价）
+#   FA_CKPT=<路径>  改 Ours 权重。默认先找仓库内 checkpoints/fa_L2_s1000/final.pt，
+#   找不到再找提交包布局的 ../weights/fa_L2_s1000.pt（code/ 与 weights/ 同级），二者内容相同
 set -euo pipefail
 cd "$(dirname "$0")/.."; source scripts/env.sh; export HF_HUB_OFFLINE=1
 suite=${1:-libero_spatial}; tid=${2:-0}; seed=${3:-1000}
 OUT=${OUT:-results/verify}
-FA_CKPT=${FA_CKPT:-checkpoints/fa_L2_s1000/final.pt}
+if [ -z "${FA_CKPT:-}" ]; then
+  FA_CKPT=checkpoints/fa_L2_s1000/final.pt
+  [ -f "$FA_CKPT" ] || FA_CKPT=../weights/fa_L2_s1000.pt
+fi
 [ -f "$FA_CKPT" ] || { echo "缺 Ours 权重 $FA_CKPT（可用 FA_CKPT= 指定）" >&2; exit 1; }
 
 one() {  # 名字 + run_eval 参数

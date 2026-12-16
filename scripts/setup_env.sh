@@ -15,7 +15,7 @@
 #   5) HF_HOME 可由环境变量覆盖；lab-wsl 默认 ~/.cache/huggingface（已有 51G 缓存），
 #      2cpu 建议 HF_HOME=$PROJ/hf_cache（见 scripts/env_2cpu.sh）。
 set -euo pipefail
-PROJ=${PROJ:-$HOME/projects/vla-hw3}
+PROJ=${PROJ:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}   # 默认本脚本所在仓库根
 ENV=$PROJ/.env
 LEROBOT_VER=0.7.1
 TORCH_INDEX=https://download.pytorch.org/whl/cu128
@@ -89,7 +89,7 @@ hfc() { if [ -x "$ENV/bin/hf" ]; then "$ENV/bin/hf" "$@"; else "$ENV/bin/hugging
 dl() { retry hfc download "$@"; }
 dl lerobot/smolvla_base || true
 dl lerobot/smolvla_libero                       # v2 主底座（450M，16 层 VLM，expert 0.75）
-dl --repo-type dataset lerobot/libero           # 训练集
+dl --repo-type dataset lerobot/libero --revision a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4   # 训练集（固定版本，与 train/prep_act_data.py 一致）
 dl HuggingFaceTB/SmolVLM2-500M-Video-Instruct   # lerobot 版 config.vlm_model_name
 dl openai/clip-vit-base-patch32                 # 评测/训练侧 CLIP 文本编码（clean 环境缺它会在评测阶段失败）
 # 以下 3 个是 v1 时期的旧仓库，仅供溯源；镜像上可能已下线，失败只告警不中断

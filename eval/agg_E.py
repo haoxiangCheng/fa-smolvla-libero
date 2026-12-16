@@ -7,6 +7,8 @@ import sys; sys.stdout.reconfigure(encoding="utf-8")
 Holm（族内2项，单侧 FWER=α）：按非劣假设（H0: 差≤−3）的自助 p 值升序，首项取 100·α/2 分位、次项取 100·α 分位为下界
 （α=0.025 即 1.25%/2.5%，与 v1 的双侧 95% 区间同级；α=0.05 即 2.5%/5%，为脚本初版口径）。同时给 95% 双侧区间。
 修订记录：初版按“增益”p 排序且只算 α=0.05；本数据两种排序顺序相同（Δ4 先），下界数值不变。
+敏感性（文末单列，不替换主口径）：主分析在两套件内各自重抽训练种子；敏感性分析每次只抽一组训练种子、两套件共用
+（同一权重在两套件上的相关性被保留），初态仍按套件分别重抽；独立 rng 0、10000 次，Holm 口径同上。
 判定：Holm 下界>0 有收益；>-3 非劣；否则未检出。ladder 探索性不校正，只给 95% 区间。"""
 import csv, sys, os, argparse, numpy as np
 from scipy import stats
@@ -49,6 +51,19 @@ def boot(diffs, rng):
         out[it] = 100 * np.mean(vals)
     return out
 
+def boot_shared(diffs, rng):
+    """敏感性：两套件共用同一组重抽的训练种子"""
+    out = np.zeros(B); ns = diffs[SU[0]].shape[0]
+    for it in range(B):
+        si = rng.integers(0, ns, ns); vals = []
+        for su in SU:
+            x = diffs[su][si]; _, nt, ni = x.shape
+            ii = rng.integers(0, ni, (nt, ni))
+            vals.append(x[:, np.arange(nt)[:, None], ii].mean())
+        out[it] = 100 * np.mean(vals)
+    return out
+
+
 def point(diffs): return 100 * np.mean([diffs[su].mean() for su in SU])
 
 def report(label, diffs, arms_ab, rng, extra=True):
@@ -71,7 +86,7 @@ def main():
     rng = np.random.default_rng(0)
     seeds5, inits30 = [1000, 2000, 3000, 4000, 5000], list(range(30))
     print('# 主比较（Ours=L2a − Skip，原指令，初态0-29×种子1000-5000，两套件等权）')
-    res = {}
+    res = {}; main_diffs = {}
     for d in (4, 8):
         diffs, ab = {}, {}
         for su in SU:
@@ -79,7 +94,7 @@ def main():
             if o is None or s is None: print(f'Δ{d} {su} 数据不全，跳过'); break
             diffs[su] = o[0] - s[0]; ab[su] = (o, s)
         else:
-            res[d] = report(f'Ours−Skip @Δ{d}', diffs, ab, rng)
+            res[d] = report(f'Ours−Skip @Δ{d}', diffs, ab, rng); main_diffs[d] = diffs
     if len(res) == 2:
         p_ni = {d: (np.sum(res[d][0] <= NI) + 1) / (B + 1) for d in res}
         order = sorted(res, key=lambda d: p_ni[d])
@@ -105,5 +120,22 @@ def main():
             diffs[su] = o[0] - s[0]; ab[su] = (o, s)
         else:
             report(f'{arm}−Skip @Δ4（子集）', diffs, ab, rng)
+
+    if len(main_diffs) == 2:
+        print('\n# 敏感性：两套件共用同一组重抽训练种子（独立 rng 0，10000 次；不替换主口径）')
+        rs = np.random.default_rng(0)
+        sb = {d: boot_shared(main_diffs[d], rs) for d in (4, 8)}
+        for d in (4, 8):
+            lo, hi = np.percentile(sb[d], [2.5, 97.5])
+            print(f'  Δ{d}: 95%区间 [{lo:+.2f}, {hi:+.2f}]')
+        p_ni = {d: (np.sum(sb[d] <= NI) + 1) / (B + 1) for d in sb}
+        order = sorted(sb, key=lambda d: p_ni[d])
+        for a in ALPHAS:
+            q = [100 * a / 2, 100 * a]
+            for rank, d in enumerate(order):
+                lb = np.percentile(sb[d], q[rank])
+                v = '有增益(下界>0)' if lb > 0 else ('非劣(下界>-3)' if lb > NI else '非劣未确立(下界≤-3)')
+                print(f'  α={a}：Δ{d} 非劣 p≈{p_ni[d]:.4f}，Holm下界({q[rank]:g}%分位) {lb:+.2f} → {v}')
+
 
 main()

@@ -47,11 +47,16 @@ e0() {  # 底座零样本（4 套件）+ 参照权重
 }
 
 act() {  # ACT-L：数据缓存 → 3 个训练种子
-  run python train/prep_act_data.py
+  prep
   for seed in $SEEDS; do run python train/train_act_lang.py --seed $seed; done
 }
 
+prep() {  # 训练数据缓存 data/act_cache（ACT-L 与 FA 共用）；已存在则跳过
+  if [ -f data/act_cache/meta.yaml ]; then echo "+ data/act_cache 已存在，跳过 prep_act_data"; else run python train/prep_act_data.py; fi
+}
+
 fa() {  # v1 学习型权重（L0/L1/L2 × 3 种子；表 2/4/5 的 fa_L* 权重，lr 5e-5、7 维损失、2000 步）
+  prep
   for m in L0 L1 L2; do
     for seed in $SEEDS; do
       run python train/train_fa_smolvla.py --mode $m --seed $seed --steps 2000 --bs 32 --workers 8 \
@@ -192,6 +197,7 @@ stats() {  # v1 配对统计：主比较用 init 0-19（600/套件），其余�
 }
 
 v2() {  # protocol-v2：Stage D 11 个 run + Stage E 主比较族（Δ4/Δ8 各约 3000 局）与阶梯
+  prep
   for seed in $SEEDS5; do
     run python train/train_fa_smolvla.py --mode L2 --seed $seed $V2 --out checkpoints/D/L2a_s$seed
   done

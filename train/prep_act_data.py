@@ -33,8 +33,25 @@ def decode_file(job):
     return out
 
 
+DATA_REV = os.environ.get("LIBERO_DATA_REV", "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4")  # 本作业所用 lerobot/libero 版本
+
+
+def dataset_root():
+    """按固定 revision 找 lerobot/libero 快照：先 LeRobot 自己的缓存（HF_LEROBOT_HOME/hub，默认 HF_HOME/lerobot/hub），
+    再 huggingface_hub 缓存（HF_HUB_CACHE，默认 HF_HOME/hub；scripts/setup_env.sh 下载到这里）。"""
+    hf_home = Path(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")))
+    cands = [Path(os.environ["HF_LEROBOT_HOME"]) / "hub" if os.environ.get("HF_LEROBOT_HOME") else hf_home / "lerobot" / "hub",
+             Path(os.environ.get("HF_HUB_CACHE", hf_home / "hub"))]
+    for c in cands:
+        p = c / "datasets--lerobot--libero" / "snapshots" / DATA_REV
+        if (p / "meta" / "tasks.parquet").exists():
+            return p
+    raise SystemExit(f"找不到 lerobot/libero@{DATA_REV[:8]} 快照（已查 {[str(c) for c in cands]}）；先运行 scripts/setup_env.sh")
+
+
 def main():
-    (S,) = [Path(p) for p in glob.glob(os.path.expanduser("~/.cache/huggingface/lerobot/hub/datasets--lerobot--libero/snapshots/*"))]
+    S = dataset_root()
+    print("数据快照:", S)
     tasks = pd.read_parquet(S / "meta/tasks.parquet")
     text = {int(v): k for k, v in tasks.task_index.items()}
     from libero.libero import benchmark

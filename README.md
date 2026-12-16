@@ -30,13 +30,12 @@ PROJ=$PWD bash scripts/setup_env.sh          # 日志 logs/setup_env.log；版�
 # 3) verify：3 局复核（底座 native、底座 sync Δ=0、Ours fa L2 Δ4）
 bash scripts/verify_one_episode.sh           # 输出 results/verify/；每局约 30–45s
 # 4) reproduce：全流程分阶段（结果写 results_repro/，不覆盖随包 results/）
-bash scripts/reproduce.sh verify|e0|act|fa|e3|e4|e5|e6|stats|v2|v2stats|figures
+bash scripts/reproduce.sh e0 act fa         # 阶段可多个、空格分隔；全部阶段：verify e0 act fa e3 e4 e5 e6 stats v2 v2stats figures
 DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 ```
 
 `scripts/env.sh` 按平台分支：有 `/usr/lib/wsl/lib` 走 WSL2 的 `GALLIUM_DRIVER=d3d12`；否则按原生 Linux + NVIDIA 驱动
-处理（不设 GALLIUM/MESA 变量，EGL 直接用系统 libEGL）。`PROJ` 在原生分支可用环境变量覆盖，WSL 分支仍写死
-`$HOME/projects/vla-hw3`。`verify_one_episode.sh` 可用 `OUT=` 改输出根、`FA_CKPT=` 改 Ours 权重路径（2cpu 验证写
+处理（不设 GALLIUM/MESA 变量，EGL 直接用系统 libEGL）。两个分支的 `PROJ` 默认都取脚本所在仓库根（解压到任意目录均可），可用环境变量覆盖。`verify_one_episode.sh` 可用 `OUT=` 改输出根、`FA_CKPT=` 改 Ours 权重路径（2cpu 验证写
 `results/verify_2cpu/`）。
 
 ## 已知环境坑（2cpu 从零重建实测，T06）
@@ -67,6 +66,13 @@ DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 末端位置增量 3、姿态增量 3、夹爪 1（−1 张开，+1 闭合），相对控制，20 Hz。归一化系数取自各权重自带的预处理器统计。
 推理示例见 `eval/run_eval.py`（加载、前后处理、闭环）与 `policy_server/latency_bench.py`。
 
+## 提交包解压后
+
+`code/` 即仓库根，权重在同级 `weights/`。在 `code/` 下：`bash scripts/setup_env.sh`（装 `.env/`、下载底座与固定版本数据集）→
+`bash scripts/verify_one_episode.sh`（找不到 `checkpoints/fa_L2_s1000/final.pt` 时自动用 `../weights/fa_L2_s1000.pt`；
+也可 `FA_CKPT=../weights/fa_L2_s2000.pt bash scripts/verify_one_episode.sh`）。评测其他权重同理传
+`--ckpt ../weights/<run>.pt`。训练阶段（act/fa/v2）首次会自动生成 `data/act_cache`（约 4.8 GB）。
+
 ## 一键运行（reproduce.sh）
 
 ```bash
@@ -75,7 +81,7 @@ bash scripts/reproduce.sh e0                # 基座零样本
 bash scripts/reproduce.sh act               # 训练 ACT-L（3 种子）
 bash scripts/reproduce.sh fa                # 训练 v1 学习型权重 L0/L1/L2 × 3 种子（写 checkpoints/fa_*）
 bash scripts/reproduce.sh v2                # v2 探索性复验：Stage D 11 个 run + Stage E 主比较/阶梯（写 checkpoints/D/、results_repro/E/）
-bash scripts/reproduce.sh v2stats           # v2 主比较与阶梯配对统计（Holm 下界需另对 aggregate 输出做单侧分位处理）
+bash scripts/reproduce.sh v2stats           # v2 主比较与 Holm 判定（eval/agg_E.py，α=0.025 主口径 + 0.05 披露 + 共用种子敏感性）
 bash scripts/reproduce.sh e3 e4 e5 stats    # 三条件、延迟扫描、消融、配对统计
 bash scripts/reproduce.sh e6                # 延迟测量
 bash scripts/reproduce.sh figures           # 图、视频、评测清单（读 results/）
