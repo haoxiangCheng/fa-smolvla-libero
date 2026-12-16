@@ -7,8 +7,11 @@
   配对键 = (suite, task_id, init_state, seed)；差值 = 前者成功率 - 后者成功率，单位百分点(pt)。
   区间 = 任务聚类自助 95%（B=10000, seed=0；同 aggregate.boot_task_cluster）。
   两套件 = 各套件单独算，再等权平均（点=两套件点估计均值，区间=两条自助分布按重复编号均值）。
-  ACT-L = E3/act_s{1000,2000,3000}_id_*：逐种子配对，点=3 个种子差的均值，
-          区间=逐种子任务聚类自助后按重复编号取均值，再取 2.5/97.5 百分位。
+  ACT-L = E3/act_s{1000,2000,3000}_id_*：逐种子配对，点=3 个种子差的均值（每种子局数相同，等于全部配对的均值），
+          区间=任务聚类自助，每个任务簇含该任务 3 个种子×10 初态的全部配对局。
+  随机流：每个比较项重置一次 rng(seed=0)，两套件依次（libero_10 → libero_spatial）连续抽，不再逐套件重置。
+  修订（2026-12-16，Codex A02 发现）：初版对三个种子分别抽任务（把同一任务在不同种子上的相关拆开），
+  且两套件各自重置 rng 使两套件抽到同一组任务编号；两处均已改。点估计不变，区间变化见 results/T1/t1ab_stats.txt。
   对照 E3/sync_id_*、E3/skip_id_*、act_* 只取 init_state < 10。
 """
 import argparse
@@ -104,14 +107,15 @@ def pair_act(act, y, suite, rng):
             ups[k[3]] += 1
         elif sy and not sx:
             downs[k[3]] += 1
-    seed = {}
+    seed, pooled = {}, {}
     for s in SEEDS:
         if not by_seed[s]:
             raise SystemExit(f"ACT-L 种子 {s} 无配对【待核实】：{suite}")
         flat = [v for vs in by_seed[s].values() for v in vs]
-        seed[s] = dict(pt=100 * float(np.mean(flat)), boot=boot_task_cluster(by_seed[s], rng),
-                       n=len(flat), up=ups[s], down=downs[s])
-    boot = np.mean([seed[s]["boot"] for s in SEEDS], axis=0)
+        seed[s] = dict(pt=100 * float(np.mean(flat)), n=len(flat), up=ups[s], down=downs[s])
+        for k, vs in by_seed[s].items():
+            pooled.setdefault(k, []).extend(vs)
+    boot = boot_task_cluster(pooled, rng)  # 任务簇含 3 个种子的全部局
     return keys, dict(pt=float(np.mean([seed[s]["pt"] for s in SEEDS])), boot=boot,
                       up=sum(ups.values()), down=sum(downs.values()), seed=seed)
 
@@ -153,7 +157,7 @@ def main():
     p("#   57–68（E3 ID/ACT）与 100–107（T1）以及 config policy_path=/home/hao 推断两臂均为 lab-wsl，")
     p("#   表中标「同机(推断 lab-wsl)」。E3_2cpu 的 host.txt=2cpu（本表未用其对照）。")
     p("# ACT-L：E3/act_s{1000,2000,3000}_id_*（每种子 100 局/套件）；逐种子配对后取种子均值，")
-    p("#   区间=逐种子任务聚类自助后按重复编号取均值，再取 2.5/97.5 百分位；")
+    p("#   区间=任务聚类自助（任务簇含 3 个种子×10 初态）；每个比较项一条 rng(0)，两套件依次连续抽；")
     p("#   ACT 行的 up/down 为 3 个种子合计（300 对），逐种子计数见下节。")
     p("#   等权合并行：点=逐套件点估计均值，区间=逐套件自助分布按重复编号均值。")
     p("# T1b 只有 libero_spatial 一套件（无第二套件），因此不出等权合并行。")
@@ -174,13 +178,14 @@ def main():
     for label, _desc, xn, yn, is_act in t1a:
         x, y = arms[xn], arms[yn]
         res, pts, boots = [], [], []
+        rng = np.random.default_rng(SEED)  # 每个比较项一条随机流，两套件连续抽（修订前逐套件重置）
         for su in SUITES:
             if is_act:
-                keys, r = pair_act(x, y, su, np.random.default_rng(SEED))
+                keys, r = pair_act(x, y, su, rng)
                 r["per_seed"] = True
             else:
                 keys, diff, up, down = pair(x, y, su)
-                r = stat(diff, np.random.default_rng(SEED))
+                r = stat(diff, rng)
                 r.update(up=up, down=down, per_seed=False)
             sx, _ = arm_pct(x, su)
             sy, _ = arm_pct(y, su)
