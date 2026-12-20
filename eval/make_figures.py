@@ -99,11 +99,12 @@ def new(ncols=1, **kw):
 def e0():
     names = ["libero_spatial", "libero_object", "libero_goal", "libero_10"]
     groups = ["Spatial", "Object", "Goal", "Long(10)"]
-    series = ["主底座", "参照权重"]
+    s_main, s_ref = "主底座（执行 10 步）", "参照权重（默认执行 1 步）"
+    series = [s_main, s_ref]
     data = {}
     for g, s in zip(groups, names):
-        data[g, "主底座"] = rate(load(f"results/E0/main_{s}"))
-    data["Spatial", "参照权重"] = rate(load("results/E0/reference_libero_spatial"))
+        data[g, s_main] = rate(load(f"results/E0/main_{s}"))
+    data["Spatial", s_ref] = rate(load("results/E0/reference_libero_spatial"))
     fig, ax = new()
     w = 0.38
     for i, g in enumerate(groups):
@@ -111,7 +112,7 @@ def e0():
             v = data.get((g, s))
             if v is None:
                 continue
-            x = i + (j - 0.5) * w if (g, "参照权重") in data else i
+            x = i + (j - 0.5) * w if (g, s_ref) in data else i
             ax.bar(x, v[0], w * 0.92, color=["#257de0", "#f47230"][j], label=s if i == 0 else None)
             ax.errorbar(x, v[0], yerr=[[v[1]], [v[2]]], color="#333", lw=1.2, capsize=3)
             ax.text(x, v[0] + v[2] + 1.2, f"{v[0]:.1f}", ha="center", va="bottom")
@@ -119,7 +120,7 @@ def e0():
     ax.set_ylim(0, 108)
     ax.set_ylabel("成功率（%）")
     legend(fig, [ax])
-    save(fig, "e0_baseline_suites.png", "基座零样本评测（同步执行，每次执行 10 步）",
+    save(fig, "e0_baseline_suites.png", "基座零样本评测（同步执行）",
          "主底座 lerobot/smolvla_libero，参照 HuggingFaceVLA/smolvla_libero；300 局/组；Wilson 95% 区间。数据 results/E0")
 
 
@@ -146,9 +147,13 @@ def e4():
                         yerr=[[v[1] for _, v in pts], [v[2] for _, v in pts]],
                         color=COLOR[name], lw=2, marker="o", ms=8, capsize=3, label=name)
             for d, v in pts:
-                off = {"Skip": (6, 6), "Ours": (-30, -16), "NA": (6, 6)}[name]
+                if name == "Ours" and d == 0:
+                    off = (8, -16)
+                else:
+                    off = {"Skip": (6, 6), "Ours": (-30, -16), "NA": (6, 6)}[name]
                 ax.annotate(f"{v[0]:.1f}", (d, v[0]), xytext=off, textcoords="offset points", fontsize=11, color=COLOR[name])
         ax.set_xticks(deltas, [f"{d}\n{d * 50} ms" for d in deltas])
+        ax.set_xlim(-0.5, 8.9)
         ax.set_title(label, pad=4)
         ax.set_xlabel("注入延迟 Δ（控制步 / 仿真时间）")
         ax.set_ylim(-3, 100)
