@@ -1,6 +1,7 @@
 # FA-SmolVLA：推理延迟下的在途动作条件化（课程作业，赛道 A）
 
-> 代码在远端仓库 `~/projects/vla-hw3`（唯一真源）；本文件是随包 README。L0/L1/L2 已并入 master。
+> 公开代码仓库：https://github.com/haoxiangCheng/fa-smolvla-libero  
+> 公开权重与动作轨迹（GitHub Release `v1.0-weights`）：https://github.com/haoxiangCheng/fa-smolvla-libero/releases/tag/v1.0-weights
 
 ## 复现部分与自主部分
 
@@ -53,8 +54,10 @@ DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 
 | 权重 | 仓库路径 | 包内路径 | 说明 |
 |---|---|---|---|
-| ACT-L（3 种子） | `checkpoints/act_lang_s{1000,2000,3000}/final.pt` | `weights/act_lang_s*.pt` | 50k 步，每个约 199 MB |
-| Ours L2（3 种子） | `checkpoints/fa_L2_s{1000,2000,3000}/final.pt` | `weights/fa_L2_s*.pt` | 底座 + L2 补丁，每个约 207 MB；同目录 `train_log.csv` 是训练曲线数据 |
+| Ours L2 主权重（种子 1000） | `checkpoints/fa_L2_s1000/final.pt` | `weights/fa_L2_s1000.pt`（随邮件包） | 底座 + L2 补丁，约 198 MB；同目录 `train_log.csv` 是训练曲线数据 |
+| Ours L2 其余种子（2000/3000） | `checkpoints/fa_L2_s{2000,3000}/final.pt` | [GitHub Release `v1.0-weights`](https://github.com/haoxiangCheng/fa-smolvla-libero/releases/tag/v1.0-weights) | 每个约 198 MB，下载后放 `../weights/` 即可评测 |
+| ACT-L（3 种子） | `checkpoints/act_lang_s{1000,2000,3000}/final.pt` | [GitHub Release `v1.0-weights`](https://github.com/haoxiangCheng/fa-smolvla-libero/releases/tag/v1.0-weights) | 50k 步，每个约 199 MB |
+| 逐局动作轨迹（复算表 11 用） | `results/**/actions/*.npz` | `actions_npz.tar.gz`（[GitHub Release `v1.0-weights`](https://github.com/haoxiangCheng/fa-smolvla-libero/releases/tag/v1.0-weights)） | 约 276 MB，在 `code/` 根目录解压即可运行 `eval/supp_stats.py` |
 | L0/L1 | `checkpoints/fa_L{0,1}_s*/final.pt` | 不随包 | 消融用；训练日志同样有 `train_log.csv` |
 | 基座 | 不提交 | — | `lerobot/smolvla_libero`，从 Hugging Face 下载（setup_env.sh） |
 
