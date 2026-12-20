@@ -63,7 +63,7 @@ DRY=1 bash scripts/reproduce.sh e3           # 只打印命令
 `eval/run_eval.py` 用 `--policy act/fa` 时必须同时给 `--ckpt`；FA 只支持 `--method skip`（Δ=0 即同步）。
 
 观测：两路 RGB（agentview、腕部；基座渲染 360，ACT-L 渲染 256）与 8 维状态（末端位置 3、轴角 3、夹爪 2）。动作 7 维：
-末端位置增量 3、姿态增量 3、夹爪 1（−1 张开，+1 闭合），相对控制，20 Hz。归一化系数取自各权重自带的预处理器统计。
+末端位置增量 3、姿态增量 3、夹爪 1（−1 张开，+1 闭合），相对控制，20 Hz。归一化系数取自各权重自带的预处理器统计。指令为任务级自然语言，SmolVLM2 分词（上限 48 token，改写模板见 `configs/instructions_{dev,test}.yaml`），ACT-L 用冻结 CLIP ViT-B/32 文本嵌入。
 推理示例见 `eval/run_eval.py`（加载、前后处理、闭环）与 `policy_server/latency_bench.py`。
 
 ## 提交包解压后
@@ -108,7 +108,7 @@ DRY=1 bash scripts/reproduce.sh e3          # 只看命令
 ## 随机种子与协议
 
 评测种子 1000/2000/3000 只决定流匹配噪声，初态号固定（test 0–9，主比较 0–19，dev 30–49）。训练种子与评测种子一一对应。
-协议见 `configs/eval_protocol.yaml`，git tag `protocol-v1`。同一配置在不同机器上总体成功率一致，但约 12–14% 的单局结果会翻转。
+v1 协议见 `configs/eval_protocol.yaml`（tag `protocol-v1`）；v2 探索性复验见 `configs/eval_protocol_v2.yaml`（tag `protocol-v2`，5 种子 1000–5000，初态 0–29）。同一配置在不同机器上总体成功率一致，但约 12–14% 的单局结果会翻转。
 
 ## 许可证
 
@@ -117,5 +117,5 @@ DRY=1 bash scripts/reproduce.sh e3          # 只看命令
 | LeRobot | 0.7.1 | Apache-2.0 |
 | lerobot/smolvla_libero | 1611e7b | Apache-2.0 |
 | LIBERO（hf-libero） | 0.1.6 | MIT |
-| lerobot/libero 数据集 | a1aaacb | 【待核实】 |
-| openai/clip-vit-base-patch32 | — | 【待核实】 |
+| lerobot/libero 数据集 | a1aaacb | Apache-2.0 |
+| openai/clip-vit-base-patch32 | — | MIT（代码仓 openai/CLIP；HF 模型卡未声明许可证） |
