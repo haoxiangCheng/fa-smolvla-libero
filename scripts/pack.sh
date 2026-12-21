@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
-# 打包（仓库侧）：把「代码快照 + 逐局记录 + 训练日志 + 必要 npz + 权重」收成一份提交包。
-# 用法（项目根）：bash scripts/pack.sh [学号] [姓名]
-#   SKIP_WEIGHTS=1  不打包权重（只试流程；权重 6 个约 1.2G，慢）
-#   WITH_ACTIONS=0  不打包 actions/*.npz（默认 1：supp_stats.py 复算表 6a 的换块边界指标要用）
-#   PACK_ROOT=<dir> 输出根（默认 _pack）
-# 产物：_pack/<学号>-<姓名>-赛道A.zip（含 code/ 与 weights/ 两个子树）
-#
-# 与本地 `最终提交/pack.sh` 的分工：报告、图、视频不在仓库里，由本地脚本并入 zip；
-# 本脚本负责仓库这一侧，并把审计指出的两处缺口补上：
-#   1) 9 份 FA 训练日志 checkpoints/fa_L{0,1,2}_s{1000,2000,3000}/train_log.csv —— 图 3（fa_curves）读它们；
-#   2) results/<run>/actions/*.npz —— supp_stats.py 由原始动作复算 d2a/edge/inner/jump（表 6a 与平滑度表）。
-# 权重在包内平铺为 weights/<run>.pt（仓库内是 checkpoints/<run>/final.pt），脚本读 / 评测时用
-#   --ckpt weights/fa_L2_s1000.pt 或 FA_CKPT=weights/fa_L2_s1000.pt。
+# bash scripts/pack.sh [学号] [姓名]
+# PACK_ROOT 指定输出目录，SKIP_WEIGHTS=1 跳过权重，WITH_ACTIONS=0 跳过轨迹。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PYTHON:-}

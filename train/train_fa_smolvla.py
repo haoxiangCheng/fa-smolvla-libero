@@ -1,5 +1,5 @@
 """S3 训练入口：L0 / L1 / L2（见 train/fa_smolvla.py）。数据 = data/act_cache（lerobot/libero 的 Spatial+Long，
-与 ACT-L 相同的帧缓存）。三种方法同数据、同步数、同 batch、同学习率、同种子（plan §4.5）。
+与 ACT-L 相同的帧缓存）。三种方法同数据、同步数、同 batch、同学习率、同种子。
 用法：python train/train_fa_smolvla.py --mode L1 --seed 1000 --steps 4000 --out checkpoints/fa_L1_s1000
 输出：<out>/final.pt（仅可训练参数 + 元数据）、<out>/train_log.csv（步、流损失、状态头损失、学习率、耗时）。
 """

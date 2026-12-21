@@ -3,8 +3,8 @@
 # 任务 = queue/pending/<序号>_<实验编号>_<名称>.sh，可执行的 bash 片段，工作目录为项目根。
 # 运行：nohup bash scripts/queue_run.sh > logs/queue.log 2>&1 &
 # 控制文件：
-#   queue/HOLD  存在则不启动新任务（用户声明 lab-wsl 空闲前必须保留）
-#   queue/STOP  存在则停止当前任务并退出（sentinel 触发红线时写入，内容为原因）
+#   queue/HOLD  存在则不启动新任务
+#   queue/STOP  存在则停止当前任务并退出（sentinel 检测到异常时写入，内容为原因）
 set -uo pipefail
 PROJ=${PROJ:-$HOME/projects/vla-hw3}
 cd "$PROJ"

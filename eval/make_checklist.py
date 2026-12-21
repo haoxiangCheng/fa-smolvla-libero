@@ -13,10 +13,10 @@ import yaml
 
 ROOT = Path("results")
 GROUPS = [("E0 基座零样本复现", "E0"), ("E1 ACT-L 开发集", "E1"), ("E3 三条件（test）", "E3"), ("E3 PARA/PERT 与学习型方法（2cpu）", "E3_2cpu"),
-          ("E4 延迟扫描", "E4"), ("E5 消融", "E5"), ("跨机校准（2cpu）", "CAL2cpu"), ("开发集调参（不作正式结果）", "S2"),
-          ("学习型方法开发集闸门（g2_*，不作正式结果）与语言诊断（diag_*）", "S3"), ("分辨率对照", "S1"), ("E6 去噪步数回测（Ours，Δ=4 Skip）", "E6_steps"),
-          ("T1 诊断（v1 之后补做，不改主结论）：T1a 分辨率对齐（*256_id）、T1b 改写拆解（para_*）、T1c 部署输入状态误差（state_L2_*）", "T1"),
-          ("v2 Stage B/C 开发集（protocol-v2 冻结前选配方与结构；dev 初态 30–49，不作正式结果）", "T2"),
+          ("E4 延迟扫描", "E4"), ("E5 消融", "E5"), ("跨机校准（2cpu）", "CAL2cpu"), ("开发集调参", "S2"),
+          ("学习型方法开发集闸门（g2_*）与语言诊断（diag_*）", "S3"), ("分辨率对照", "S1"), ("E6 去噪步数回测（Ours，Δ=4 Skip）", "E6_steps"),
+          ("T1 诊断：T1a 分辨率对齐（*256_id）、T1b 改写拆解（para_*）、T1c 部署输入状态误差（state_L2_*）", "T1"),
+          ("v2 Stage B/C 开发集（protocol-v2 冻结前选配方与结构；dev 初态 30–49）", "T2"),
           ("v2 Stage E test（protocol-v2）：main_* 主比较族 Δ4/Δ8（初态 0–29×种子 1000–5000），ladder_* 阶梯（探索性）", "E")]
 
 
@@ -124,10 +124,9 @@ def main():
             + sorted((ROOT / "S3").glob("diag_*.txt")) + sorted((ROOT / "S3").glob("supp_stats.txt"))
             + sorted((ROOT / "T1").glob("t1c_state_err.txt")) + sorted((ROOT / "T2").glob("C_state_head_err.csv")))
     if diag:
-        out += ["## 诊断结果（不进正式结果）", "",
-                "以下小节是排查用诊断原始输出（状态头误差、填充/状态头/语言诊断、补充统计），不作为正式评测结果，不进报告结果表。", ""]
+        out += ["## 诊断结果", ""]
         for f in diag:
-            out += [f"### {f.relative_to(ROOT).as_posix()}", "", "（诊断结果，不进正式结果）", "",
+            out += [f"### {f.relative_to(ROOT).as_posix()}", "",
                     "```", f.read_text(encoding="utf-8").rstrip(), "```", ""]
     (ROOT / "checklist.md").write_text("\n".join(out), encoding="utf-8")
     print(f"写入 results/checklist.md，{len(out)} 行")

@@ -1,8 +1,4 @@
-# results/E6_steps host 标注 — T0-3 / Codex F7（补 host.txt）
-# 机器：lab-wsl（DESKTOP-4ES0EUK；RTX 5080 / WSL2）。
-# 依据：logs/queue_history.log 的 START/DONE 行 + logs/jobs/<job>.log；队列（scripts/queue_run.sh、sentinel.py）只在 lab-wsl 上运行。
-# 各 run 的 config.yaml/episodes.csv 不含 hostname 字段；如需机器级证据，E6 同批 summary.yaml 的 gpu_before=NVIDIA GeForce RTX 5080。
-# 列：run_dir | host | commit | queue_job | START | DONE | log
+# E6 去噪步数实验，lab-wsl（RTX 5080 / WSL2）。时间来自 logs/queue_history.log。
 run_dir	host	commit	queue_job	start	done	log
 ours_s1000_ns10_libero_10	lab-wsl	6bb9b51	99_E6st1_s1000_libero_10_ns10	2026-12-15 14:35:34	2026-12-15 14:47:49	logs/jobs/99_E6st1_s1000_libero_10_ns10.log
 ours_s1000_ns10_libero_spatial	lab-wsl	6bb9b51	99_E6st1_s1000_libero_spatial_ns10	2026-12-15 15:10:14	2026-12-15 15:19:56	logs/jobs/99_E6st1_s1000_libero_spatial_ns10.log

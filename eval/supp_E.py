@@ -1,5 +1,5 @@
 import sys; sys.stdout.reconfigure(encoding="utf-8")
-"""Stage E 动作平滑度补充（protocol-v2 §4.8 列的换块/段内指标；只读已有结果，不占 GPU；仅描述，不做假设检验）。
+"""Stage E 动作平滑度补充（换块与段内指标的描述统计）。
 用法：python eval/supp_E.py [目录，默认 results/E] > results/E/supp_E.txt   需要 <run>/actions/*.npz（只在 2cpu）。
 定义沿用 eval/supp_stats.py：d2=逐步二阶差分范数；换块处(edge)=从 10+Δ 起每 10 步、跨换块的相邻两个 d2；
 段内(inner)=其余 d2；jump=换块处一阶差分；逐局取均值。Ours(L2a)−Skip，原指令，初态 0-29×训练种子 1000-5000。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S3 审计补证（只读已有结果，不占 GPU）：逐种子表；仅双方成功局的 d2a；换块边界处跳变。
+"""S3 补充统计：逐种子表；仅双方成功局的 d2a；换块边界处跳变。
 用法：python eval/supp_stats.py > results/S3/supp_stats.txt
 """
 import glob

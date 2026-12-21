@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一次性巡检：ssh lab-wsl "bash ~/projects/vla-hw3/scripts/status.sh"
+# 查看 GPU、任务队列和告警。
 PROJ=${PROJ:-$HOME/projects/vla-hw3}; cd "$PROJ" || exit 1
 export PATH=$PATH:/usr/lib/wsl/lib
 echo "== GPU"; nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv,noheader

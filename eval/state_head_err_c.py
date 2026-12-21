@@ -1,4 +1,4 @@
-"""Stage C 离线闸门（plan_v2 §4.4）：L2a/L2h 状态头在留出验证回合上的 t+Δ 位置误差，对照“保持当前”“运动学外推”。
+"""Stage C 离线闸门：L2a/L2h 状态头在留出验证回合上的 t+Δ 位置误差，对照“保持当前”“运动学外推”。
 L2h 需 s_{t-1}、s_{t-2}（回合开头截断复制，与训练一致）。用法：python eval/state_head_err_c.py checkpoints/T2/C_L2a checkpoints/T2/C_L2h
 写 results/T2/C_state_head_err.csv。闸门：L2h 的 Δ=4 位置误差 < 运动学外推。"""
 import sys

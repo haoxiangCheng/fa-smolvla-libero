@@ -1,4 +1,4 @@
-"""S3 单测（plan §4）：标签与下标、零初始化等价、硬前缀、梯度回传、Skip 时序下块索引对齐。
+"""S3 单测：标签与下标、零初始化等价、硬前缀、梯度回传、Skip 时序下块索引对齐。
 用法：python train/tests/test_fa.py   （需 GPU 与 data/act_cache）
 """
 import sys

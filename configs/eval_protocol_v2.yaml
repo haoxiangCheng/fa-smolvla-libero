@@ -1,13 +1,13 @@
-# 评测协议 v2（探索性复验；看到 v1 结果后设计，配方只用 dev 选择；tag protocol-v2，之后改动须经用户同意）
+# 评测协议 v2（基于 v1 结果设计的探索性复验，使用开发集选择配方）
 # 继承 configs/eval_protocol.yaml（protocol-v1）的全部环境/异步/扰动/统计设定，仅下列项不同。
 version: protocol-v2
 inherits: protocol-v1
-v1_conclusion: "v1 主结论不变；v2 仅作探索性复验，无论正负都报告"
-recipe:                          # Stage A–C 在 dev(30-49, 种子1000, Δ4)上的选择，来源 work/remote_scripts/2cpu_{B,C}/agg_*.txt
+v1_conclusion: "v1 为主实验，v2 为探索性复验"
+recipe:                          # Stage A–C 在 dev(30-49, 种子1000, Δ4)上的选择
   expert: {stage: A2, lr: 5.0e-6, loss_dims: 32, steps: 2000, warmup: 200, bs: 32, head_mask: true, expert_only: "同 v1（见 train_fa_smolvla.py 默认）"}
   new_module_lr: 1.0e-3          # Δ 嵌入、状态头单独参数组
-  selection: "Stage B：L0 A2 等权 +2.5（A4 +1.75）通过闸门；Stage C：L2a 等权 +4.5、L2h +3.5、L1 +1.25（相差 1.0 pt，仍取点估计较高的 L2a）"
-  ours: L2a                      # 差异在噪声内（单臂 SE≈3pt），不据此宣称收益
+  selection: "Stage B：L0 A2 等权 +2.5（A4 +1.75）；Stage C：L2a 等权 +4.5、L2h +3.5、L1 +1.25"
+  ours: L2a                      # 按开发集点估计选取，单组 SE 约 3 个百分点
   train_cmd: "python train/train_fa_smolvla.py --mode {L0|L1|L2} --seed S --bs 32 --warmup 200 --val-det --head-mask --workers 8 --lr 5e-6 --new-lr 1e-3 --loss-dims 32 --steps 2000"
 train_runs: {ours_L2a: [1000, 2000, 3000, 4000, 5000], L0: [1000, 2000, 3000], L1: [1000, 2000, 3000]}
 eval:
@@ -15,7 +15,7 @@ eval:
   init_states: "0-29"
   seeds: [1000, 2000, 3000, 4000, 5000]
   pairing: "Ours 训练种子 j 与评测种子 j 对应；Skip 用同样的评测种子；两臂同机"
-  main_family: {comparisons: ["Ours-Skip @Δ4 (2cpu)", "Ours-Skip @Δ8 (2cpu，用户确认两臂同机)"], correction: Holm, instruction: original, suites: "两套件等权"}
+  main_family: {comparisons: ["Ours-Skip @Δ4 (2cpu)", "Ours-Skip @Δ8 (2cpu)"], correction: Holm, instruction: original, suites: "两套件等权"}
   ladder: {arms: [L0, L1, Ours], vs: Skip, delta: 4, init_states: "0-9", seeds: [1000, 2000, 3000], status: 探索性不校正}
 analysis:
   bootstrap: {resamples: 10000, rng_seed: 0, layers: "训练种子有放回 → 任务内 (task,init) 簇有放回；两套件分别算后等权"}

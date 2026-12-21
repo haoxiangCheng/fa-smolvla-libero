@@ -1,9 +1,9 @@
-"""汇总 E0 与 S1 实测为 1 页 results/latest_snapshot.md（供审稿模型）。数字全部来自 results/**。"""
+"""汇总 E0 与 S1 实测为 1 页 results/latest_snapshot.md。"""
 import csv, json, subprocess
 from pathlib import Path
 import numpy as np
 
-# arXiv:2611.38676 执行 10 步的数值（plan v3 §0 转录；版本与样本量不同，仅作量级对照）
+# arXiv:2611.38676 执行 10 步的数值（版本与样本量不同，仅作量级对照）
 LIT = {"libero_spatial": 75.4, "libero_10": 70.6, "libero_object": 92.8, "libero_goal": 89.0}
 rng = np.random.default_rng(0)
 
@@ -19,7 +19,7 @@ def ci(rows):
     return f"[{np.percentile(m, 2.5):.1f}, {np.percentile(m, 97.5):.1f}]"
 
 sr = lambda rs: f"{100 * np.mean([int(r['success']) for r in rs]):.1f}" if rs else "—"
-L = ["# S1 出口快照（自动生成：eval/snapshot_s1.py）", "",
+L = ["# S1 结果汇总", "",
      f"git: {subprocess.run(['git','rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()}", "",
      "## E0 零样本复现（init 0-9，n_envs=10；备选底座沿用自带 n_action_steps=1）",
      "| run | 局数 | 成功率% | 任务簇 95%CI | seed1000 / 2000 / 3000 | 文献量级% | 均步数(成功局) |", "|---|---:|---:|---|---|---:|---:|"]

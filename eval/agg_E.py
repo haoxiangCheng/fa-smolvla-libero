@@ -1,15 +1,10 @@
 import sys; sys.stdout.reconfigure(encoding="utf-8")
-"""Stage E 聚合（protocol-v2 §4.8）。输入：同目录下 <run>/episodes.csv（由 pull_E.sh 从 2cpu results/E 拉回）。
-用法：python agg_E.py [目录] [--alpha 0.025,0.05]   输出到 stdout（重定向到 agg_E.txt）。
-  目录默认：存在 results/E 则用它（远端项目根运行），否则用脚本所在目录（本机镜像）。
-  --alpha：Holm 的单侧族错误率，可给多个（逗号分隔），第一个为报告采用的主口径，其余只作披露。默认 0.025,0.05。
-分层自助：训练种子有放回(配对 Skip 随之) → (任务,初态)簇有放回（簇在抽中的种子间共享）；两套件分别算后等权；10000 次，rng 0。
-Holm（族内2项，单侧 FWER=α）：按非劣假设（H0: 差≤−3）的自助 p 值升序，首项取 100·α/2 分位、次项取 100·α 分位为下界
-（α=0.025 即 1.25%/2.5%，与 v1 的双侧 95% 区间同级；α=0.05 即 2.5%/5%，为脚本初版口径）。同时给 95% 双侧区间。
-修订记录：初版按“增益”p 排序且只算 α=0.05；本数据两种排序顺序相同（Δ4 先），下界数值不变。
-敏感性（文末单列，不替换主口径）：主分析在两套件内各自重抽训练种子；敏感性分析每次只抽一组训练种子、两套件共用
-（同一权重在两套件上的相关性被保留），初态仍按套件分别重抽；独立 rng 0、10000 次，Holm 口径同上。
-判定：Holm 下界>0 有收益；>-3 非劣；否则未检出。ladder 探索性不校正，只给 95% 区间。"""
+"""python eval/agg_E.py [目录] [--alpha 0.025,0.05]
+
+Stage E 按训练种子和任务初态分层配对重采样 10000 次，两套件等权平均。
+主分析分别抽取各套件的种子，敏感性分析在两套件间共用种子。
+按非劣假设（差值 ≤ −3 个百分点）的单侧 p 值排序，依次使用 α/2 和 α 计算 Holm 下界。
+阶梯实验报告双侧 95% 区间。"""
 import csv, sys, os, argparse, numpy as np
 from scipy import stats
 _ap = argparse.ArgumentParser()
@@ -99,7 +94,7 @@ def main():
         p_ni = {d: (np.sum(res[d][0] <= NI) + 1) / (B + 1) for d in res}
         order = sorted(res, key=lambda d: p_ni[d])
         for k, a in enumerate(ALPHAS):
-            tag = '主口径' if k == 0 else '披露口径'
+            tag = '主分析' if k == 0 else '补充分析'
             q = [100 * a / 2, 100 * a]
             print(f'## Holm 判定（{tag}：单侧 FWER α={a}；族内2项按非劣 p 值升序，首项取 {q[0]:g}% 分位、次项取 {q[1]:g}% 分位为下界；非劣界 {NI:g}）')
             for rank, d in enumerate(order):
@@ -122,7 +117,7 @@ def main():
             report(f'{arm}−Skip @Δ4（子集）', diffs, ab, rng)
 
     if len(main_diffs) == 2:
-        print('\n# 敏感性：两套件共用同一组重抽训练种子（独立 rng 0，10000 次；不替换主口径）')
+        print('\n# 敏感性：两套件共用同一组重抽训练种子（独立 rng 0，10000 次）')
         rs = np.random.default_rng(0)
         sb = {d: boot_shared(main_diffs[d], rs) for d in (4, 8)}
         for d in (4, 8):

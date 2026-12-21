@@ -1,17 +1,11 @@
 #!/usr/bin/env python
-"""T1a（分辨率对等）与 T1b（改写拆解）配对统计。只读 episodes.csv，不占 GPU，不启动评测。
+"""T1a 分辨率对照与 T1b 指令改写的配对统计。
 
 用法：.env/bin/python eval/t1_stats.py [--out results/T1/t1ab_stats.txt]
 
-口径（与 aggregate.py / supp_stats.py 一致）：
-  配对键 = (suite, task_id, init_state, seed)；差值 = 前者成功率 - 后者成功率，单位百分点(pt)。
-  区间 = 任务聚类自助 95%（B=10000, seed=0；同 aggregate.boot_task_cluster）。
-  两套件 = 各套件单独算，再等权平均（点=两套件点估计均值，区间=两条自助分布按重复编号均值）。
-  ACT-L = E3/act_s{1000,2000,3000}_id_*：逐种子配对，点=3 个种子差的均值（每种子局数相同，等于全部配对的均值），
-          区间=任务聚类自助，每个任务簇含该任务 3 个种子×10 初态的全部配对局。
-  随机流：每个比较项重置一次 rng(seed=0)，两套件依次（libero_10 → libero_spatial）连续抽，不再逐套件重置。
-  修订（2026-12-16，Codex A02 发现）：初版对三个种子分别抽任务（把同一任务在不同种子上的相关拆开），
-  且两套件各自重置 rng 使两套件抽到同一组任务编号；两处均已改。点估计不变，区间变化见 results/T1/t1ab_stats.txt。
+按套件、任务、初态和种子配对，报告成功率差（百分点）。
+各套件按任务聚类重采样 10000 次，每个任务保留全部种子与初态。
+两套件等权平均，取 95% 区间。每项比较使用随机种子 0。
   对照 E3/sync_id_*、E3/skip_id_*、act_* 只取 init_state < 10。
 """
 import argparse
@@ -178,7 +172,7 @@ def main():
     for label, _desc, xn, yn, is_act in t1a:
         x, y = arms[xn], arms[yn]
         res, pts, boots = [], [], []
-        rng = np.random.default_rng(SEED)  # 每个比较项一条随机流，两套件连续抽（修订前逐套件重置）
+        rng = np.random.default_rng(SEED)  # 每个比较项一条随机流，两套件连续抽
         for su in SUITES:
             if is_act:
                 keys, r = pair_act(x, y, su, rng)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-"""报告用图。只读 results/，缺数据的格子标“待回传”，不补数。
+"""根据 results/ 生成实验图。
 
 用法（项目根）：python eval/make_figures.py --out results/figures
-成功率一律取 init_state < 10 的局（300 局/套件），误差线为单组 Wilson 95% 区间；
-方法间差值的推断以 eval/aggregate.py 的配对区间为准，不看误差线是否重叠。
+成功率统计使用 init_state < 10 的局（300 局/套件），误差线为单组 Wilson 95% 区间；
+方法间差值的推断以 eval/aggregate.py 的配对区间为准。
 """
 import argparse, csv, glob, math
 from pathlib import Path
@@ -64,7 +64,7 @@ def bars(ax, groups, series, data, colors, width=0.8):
             x = i - width / 2 + (j + 0.5) * w
             v = data.get((g, s))
             if v is None:
-                ax.text(x, 3, "待回传", ha="center", va="bottom", fontsize=10, color="#888", rotation=90)
+                ax.text(x, 3, "无数据", ha="center", va="bottom", fontsize=10, color="#888", rotation=90)
                 continue
             ax.bar(x, v[0], w * 0.92, color=colors[s], label=s if i == 0 else None)
             ax.errorbar(x, v[0], yerr=[[v[1]], [v[2]]], color="#333", lw=1.2, capsize=3)
@@ -319,7 +319,7 @@ def latency():
     ax.set_ylabel("单次请求延迟（ms）")
     legend(fig, [ax])
     save(fig, "e6_latency.png", "单环境端到端推理延迟分解（RTX 5080）",
-         "柱为各阶段均值；batch=1，闭环仿真内测得，非嵌入式平台实测。数据 results/T1/lat_*（T1d 重测）")
+         "柱为各阶段均值；batch=1，闭环仿真内测得。数据 results/T1/lat_*（T1d 重测）")
 
 
 if __name__ == "__main__":

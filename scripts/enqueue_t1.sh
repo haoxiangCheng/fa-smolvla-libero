@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# T1a（分辨率对等）与 T1b（改写拆解）入队。诊断（冻结后补充），不进入 v2 决策。plan_v2 §3。
-# T1b identity 排最前：它应回到 E3/sync_id Spatial 附近，否则先停下排查管线（plan_v2 §5）。
+# T1a 分辨率对照，T1b 指令改写。identity 以 E3/sync_id Spatial 为参照。
 cd "$(dirname "$0")/.."
 G=results/S2/delta0_gate_v1/PASS
 test -f $G || { echo "缺 $G"; exit 1; }

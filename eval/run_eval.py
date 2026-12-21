@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--perturb", action="store_true")
     ap.add_argument("--split", choices=["dev", "test"], help="PARA/PERT 的模板与种子划分")
     ap.add_argument("--para-file", help="仅诊断用：替换改写指令表（如换成别的任务的指令）")
-    ap.add_argument("--log-state", action="store_true", help="T1c：只读记录每步状态与 ŝ，存 states/；不改动作、不耗随机数")
+    ap.add_argument("--log-state", action="store_true", help="T1c：只读记录每步状态与 ŝ，存 states/；保持动作和随机序列不变")
     a = ap.parse_args()
     assert (a.policy in ("act", "fa")) == bool(a.ckpt), "--ckpt 与 --policy act/fa 配套"
     assert not a.log_state or (a.policy == "fa" and a.method == "skip"), "--log-state 只用于 fa+skip"
@@ -101,7 +101,7 @@ def main():
         path = snapshot_download(pc["repo"], revision=pc.get("revision"), local_files_only=True)
         rename = pc["rename_map"]
         pcfg = PreTrainedConfig.from_pretrained(path); pcfg.pretrained_path = path; pcfg.device = "cuda"
-        if a.policy in ("main", "fa"):   # 协议里写明的字段必须与 checkpoint 配置一致，不静默依赖默认值
+        if a.policy in ("main", "fa"):   # 核对协议和权重配置
             for k in ("n_action_steps", "chunk_size", "num_steps"):
                 assert getattr(pcfg, k) == pc[k], f"{k}: checkpoint={getattr(pcfg, k)} 协议={pc[k]}"
         if a.num_steps is not None:
@@ -138,7 +138,7 @@ def main():
     (out / "actions").mkdir(exist_ok=True)
     if a.log_state:
         (out / "states").mkdir(exist_ok=True)
-    if (out / "config.yaml").exists():   # 续跑不得把不同方法/条件写进同一目录
+    if (out / "config.yaml").exists():   # 续跑前核对实验配置
         old = yaml.safe_load((out / "config.yaml").read_text())
         for key in ("policy", "suite", "method", "delta", "obs_size", "ckpt", "extrap", "instruction", "perturb", "split", "para_file", "num_steps", "log_state"):
             assert old.get(key, False if key == "log_state" else None) == getattr(a, key), f"{out} 已有 {key}={old.get(key)}，本次 {getattr(a, key)}"
@@ -229,5 +229,5 @@ def main():
                 faulthandler.cancel_dump_traceback_later()
 
 
-if __name__ == "__main__":   # forkserver 子进程会重新导入本文件，入口保护必须保留
+if __name__ == "__main__":   # forkserver 子进程会重新导入本文件
     main()

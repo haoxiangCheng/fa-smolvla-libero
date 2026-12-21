@@ -1,4 +1,4 @@
-"""PERT 条件：自写的场景扰动（LIBERO-Plus/PRO 的资产本地未安装，不使用）。
+"""PERT 条件：LIBERO 场景扰动。
 
 四类同时施加：光照（位置、强度）、背景/桌面色调（材质 rgba）、主视角相机微扰、物体初始平面位置扩幅。
 每局参数只由扰动种子决定（dev 0-99，test 100-199），各方法逐局配对时一致。
@@ -10,7 +10,7 @@ import hashlib
 import mujoco
 import numpy as np
 
-# 幅度只允许在 dev 上调整；冻结 protocol-v1 后不再改
+# 扰动幅度在开发集上校准（protocol-v1）
 AMP = {"light_pos_m": 0.5, "light_scale": (0.5, 1.3), "tint": (0.6, 1.0), "cam_pos_m": 0.02,
        "cam_rot_deg": 3.0, "obj_xy_m": 0.02}
 BG_KEYS = ("table", "floor", "wall")

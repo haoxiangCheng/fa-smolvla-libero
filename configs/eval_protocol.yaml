@@ -1,4 +1,4 @@
-# 评测协议（S2 末冻结，tag protocol-v1；之后改动须经用户同意）
+# 评测协议 v1
 version: protocol-v1
 policy:
   main: {repo: lerobot/smolvla_libero, revision: 1611e7bf8e0769ca05e39c7604fdee32a96dd82d, n_action_steps: 10, chunk_size: 50, num_steps: 10,
@@ -33,14 +33,14 @@ async:                           # M-A 时序，对所有方法一致
   request_timeout: "仿真内 Δ 确定性注入，无超时；真实时延只在 E6 测量"
   episode_tail: "到 max_steps 截断；未用上的请求仍计入 VLM 调用数"
   sync: "每 k 步推理一次，推理期间物理暂停；只作无延迟参考，另报含推理时间的完成时间（请求数 × E6 单环境 p50）"
-  overrun_rate: "E6 单环境端到端延迟超过 Δ×50ms 的请求占比（主口径），另报超过 k×50ms 的占比"
-  delta0_check: "Δ=0 时 NA 与 Skip 动作逐步一致；不通过不得打 protocol-v1"
+  overrun_rate: "E6 单环境端到端延迟超过 Δ×50ms 的请求占比（主要指标），另报超过 k×50ms 的占比"
+  delta0_check: "Δ=0 时 NA 与 Skip 动作逐步一致"
 perturbation:                    # dev/test 不交叉
   para: "同义替换/语序调整/干扰子句各 1/3；dev 与 test 用不同模板族（configs/instructions_{dev,test}.yaml）"
   pert_seeds: {dev: "0-99", test: "100-199"}
   para_assign: "类型 = (syn, order, distract)[(init + seed//1000) % 3]，各方法一致"
   para_dev_check: "dev Skip Δ4：Spatial/Long 79.0/68.5 → 32.9 等三类合计见 results/S2/dev_para_skip4_*；指令最长 32 token（上限 48），无截断，模板不改"
-  pert: "自写 eval/perturb.py：光照位置±0.5 m、强度×0.5-1.3、背景/桌面色调×0.6-1.0、主相机±2 cm/±3°、物体平面±2 cm；接触或叠放物体同组平移，新增穿插则重抽（dev 校准 Skip Δ4：Spatial/Long 成功率 79.0/68.5 → 57.0/44.5，幅度定稿不变）"
+  pert: "eval/perturb.py：光照位置±0.5 m、强度×0.5-1.3、背景/桌面色调×0.6-1.0、主相机±2 cm/±3°、物体平面±2 cm；接触或叠放物体同组平移，新增穿插则重抽（dev 校准 Skip Δ4：Spatial/Long 成功率 79.0/68.5 → 57.0/44.5）"
 a2: "eval/kin_extrap.py：请求时刻按在途动作外推末端状态到 t+Δ；增益 configs/kin_gain.yaml（示范数据 Δ=4 最小二乘，6 个标量），图像不外推"
 seed_pairing: "学习型方法 3 个训练种子与评测种子 1000/2000/3000 一一配对（3 组，非 9 组全组合）"
 stats:

@@ -1,7 +1,4 @@
-# results/ sha256 清单（T0-3 / plan_v2 §3）；生成 2026-12-15 20:24:48 CST，lab-wsl，commit b34d748
-# 排除规则：results/T1*、results/T2*、results/T1a*（T1/T2 评测可能正在写入；生成时 queue/running 为 100_T1b_identity.sh，输出在 results/T1/，故整体排除 results/T1*）
-# 排除 results/SHA256SUMS.txt 自身；不含任何正在被写的文件。仅供校验：sha256sum -c results/SHA256SUMS.txt
-# 只清点已完成的 v1 结果目录；结果文件本身不入 git，只提交本清单。轻量 tag results-v1（非 data-lock）。
+# v1 结果校验清单（不含 T1、T2）。完整结果目录下运行 sha256sum -c results/SHA256SUMS.txt
 9c5e769ba7a9303b09313c36539c108c44809a43f99bb52ede28024dbf9aad39  results/CAL2cpu/na_d0_libero_spatial/actions/t0_s1000_i0.npz
 8f47d431c17b426fc9057184035ec41452c55110eff2d1c0562344fee30c27d3  results/CAL2cpu/na_d0_libero_spatial/actions/t0_s2000_i0.npz
 5e5701e4ea343e49383c4a398119b36c3f3f7d569051b62e2b4308bda4abb4d8  results/CAL2cpu/na_d0_libero_spatial/actions/t0_s3000_i0.npz
@@ -3871,7 +3868,7 @@ f7f18f61e1b488dc9f998794935505c8006aabf2778c2b31d656a1fe737c6c6f  results/E6_dia
 e7068c16826d78fa4357f046e1dbf400ba78d0cd94dffceab0efa1768a9b317a  results/E6_diag/submit_probe.py
 aab0b371dd15cd0cce2d9608aed5ceec035b4e6b67b04ad4fda632be8da4350a  results/E6_diag/submit_probe.txt
 3d881a22ed7a5c3e3f2fb06c7021ecc1824294188bb01f9cb10007b1b71b54ac  results/E6_diag/summary.yaml
-ab66b0777670c4d0d2a4e5da7f583b584c16b25a98b76f98536e6d5bb09363a4  results/E6_steps/HOSTS.txt
+868be770e4e2cd23c1226733bedd77a5cee66e4a08b55d84f327e16d3a3180a9  results/E6_steps/HOSTS.txt
 f1433aa34181d2548742624b27b3f1233eb65f00624cbd44ab7e1db737728407  results/E6_steps/ours_s1000_ns10_libero_10/actions/t0_s1000_i0.npz
 7a8a28696336c7c27c348fa7597500820cb52b9ab6a774efb2f81f5742454682  results/E6_steps/ours_s1000_ns10_libero_10/actions/t1_s1000_i0.npz
 ebe0ef655f19bddc1770b8acfb1e0d02e070f8432956858070fca36be255e9e9  results/E6_steps/ours_s1000_ns10_libero_10/actions/t2_s1000_i0.npz

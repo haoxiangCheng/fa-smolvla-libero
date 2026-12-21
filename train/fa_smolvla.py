@@ -1,7 +1,7 @@
 """FA-SmolVLA（S3：L0/L1/L2）——在 lerobot 0.7.1 的 SmolVLA 上加在途动作条件化与前瞻状态头。
 
-自主改进部分（非 LeRobot 原有功能），以猴补丁方式挂到已加载的 SmolVLAPolicy 上，不改 site-packages：
-  L0：不改结构，只做等数据、等步数的继续训练（Skip 部署），用来扣除“多训练一次”的增益。
+在已加载的 SmolVLAPolicy 上扩展动作预测。
+  L0：原模型按相同数据和步数继续训练，部署时使用 Skip。
   L1：在途动作条件化。动作块从请求时刻 t 开始，前 Δ 个位置是确定会执行的在途动作：
       训练时这些位置不加噪（模型时间取干净端 0）、不计损失；推理时每个去噪步都钉住它们
       （lerobot flow_matching 的 prefix_mask / hard_prefix，即训练期 RTC，arXiv:2512.05964）。
@@ -10,9 +10,8 @@
   L2：L1 + 前瞻状态头。MLP 读 (s_t, 在途动作, Δ) 预测 s_{t+Δ}（残差形式 ŝ = s_t + head(...)），
       用 ŝ 替换前缀里的 state token（与 VLASH 喂未来状态同义，但由学习得到）；用示范数据的真实 s_{t+Δ}
       监督（归一化空间 MSE）。头最后一层零初始化，故初始时 ŝ = s_t，与底座/L1 等价（单测检查）。
-      不另加第二个 state token：实测会改变 VLM 前缀，破坏零初始化等价，也使 L2−L1 混入结构差异。
-训练只更新动作专家与投影层（SmolVLA 默认 train_expert_only，VLM 与视觉编码器冻结），未用 LoRA：
-环境无 peft，且三种方法同一更新范围、同一预算，对照关系不变（报告写明与 plan §3 的差异）。
+      替换原状态 token 可保持前缀长度与零初始化时的输出一致。
+训练时冻结 VLM 和视觉编码器，更新动作专家、投影层及新增模块。
 零初始化保证 L1/L2 在第 0 步、Δ=0 时与底座输出一致（单测检查）。
 """
 import math
@@ -24,7 +23,7 @@ from torch import nn
 from lerobot.policies.common.flow_matching import FlowConvention, euler_integrate, make_flow_matching_inputs
 from lerobot.policies.smolvla.modeling_smolvla import create_sinusoidal_pos_embedding
 
-MODES = ("L0", "L1", "L2", "L2h")   # L2h（plan_v2 §4.4）：状态头另读 s_{t-1}、s_{t-2}（速度信息）；L2 即 L2a
+MODES = ("L0", "L1", "L2", "L2h")   # L2h：状态头另读 s_{t-1}、s_{t-2}（速度信息）；L2 即 L2a
 HEAD_MODES, DELTA_MODES = ("L2", "L2h"), ("L1", "L2", "L2h")
 HIST_SCALE = 10.0   # L2h：差分 (s_t - s_{t-k}) 在归一化空间很小，固定放大 10 倍再喂头（常数，无参数）
 DMAX = 8          # 训练时 Δ ~ U{0..DMAX}；协议 Δ ∈ {0,2,4,8}

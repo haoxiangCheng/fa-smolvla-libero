@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E6 基线部分（93 起）：主底座去噪步数 {10,5,3} 与 ACT-L 的单环境延迟。Ours 待 2cpu 权重回传后补。
+# E6 基线部分（93 起）：主底座去噪步数 {10,5,3} 与 ACT-L 的单环境延迟。
 cd "$(dirname "$0")/.."
 job() {  # job <序号_名称> <latency_bench 参数...>
   local name=$1; shift

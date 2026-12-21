@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
-# 三局复核（共用同一套底座权重，每局约 30–45s）：
-#   1) native   —— 底座无延迟参考（原脚本唯一的一局）
-#   2) sync Δ=0 —— 底座同步执行，Δ=0 不发请求的对照
-#   3) Ours     —— fa L2 s1000，Δ=4、skip 时序；--ckpt 由 load_ckpt 自带 attach，勿再手动调 attach
-# 用法（项目根）：bash scripts/verify_one_episode.sh [suite] [task_id] [seed]
-#   OUT=results/verify_2cpu     改输出根（2cpu 机验证用，默认 results/verify）
-#   FA_CKPT=<路径>  改 Ours 权重。默认先找仓库内 checkpoints/fa_L2_s1000/final.pt，
-#   找不到再找提交包布局的 ../weights/fa_L2_s1000.pt（code/ 与 weights/ 同级），二者内容相同
+# bash scripts/verify_one_episode.sh [suite] [task_id] [seed]
+# 比较 native、sync (Δ=0) 和 FA-L2 (Δ=4)。OUT 指定结果目录，FA_CKPT 指定权重。
 set -euo pipefail
 cd "$(dirname "$0")/.."; source scripts/env.sh; export HF_HUB_OFFLINE=1
 suite=${1:-libero_spatial}; tid=${2:-0}; seed=${3:-1000}

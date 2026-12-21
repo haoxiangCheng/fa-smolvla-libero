@@ -1,19 +1,6 @@
 #!/usr/bin/env bash
-# VLA 作业环境安装脚本（无 sudo）。只装环境与下载权重/数据，不跑实验。
-# 用法（项目根）：bash scripts/setup_env.sh   （日志：logs/setup_env.log）
-# 平台：lab-wsl（WSL2）与 2cpu（Rocky 9.9，原生 Linux）通用；EGL 分支见 scripts/env.sh。
-#
-# 约定（R2 / T06 踩坑清单，见 README「已知环境坑」）：
-#   0) 前置必须自备 micromamba 与 uv（本脚本不 sudo、不 dnf、不自动装系统包；缺了只给提示）。
-#   1) 依赖版本以 requirements.lock.txt 为准，本脚本不再重写锁文件（原第 4 步 freeze 已删）。
-#      需要重新生成时设 REGEN_LOCK=1，输出 requirements.lock.new.txt，人工 diff 后再替换。
-#   2) 锁文件里 packaging/pip 两行是 conda 自带包被 freeze 出的 file:/// 本地构建路径（147 行里的 2 行），
-#      uv 无法解析，安装前过滤掉；其余 145 行按锁版本装。
-#   3) hf-mirror 会瞬时 502/限流，所有下载走 5 次指数退避重试；镜像地址用 HF_ENDPOINT 覆盖。
-#   4) hf-libero wheel 不含 LIBERO 场景/物体资产，需另下 lerobot/libero-assets 放进包内 assets 目录
-#      （get_assets_path() 先找包内路径；自动下载失败会被 except 吞掉，之后深层报 scenes/*.xml 缺失）。
-#   5) HF_HOME 可由环境变量覆盖；lab-wsl 默认 ~/.cache/huggingface（已有 51G 缓存），
-#      2cpu 建议 HF_HOME=$PROJ/hf_cache（见 scripts/env_2cpu.sh）。
+# 安装 Python 环境、模型与 LIBERO 数据。日志见 logs/setup_env.log。
+# REGEN_LOCK=1 另存依赖到 requirements.lock.new.txt。
 set -euo pipefail
 PROJ=${PROJ:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}   # 默认本脚本所在仓库根
 ENV=$PROJ/.env
@@ -41,7 +28,7 @@ retry() {  # 5 次指数退避（5,10,20,40s）：hf-mirror 瞬时 502/限流，
   done
 }
 
-echo "[0/6] 前置检查：micromamba、uv（不自带则提示，不自动安装）"
+echo "[0/6] 前置检查：micromamba、uv"
 miss=0
 for t in micromamba uv; do
   if command -v "$t" >/dev/null 2>&1; then

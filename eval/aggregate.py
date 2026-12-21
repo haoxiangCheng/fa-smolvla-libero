@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""配对统计（plan §6）。只读 episodes.csv，不占 GPU。
+"""配对统计，输入为 episodes.csv。
 
 用法：aggregate.py --run sync=DIR [DIR...] --run na=DIR... --pair na:sync --pair skip:na
 同一方法的多个 DIR（各套件/各种子）合并；按 (suite, task_id, init_state, seed[, instruction, perturbation]) 配对。

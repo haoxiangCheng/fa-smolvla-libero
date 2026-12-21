@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# agent-handoff kit：阻塞等待远端队列任务结束，供主控会话后台调用（只在结束时返回一次，不占上下文）。
-# 放到远端 <项目根>/scripts/wait_queue.sh（LF 换行）。调用：ssh <主机> "bash <项目根>/scripts/wait_queue.sh <中缀|ALL> 3300"
-# 参数：任务名中缀（E0 匹配 *_E0_*）或 ALL（等 pending 与 running 全空）；最长秒数，默认且上限 3300，
-#       保证唤醒间隔 <1h、命中 1h 提示缓存。
-# 退出码：0 目标任务全部结束；2 超时仍在跑（再调用一次续等）；3 队列出现 STOP；4 调度器进程不在。
-# 队列契约：<项目根>/queue/{pending,running,done,failed}/ 放任务 .sh；queue/STOP 存在即停；
-#           调度器命令行匹配 RUNNER_RE（默认 queue_run.sh 串行或 prun.sh 并行，按命令行开头锚定，防 pgrep 匹配到 ssh 命令本身）。
+# bash scripts/wait_queue.sh [任务名中缀或 ALL] [最长等待秒数，上限 3300]
+# 退出码 0 完成，2 超时，3 收到 STOP，4 调度器已退出。
 PROJ=${PROJ:-$(cd "$(dirname "$0")/.." && pwd)}; cd "$PROJ" || exit 4
 RUNNER_RE=${RUNNER_RE:-'^bash scripts/(queue_run|prun)[.]sh'}
 TARGET=${1:-ALL}; MAX=${2:-3300}; [ "$MAX" -gt 3300 ] && MAX=3300; t0=$(date +%s)

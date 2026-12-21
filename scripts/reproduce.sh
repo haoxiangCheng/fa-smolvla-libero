@@ -1,13 +1,8 @@
 #!/usr/bin/env bash
-# 一键复现入口（T0-1 补齐版）：v1 全部结果表 + v2 探索性复验。
+# v1 与 v2 实验入口。
 # 用法（项目根）：bash scripts/reproduce.sh <verify|e0|act|fa|e3|e4|e5|e6|stats|v2|v2stats|figures> ...
 #   DRY=1 只打印命令不执行。评测可断点续跑（run_eval 按批跳过已完成的局）。
-#   OUT   评测输出根（默认 results_repro/，不覆盖随包 results/；设 OUT=results 可直接落回结果树）。
-#   训练固定写 checkpoints/（fa 阶段，v1 配方）与 checkpoints/D/（v2 阶段，protocol-v2 配方）。
-#   E3/E32/CAL 是 figures 阶段的取数根，默认报告用的 results/{E3,E3_2cpu,CAL2cpu}；
-#   单机从零复现时设为 OUT=E3 即可（图目录默认 results/figures）。
-#   口径：v1 配方 train_fa_smolvla.py 默认 lr=5e-5、loss 7 维、2000 步（报告附录 A）；
-#   v2 配方取自 configs/eval_protocol_v2.yaml 与 queue/done/{A1..A4,30_C_*,40_D_*}。
+# OUT 指定评测输出目录，E3、E32、CAL 指定绘图数据目录。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/env.sh
@@ -226,7 +221,7 @@ v2() {  # protocol-v2：Stage D 11 个 run + Stage E 主比较族（Δ4/Δ8 各�
   done
 }
 
-v2stats() {  # v2 主比较与阶梯：agg_E.py 出报告用的分层自助、Holm 判定（α=0.025 主口径、0.05 披露）与阶梯；aggregate.py 为逐套件交叉核对
+v2stats() {  # v2 分层重采样、Holm 校正和逐套件统计
   local d=$OUT/E sub=$OUT/_subset
   echo "+ python eval/agg_E.py $d --alpha 0.025,0.05 > $d/agg_E.txt"
   [ "${DRY:-0}" = 1 ] || python eval/agg_E.py "$d" --alpha 0.025,0.05 > "$d/agg_E.txt"

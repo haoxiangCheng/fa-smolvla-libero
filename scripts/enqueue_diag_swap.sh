@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 诊断（非正式结果）：ACT-L s1000 换成同套件另一任务的指令，检查它是否读指令。Skip Δ4，init 0-9，种子 1000。
+# 诊断：ACT-L s1000 换成同套件另一任务的指令，检查它是否读指令。Skip Δ4，init 0-9，种子 1000。
 cd "$(dirname "$0")/.."
 for su in libero_spatial libero_10; do
   cat > queue/pending/98_diag_act_swap_$su.sh <<JOB

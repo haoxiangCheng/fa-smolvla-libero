@@ -1,4 +1,4 @@
-"""T1b D10：改写拆解用的 para-file 生成器（plan_v2 §3 T1b）。
+"""T1b D10：改写拆解用的 para-file 生成器。
 每个文件里 syn/order/distract 三类映射到同一字符串，消除类型与初态混杂。
 v: identity=原句；tail=原句+否定尾句；mainclause=distract 去尾句后的主句；neutral=原句+等词数中性尾句。"""
 import yaml, re

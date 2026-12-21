@@ -1,11 +1,11 @@
-"""硬指标哨兵（lab-wsl，0 Token 监控）。
+"""监控训练和评测队列。
 运行：nohup .env/bin/python scripts/sentinel.py > logs/sentinel.log 2>&1 &
-约定（训练/评测脚本必须遵守）：
+监控输入：
   训练：results/<exp>/<run>/train_metrics.csv，列至少含 step,loss；checkpoint 写到 checkpoints/<run>/
   评测：results/<exp>/<run>/episodes.csv，列至少含 success,steps,wall_s；同目录 baseline.txt 可写基线成功率(0-1)
-触发红线 → 写 queue/STOP（原因）+ logs/ALERT.md，并由 queue_run.sh 停止当前任务。
-例外：成功率偏低只写 [WARN] 不停队列（负结果须保留）。
-阈值集中在 RULES，修改需记入 work/log.md。
+检测到异常 → 写 queue/STOP（原因）+ logs/ALERT.md，并由 queue_run.sh 停止当前任务。
+成功率偏低时记录 [WARN]，继续运行。
+阈值见 RULES。
 """
 import csv, os, subprocess, time, math, glob
 from pathlib import Path
@@ -28,7 +28,7 @@ def alert(reason):
     print("ALERT", reason, flush=True)
 
 def warn(reason, _seen=set()):
-    """只告警不停队列（用于低成功率：排除程序错误后须保留负结果，plan v3 §6/§9）。"""
+    """成功率偏低时记录告警，队列继续运行。"""
     if reason in _seen:
         return
     _seen.add(reason)
